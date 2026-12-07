@@ -178,7 +178,7 @@
     };
   }
 
-  Assertion.addMethod('referenceEqual', assertCollectionReferenceEqual);
+  Assertion.addMethod('referenceEqual', assertCollectionReferenceEqual());
 
   /**
    * ### .include(value)
