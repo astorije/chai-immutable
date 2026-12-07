@@ -76,3 +76,31 @@ jobs:
       - if: matrix.immutable != 5
         run: yarn add --dev immutable@^${{ matrix.immutable }}.0.0
       - run: yarn test
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      # Fails when coverage drops below the thresholds in .c8rc.json
+      - run: yarn coverage
+      - name: Add coverage to the run summary
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo '### Coverage'
+            echo '```'
+            yarn --silent c8 report --reporter=text
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage-report
+          path: coverage/
