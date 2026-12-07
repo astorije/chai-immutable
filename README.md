@@ -49,6 +49,8 @@ npm install --save-dev chai-immutable
 yarn add --dev chai-immutable
 ```
 
+This plugin supports Chai 4 and Immutable 3 and 4.
+
 You can then use this plugin as any other Chai plugins:
 
 <!-- fulky:skip-test -->
