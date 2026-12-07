@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run for the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+
+  test:
+    name: Test (Node ${{ matrix.node }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every supported Node version (https://github.com/nodejs/Release)
+        # against every supported Immutable version, on Linux
+        os: [ubuntu-latest]
+        node: [22, 24, 26]
+        immutable: [3, 4]
+        # Other OSes catch platform issues (paths, line endings), which do not
+        # depend on the Node or Immutable version, so one job each is enough
+        include:
+          - os: macos-latest
+            node: 24
+            immutable: 4
+          - os: windows-latest
+            node: 24
+            immutable: 4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      # The lockfile pins Immutable 4, so only other versions need installing
+      - if: matrix.immutable != 4
+        run: yarn add --dev immutable@^${{ matrix.immutable }}.0.0
+      - run: yarn test

@@ -374,15 +374,10 @@
           throw new chai.AssertionError('keys required', null, ssfi);
         }
 
-        let all = utils.flag(this, 'all');
         const any = utils.flag(this, 'any');
         const contains = utils.flag(this, 'contains');
         let ok;
         let str = contains ? 'contain ' : 'have ';
-
-        if (!any && !all) {
-          all = true;
-        }
 
         if (any) {
           ok = keys.some((key) => obj.has(key));
