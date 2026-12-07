@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # https://github.com/nodejs/Release
+        node: [22, 24, 26]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        immutable: [locked]
+        include:
+          - node: 24
+            os: ubuntu-latest
+            immutable: ^4.0.0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - if: matrix.immutable != 'locked'
+        run: yarn add --dev immutable@${{ matrix.immutable }}
+      - run: yarn test
