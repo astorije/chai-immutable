@@ -4,7 +4,7 @@
 
 # Chai Immutable
 
-This plugin provides a set of [Chai](http://chaijs.com/) assertions for [Facebook's Immutable library for JavaScript collections](http://facebook.github.io/immutable-js/).
+This plugin provides a set of [Chai](https://www.chaijs.com/) assertions for [Immutable](https://immutable-js.com/), the library of immutable JavaScript collections.
 
 <!-- fulky:globals
 const chai = require('chai');
@@ -42,7 +42,7 @@ chai.use(require('./chai-immutable'));
 
 ### Node.js
 
-Install via [npm](http://npmjs.org) or [yarn](https://yarnpkg.com/):
+Install via [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/):
 
 ```bash
 npm install --save-dev chai-immutable
@@ -62,12 +62,12 @@ const chaiImmutable = require('chai-immutable');
 chai.use(chaiImmutable);
 ```
 
-### ES6 syntax (needs Babel transpiling)
+### ES modules
 
 <!-- fulky:skip-test -->
 
 ```js
-import chai from 'chai';
+import * as chai from 'chai';
 import chaiImmutable from 'chai-immutable';
 
 chai.use(chaiImmutable);
