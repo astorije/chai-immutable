@@ -1,7 +1,3 @@
-[![npm Version](https://img.shields.io/npm/v/chai-immutable.svg)](https://npmjs.org/package/chai-immutable)
-[![License](https://img.shields.io/npm/l/chai-immutable.svg)](LICENSE)
-[![CI](https://github.com/astorije/chai-immutable/actions/workflows/ci.yml/badge.svg)](https://github.com/astorije/chai-immutable/actions/workflows/ci.yml)
-
 # Chai Immutable
 
 This plugin provides a set of [Chai](https://www.chaijs.com/) assertions for [Immutable](https://immutable-js.com/), the library of immutable JavaScript collections.
