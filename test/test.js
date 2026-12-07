@@ -44,6 +44,20 @@ function fail(fn, msg) {
   }
 }
 
+/**
+ * Test helper to run a function with Chai's truncation of long values in
+ * failure messages turned off, as users do to see full values.
+ */
+function withoutTruncation(fn) {
+  const { truncateThreshold } = chai.config;
+  chai.config.truncateThreshold = 0;
+  try {
+    fn();
+  } finally {
+    chai.config.truncateThreshold = truncateThreshold;
+  }
+}
+
 describe('chai-immutable', function () {
   const list3 = List.of(1, 2, 3);
   const deepMap = new Map({ foo: 'bar', list: List.of(1, 2, 3) });
@@ -250,8 +264,24 @@ describe('chai-immutable', function () {
       // See https://github.com/astorije/chai-immutable/issues/7
       it('should display a helpful failure output on big objects', function () {
         const lengthyMap = new Map({ foo: 'foo foo foo foo foo foo foo foo ' });
-        fail(() => expect(lengthyMap).to.include('not-foo'), /(foo ){8}/);
-        fail(() => expect(lengthyMap).to.deep.include('not-foo'), /(foo ){8}/);
+
+        // Chai shortens long values, but the collection stays readable
+        fail(
+          () => expect(lengthyMap).to.include('not-foo'),
+          /expected 'Map \{ "foo": "foo foo/
+        );
+        fail(
+          () => expect(lengthyMap).to.deep.include('not-foo'),
+          /expected 'Map \{ "foo": "foo foo/
+        );
+
+        withoutTruncation(() => {
+          fail(() => expect(lengthyMap).to.include('not-foo'), /(foo ){8}/);
+          fail(
+            () => expect(lengthyMap).to.deep.include('not-foo'),
+            /(foo ){8}/
+          );
+        });
       });
 
       it('should fail given an inexisting value', function () {
@@ -421,12 +451,23 @@ describe('chai-immutable', function () {
       it('should display a helpful failure output on big objects', function () {
         const lengthyMap = new Map({ foo: 'foo foo foo foo foo foo foo foo ' });
 
-        fail(() => expect(lengthyMap).to.have.keys('not-foo'), /(foo ){8}/);
-
+        // Chai shortens long values, but the collection stays readable
+        fail(
+          () => expect(lengthyMap).to.have.keys('not-foo'),
+          /expected 'Map \{ "foo": "foo foo/
+        );
         fail(
           () => expect(lengthyMap).to.have.deep.keys('not-foo'),
-          /(foo ){8}/
+          /expected 'Map \{ "foo": "foo foo/
         );
+
+        withoutTruncation(() => {
+          fail(() => expect(lengthyMap).to.have.keys('not-foo'), /(foo ){8}/);
+          fail(
+            () => expect(lengthyMap).to.have.deep.keys('not-foo'),
+            /(foo ){8}/
+          );
+        });
       });
 
       it('should pass against Lists', function () {
