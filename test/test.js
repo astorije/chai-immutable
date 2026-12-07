@@ -14,18 +14,11 @@ function clone(obj) {
   return copy;
 }
 
-// These can be global if they are coming from a browser environment, so `let`
-// cannot be used here.
-var chai; // eslint-disable-line no-var
-var chaiImmutable; // eslint-disable-line no-var
-var Immutable; // eslint-disable-line no-var
+const chai = require('chai');
+const Immutable = require('immutable');
+const chaiImmutable = require('../chai-immutable');
 
-if (!chai) {
-  chai = require('chai');
-  chaiImmutable = require('../chai-immutable');
-  Immutable = require('immutable');
-  chai.use(chaiImmutable);
-}
+chai.use(chaiImmutable);
 
 const clonedImmutable = clone(Immutable);
 

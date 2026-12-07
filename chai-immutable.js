@@ -1,18 +1,8 @@
 'use strict';
 
-((context, factory) => {
-  if (
-    typeof require === 'function' &&
-    typeof exports === 'object' &&
-    typeof module === 'object'
-  ) {
-    // Node.js
-    module.exports = factory(require('immutable'));
-  } else {
-    // Other environments (usually <script> tag)
-    context.chai.use(factory(context.Immutable));
-  }
-})(this, (Immutable) => (chai, utils) => {
+const Immutable = require('immutable');
+
+module.exports = (chai, utils) => {
   // Immutable 3 only has `Iterable.isIterable` and `Iterable.isIndexed`,
   // Immutable 5 only has `isCollection` and `isIndexed`, Immutable 4 has both.
   const isCollection =
@@ -953,4 +943,4 @@
   assert.sizeOf = (collection, expected) => {
     new Assertion(collection).size(expected);
   };
-});
+};
