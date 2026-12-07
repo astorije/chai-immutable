@@ -207,6 +207,26 @@ describe('chai-immutable', function () {
 
         expect(list1).to.not.referenceEqual(list2);
       });
+
+      it('should fail for different immutable collections with equal values', function () {
+        const list1 = List.of(1, 2, 3);
+        const list2 = List.of(1, 2, 3);
+
+        fail(
+          () => expect(list1).to.referenceEqual(list2),
+          'expected [ 1, 2, 3 ] reference to equal [ 1, 2, 3 ]'
+        );
+      });
+
+      it('should fail using `not` for equal references', function () {
+        const list1 = List.of(1, 2, 3);
+        const list2 = list1;
+
+        fail(
+          () => expect(list1).to.not.referenceEqual(list2),
+          'expected [ 1, 2, 3 ] reference to not equal [ 1, 2, 3 ]'
+        );
+      });
     });
 
     describe('include method', function () {
