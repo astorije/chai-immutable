@@ -1,0 +1,10 @@
+{
+  "all": true,
+  "include": ["chai-immutable.js"],
+  "reporter": ["text", "html"],
+  "check-coverage": true,
+  "statements": 98,
+  "branches": 95,
+  "functions": 100,
+  "lines": 98
+}

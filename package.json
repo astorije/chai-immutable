@@ -15,7 +15,8 @@
     "eslint-check:test": "eslint-config-prettier test/test.js",
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",
-    "test:mocha": "nyc mocha"
+    "test:mocha": "mocha",
+    "coverage": "c8 mocha"
   },
   "repository": {
     "type": "git",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "c8": "12.0.0",
     "chai": "6.3.0",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
@@ -57,7 +59,6 @@
     "immutable": "5.2.1",
     "mocha": "12.0.3",
     "npm-run-all2": "9.1.0",
-    "nyc": "18.0.0",
     "prettier": "3.10.2"
   },
   "resolutions": {
