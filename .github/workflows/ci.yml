@@ -8,17 +8,46 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the run for the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+
   test:
-    name: Node ${{ matrix.node }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }}
+    name: Test (Node ${{ matrix.node }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        # https://github.com/nodejs/Release
+        # Every supported Node version (https://github.com/nodejs/Release)
+        # against every supported Immutable version, on Linux
+        os: [ubuntu-latest]
         node: [22, 24, 26]
-        os: [ubuntu-latest, windows-latest, macos-latest]
         immutable: [3, 4]
+        # Other OSes catch platform issues (paths, line endings), which do not
+        # depend on the Node or Immutable version, so one job each is enough
+        include:
+          - os: macos-latest
+            node: 24
+            immutable: 3
+          - os: windows-latest
+            node: 24
+            immutable: 3
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
