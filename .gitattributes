@@ -1,0 +1,3 @@
+# Keep LF line endings on every platform: Prettier and the README tests
+# (fulky) fail on CRLF, which Git for Windows checks out by default.
+* text=auto eol=lf
