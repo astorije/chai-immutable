@@ -442,6 +442,14 @@ Similarly to `length`/`lengthOf`, `sizeOf` is an alias of `size`:
 expect(List.of(1, 2, 3)).to.have.sizeOf(3);
 ```
 
+`length` and `lengthOf` also check the size of an immutable collection,
+the way Chai checks the size of a `Map` or a `Set`:
+
+```js
+expect(List.of(1, 2, 3)).to.have.lengthOf(3);
+expect(List.of(1, 2, 3)).to.have.length.above(2);
+```
+
 ## TDD API Reference (Assert)
 
 ### .equal(actual, expected)
@@ -533,6 +541,12 @@ Asserts that the immutable collection has the expected size.
 ```js
 assert.sizeOf(List.of(1, 2, 3), 3);
 assert.sizeOf(new List(), 0);
+```
+
+Chai's `lengthOf` also works with immutable collections:
+
+```js
+assert.lengthOf(List.of(1, 2, 3), 3);
 ```
 
 ### .isImmutable(value)

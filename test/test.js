@@ -1062,6 +1062,46 @@ describe("chai-immutable", function () {
       });
     });
 
+    describe("length and lengthOf", function () {
+      it("should check the size of a collection", function () {
+        expect(list3).to.have.lengthOf(3);
+        expect(list3).to.have.length(3);
+        expect(new Map({ a: 1 })).to.have.lengthOf(1);
+        expect(new List()).to.have.lengthOf(0);
+      });
+
+      it("should pass using `not` given a different size", function () {
+        expect(list3).to.not.have.lengthOf(42);
+      });
+
+      it("should fail given a different size", function () {
+        fail(
+          () => expect(list3).to.have.lengthOf(42),
+          "expected List [ 1, 2, 3 ] to have size 42 but got 3",
+        );
+      });
+
+      it("should fail using `not` given the same size", function () {
+        fail(() => expect(list3).to.not.have.lengthOf(3));
+      });
+
+      it("should chain to a comparison of the size", function () {
+        expect(list3).to.have.length.above(2);
+        expect(list3).to.have.lengthOf.below(4);
+        expect(list3).to.have.length.within(2, 4);
+        expect(list3).to.have.length.least(3);
+        expect(list3).to.have.length.most(3);
+        fail(() => expect(list3).to.have.length.above(3));
+      });
+
+      it("should not affect the original assertions", function () {
+        expect([1, 2, 3]).to.have.lengthOf(3);
+        expect("foo").to.have.length.above(2);
+        expect(new globalThis.Map([["a", 1]])).to.have.lengthOf(1);
+        fail(() => expect([1, 2, 3]).to.have.lengthOf(42));
+      });
+    });
+
     // See https://github.com/astorije/chai-immutable/issues/207
     describe("custom messages", function () {
       it("should be shown when equal fails", function () {
@@ -1398,6 +1438,18 @@ describe("chai-immutable", function () {
           () => assert.isNotImmutable(list3),
           "expected List [ 1, 2, 3 ] to not be immutable",
         );
+      });
+    });
+
+    describe("lengthOf assertion", function () {
+      it("should check the size of a collection", function () {
+        assert.lengthOf(list3, 3);
+        fail(() => assert.lengthOf(list3, 42));
+      });
+
+      it("should not affect the original assertion", function () {
+        assert.lengthOf([1, 2, 3], 3);
+        fail(() => assert.lengthOf([1, 2, 3], 42));
       });
     });
 
