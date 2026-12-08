@@ -422,6 +422,92 @@ describe("chai-immutable", function () {
       });
     });
 
+    // Chai has `containSubset` since version 5.2, and CI also runs the tests
+    // with earlier versions
+    if (typeof assert.containsSubset === "function") {
+      // eslint-disable-next-line mocha/no-conditional-tests
+      describe("containSubset method", function () {
+        const map = new Map({ a: 1, b: 2 });
+
+        it("should accept an immutable collection as target", function () {
+          expect(map).to.containSubset({ a: 1 });
+          expect(List.of(1, 2, 3)).to.containSubset([3, 1]);
+          expect(new (Immutable.Record({ a: 1, b: 2 }))()).to.containSubset({
+            a: 1,
+          });
+        });
+
+        it("should accept an immutable collection as subset", function () {
+          expect(map).to.containSubset(new Map({ a: 1 }));
+          expect({ a: 1, b: 2 }).to.containSubset(new Map({ a: 1 }));
+        });
+
+        it("should accept immutable collections inside values", function () {
+          expect({ list: List.of(1, 2), b: 2 }).to.containSubset({
+            list: List.of(1, 2),
+          });
+          expect([{ list: List.of(1, 2) }]).to.containSubset([
+            { list: [1, 2] },
+          ]);
+          expect(new Map({ list: List.of(1, 2) })).to.containSubset({
+            list: [1, 2],
+          });
+
+          const withoutPrototype = Object.create(null);
+          withoutPrototype.list = List.of(1, 2);
+          expect(withoutPrototype).to.containSubset({ list: [1, 2] });
+        });
+
+        it("should accept values that contain themselves", function () {
+          const value = { list: List.of(1, 2) };
+          value.self = value;
+          expect(value).to.containSubset({ list: [1, 2] });
+        });
+
+        it("should keep the functions of the subset", function () {
+          expect(map).to.containSubset({ a: (a) => a > 0 });
+        });
+
+        it("should pass using `not` given a value not in the target", function () {
+          expect(map).to.not.containSubset({ c: 3 });
+          expect({ list: List.of(1, 2) }).to.not.containSubset({
+            list: List.of(3),
+          });
+        });
+
+        it("should fail given a value not in the target", function () {
+          fail(
+            () => expect(map).to.containSubset({ c: 3 }),
+            "expected { a: 1, b: 2 } to contain subset { c: 3 }",
+          );
+        });
+
+        it("should fail using `not` given a value in the target", function () {
+          fail(() => expect(map).to.not.containSubset({ a: 1 }));
+        });
+
+        it("should keep the target for the rest of the chain", function () {
+          expect(map).to.containSubset({ a: 1 }).and.to.be.immutable;
+        });
+
+        it("should not affect the original assertion", function () {
+          const date = new Date(0);
+          expect({ a: 1, b: [2, 3], date }).to.containSubset({
+            b: [3],
+            date: new Date(0),
+          });
+          fail(() => expect({ a: 1 }).to.containSubset({ a: 2 }));
+        });
+
+        it("should work with the assert interface", function () {
+          assert.containsSubset(map, { a: 1 });
+          assert.containSubset(map, new Map({ a: 1 }));
+          assert.doesNotContainSubset(map, { c: 3 });
+          fail(() => assert.containsSubset(map, { c: 3 }, "oops"), /^oops: /);
+        });
+      });
+    }
+
     describe("keys method", function () {
       const obj = { x: 1, y: 2 };
       const map = new Map(obj);

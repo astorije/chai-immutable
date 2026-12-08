@@ -313,6 +313,79 @@ module.exports = (chai, utils) => {
   });
 
   /**
+   * ### .containSubset(subset)
+   *
+   * Chai's `containSubset`, from Chai 5.2, also works with immutable
+   * collections, as the target, as the expected subset, or inside them. They
+   * are compared as their plain JavaScript versions.
+   *
+   * ```js
+   * expect(new Map({ a: 1, b: 2 })).to.containSubset({ a: 1 });
+   * expect(new Map({ a: 1, b: 2 })).to.containSubset(new Map({ a: 1 }));
+   * expect({ list: List.of(1, 2) }).to.containSubset({ list: List.of(1, 2) });
+   * ```
+   *
+   * @name containSubset
+   * @param {Mixed} subset
+   * @namespace BDD
+   * @api public
+   */
+
+  function isPlainObject(value) {
+    if (value === null || typeof value !== "object") {
+      return false;
+    }
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  }
+
+  // Plain JavaScript version of a value, including of the Immutable values
+  // inside its arrays and plain objects. Other values are used as is, and so
+  // are arrays and plain objects with no Immutable value inside.
+  function toPlain(value, seen = new WeakSet()) {
+    if (isImmutable(value)) {
+      return value.toJS();
+    }
+
+    if (!Array.isArray(value) && !isPlainObject(value)) {
+      return value;
+    }
+
+    // Arrays and objects that contain themselves
+    if (seen.has(value)) {
+      return value;
+    }
+    seen.add(value);
+
+    const entries = Object.entries(value).map(([key, item]) => [
+      key,
+      toPlain(item, seen),
+    ]);
+
+    if (entries.every(([key, item]) => item === value[key])) {
+      return value;
+    }
+
+    return Array.isArray(value)
+      ? entries.map(([, item]) => item)
+      : Object.fromEntries(entries);
+  }
+
+  Assertion.overwriteMethod(
+    "containSubset",
+    (_super) =>
+      function (subset) {
+        const obj = this._obj;
+        this._obj = toPlain(obj);
+        try {
+          _super.call(this, toPlain(subset));
+        } finally {
+          this._obj = obj;
+        }
+      },
+  );
+
+  /**
    * ### .keys(key1[, key2[, ...]])
    *
    * Asserts that the target collection has the given keys.
@@ -1070,6 +1143,29 @@ module.exports = (chai, utils) => {
    */
 
   assert.notReferenceEqual = originalNotEqual;
+
+  /**
+   * ### .containsSubset(actual, subset)
+   *
+   * Chai's `containsSubset` (alias `containSubset`) and
+   * `doesNotContainSubset`, from Chai 5.2, also work with immutable
+   * collections, as `actual`, as `subset`, or inside them. They are compared
+   * as their plain JavaScript versions.
+   *
+   * ```js
+   * assert.containsSubset(new Map({ a: 1, b: 2 }), { a: 1 });
+   * assert.containsSubset(new Map({ a: 1, b: 2 }), new Map({ a: 1 }));
+   * assert.doesNotContainSubset(new Map({ a: 1, b: 2 }), { c: 3 });
+   * ```
+   *
+   * @name containsSubset
+   * @alias containSubset
+   * @param {Mixed} actual
+   * @param {Mixed} subset
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
 
   /**
    * ### .sizeOf(collection, length)

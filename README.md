@@ -124,6 +124,7 @@ replaces this behavior.
   - [`.equal(collection)`](#equalcollection)
   - [`.referenceEqual(value)`](#referenceequalvalue)
   - [`.include(value)`](#includevalue)
+  - [`.containSubset(subset)`](#containsubsetsubset)
   - [`.keys(key1[, key2[, ...]])`](#keyskey1-key2-)
   - [`.property(path[, val])`](#propertypath-val)
   - [`.size(value)`](#sizevalue)
@@ -132,6 +133,7 @@ replaces this behavior.
   - [`.referenceEqual(actual, expected)`](#referenceequalactual-expected)
   - [`.notEqual(actual, expected)`](#notequalactual-expected)
   - [`.notReferenceEqual(actual, expected)`](#notreferenceequalactual-expected)
+  - [`.containsSubset(actual, subset)`](#containssubsetactual-subset)
   - [`.sizeOf(collection, length)`](#sizeofcollection-length)
   - [`.isImmutable(value)`](#isimmutablevalue)
   - [`.isNotImmutable(value)`](#isnotimmutablevalue)
@@ -222,6 +224,22 @@ expect(new List([1, 2, 3])).to.deep.include(2);
 expect(new Map({ foo: "bar", hello: "world" })).to.include("bar");
 expect(new Map({ a: 1, b: 2, c: 3 })).to.include(new Map({ a: 1, b: 2 }));
 expect(new Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
+```
+
+### .containSubset(subset)
+
+- **@param** _{ Mixed }_ subset
+
+Chai's `containSubset`, from Chai 5.2, also works with immutable
+collections, as the target, as the expected subset, or inside them. They
+are compared as their plain JavaScript versions.
+
+<!-- fulky:skip-test -->
+
+```js
+expect(new Map({ a: 1, b: 2 })).to.containSubset({ a: 1 });
+expect(new Map({ a: 1, b: 2 })).to.containSubset(new Map({ a: 1 }));
+expect({ list: List.of(1, 2) }).to.containSubset({ list: List.of(1, 2) });
 ```
 
 ### .keys(key1[, key2[, ...]])
@@ -528,6 +546,25 @@ const b = a;
 const c = List.of(1, 2, 3);
 assert.throws(() => assert.notReferenceEqual(a, b));
 assert.notReferenceEqual(a, c);
+```
+
+### .containsSubset(actual, subset)
+
+- **@param** _{ Mixed }_ actual
+- **@param** _{ Mixed }_ subset
+- **@param** _{ String }_ message (optional)
+
+Chai's `containsSubset` (alias `containSubset`) and
+`doesNotContainSubset`, from Chai 5.2, also work with immutable
+collections, as `actual`, as `subset`, or inside them. They are compared
+as their plain JavaScript versions.
+
+<!-- fulky:skip-test -->
+
+```js
+assert.containsSubset(new Map({ a: 1, b: 2 }), { a: 1 });
+assert.containsSubset(new Map({ a: 1, b: 2 }), new Map({ a: 1 }));
+assert.doesNotContainSubset(new Map({ a: 1, b: 2 }), { c: 3 });
 ```
 
 ### .sizeOf(collection, length)
