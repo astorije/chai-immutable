@@ -1,4 +1,5 @@
 {
-  "extends": ["config:recommended", ":rebaseStalePrs"],
+  "extends": ["config:recommended"],
+  "rebaseWhen": "conflicted",
   "labels": ["dependencies"]
 }
