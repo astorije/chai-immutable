@@ -1,7 +1,7 @@
 {
   "name": "chai-immutable",
   "version": "2.1.0",
-  "description": "Chai assertions for Immutable collections",
+  "description": "Chai assertions for Immutable collections in JavaScript and TypeScript",
   "main": "chai-immutable.js",
   "types": "chai-immutable.d.ts",
   "exports": {
