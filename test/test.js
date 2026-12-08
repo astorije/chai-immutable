@@ -119,14 +119,14 @@ describe('chai-immutable', function () {
       it('should fail given a value that is not Immutable', function () {
         fail(
           () => expect([1, 2, 3]).to.be.immutable,
-          'expected [ 1, 2, 3 ] to be immutable'
+          'expected [ 1, 2, 3 ] to be immutable',
         );
       });
 
       it('should fail using `not` given an Immutable value', function () {
         fail(
           () => expect(list3).to.not.be.immutable,
-          'expected List [ 1, 2, 3 ] to not be immutable'
+          'expected List [ 1, 2, 3 ] to not be immutable',
         );
       });
     });
@@ -199,13 +199,13 @@ describe('chai-immutable', function () {
         //  }
         fail(
           () => expect(actual).to.equal(expected),
-          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…'
+          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…',
         );
 
         withoutTruncation(() => {
           fail(
             () => expect(actual).to.equal(expected),
-            'expected Map { "foo": "foo foo foo foo foo foo foo foo" } to equal Map { "bar": "bar bar bar bar bar bar bar bar" }'
+            'expected Map { "foo": "foo foo foo foo foo foo foo foo" } to equal Map { "bar": "bar bar bar bar bar bar bar bar" }',
           );
         });
       });
@@ -216,14 +216,14 @@ describe('chai-immutable', function () {
 
         fail(
           () => expect(new List([1, 2])).to.equal(new Set([1, 2])),
-          'expected List [ 1, 2 ] to equal Set { 1, 2 }'
+          'expected List [ 1, 2 ] to equal Set { 1, 2 }',
         );
 
         // Immutable 3 considers a Record equal to a Map with the same values
         if (!Immutable.is(new FooRecord(), new Map({ a: 1, b: 2 }))) {
           fail(
             () => expect(new FooRecord()).to.equal(new Map({ a: 1, b: 2 })),
-            'expected Foo { a: 1, b: 2 } to equal Map { "a": 1, "b": 2 }'
+            'expected Foo { a: 1, b: 2 } to equal Map { "a": 1, "b": 2 }',
           );
         }
       });
@@ -231,11 +231,11 @@ describe('chai-immutable', function () {
       it('should fail given an expected value that is not Immutable', function () {
         fail(
           () => expect(list3).to.equal([1, 2, 3]),
-          'expected List [ 1, 2, 3 ] to equal [ 1, 2, 3 ]'
+          'expected List [ 1, 2, 3 ] to equal [ 1, 2, 3 ]',
         );
         fail(
           () => expect(list3).to.equal('foo'),
-          "expected List [ 1, 2, 3 ] to equal 'foo'"
+          "expected List [ 1, 2, 3 ] to equal 'foo'",
         );
       });
 
@@ -295,7 +295,7 @@ describe('chai-immutable', function () {
 
         fail(
           () => expect(list1).to.referenceEqual(list2),
-          'expected List [ 1, 2, 3 ] reference to equal List [ 1, 2, 3 ]'
+          'expected List [ 1, 2, 3 ] reference to equal List [ 1, 2, 3 ]',
         );
       });
 
@@ -305,14 +305,14 @@ describe('chai-immutable', function () {
 
         fail(
           () => expect(list1).to.not.referenceEqual(list2),
-          'expected List [ 1, 2, 3 ] reference to not equal List [ 1, 2, 3 ]'
+          'expected List [ 1, 2, 3 ] reference to not equal List [ 1, 2, 3 ]',
         );
       });
 
       it('should fail given an expected value that is not Immutable', function () {
         fail(
           () => expect(list3).to.referenceEqual('foo'),
-          "expected List [ 1, 2, 3 ] reference to equal 'foo'"
+          "expected List [ 1, 2, 3 ] reference to equal 'foo'",
         );
       });
     });
@@ -331,16 +331,16 @@ describe('chai-immutable', function () {
       it('should chain and pass given an existing key', function () {
         expect(new Map({ foo: 'bar', hello: 'world' })).to.include.keys('foo');
         expect(new Map({ foo: 'bar', hello: 'world' })).to.deep.include.keys(
-          'foo'
+          'foo',
         );
       });
 
       it('should chain and pass using `not` given an inexisting key', function () {
         expect(new Map({ foo: 'bar', hello: 'world' })).to.not.include.keys(
-          'not-foo'
+          'not-foo',
         );
         expect(
-          new Map({ foo: 'bar', hello: 'world' })
+          new Map({ foo: 'bar', hello: 'world' }),
         ).to.not.deep.include.keys('not-foo');
       });
 
@@ -369,18 +369,18 @@ describe('chai-immutable', function () {
         // Chai shortens long values, but the collection stays readable
         fail(
           () => expect(lengthyMap).to.include('not-foo'),
-          /expected 'Map \{ "foo": "foo foo/
+          /expected 'Map \{ "foo": "foo foo/,
         );
         fail(
           () => expect(lengthyMap).to.deep.include('not-foo'),
-          /expected 'Map \{ "foo": "foo foo/
+          /expected 'Map \{ "foo": "foo foo/,
         );
 
         withoutTruncation(() => {
           fail(() => expect(lengthyMap).to.include('not-foo'), /(foo ){8}/);
           fail(
             () => expect(lengthyMap).to.deep.include('not-foo'),
-            /(foo ){8}/
+            /(foo ){8}/,
           );
         });
       });
@@ -398,26 +398,26 @@ describe('chai-immutable', function () {
       it('should chain and fail given an inexisting key', function () {
         fail(() =>
           expect(new Map({ foo: 'bar', hello: 'world' })).to.include.keys(
-            'not-foo'
-          )
+            'not-foo',
+          ),
         );
         fail(() =>
           expect(new Map({ foo: 'bar', hello: 'world' })).to.deep.include.keys(
-            'not-foo'
-          )
+            'not-foo',
+          ),
         );
       });
 
       it('should chain and fail using `not` given an existing key', function () {
         fail(() =>
           expect(new Map({ foo: 'bar', hello: 'world' })).to.not.include.keys(
-            'foo'
-          )
+            'foo',
+          ),
         );
         fail(() =>
           expect(
-            new Map({ foo: 'bar', hello: 'world' })
-          ).to.not.deep.include.keys('foo')
+            new Map({ foo: 'bar', hello: 'world' }),
+          ).to.not.deep.include.keys('foo'),
         );
       });
     });
@@ -459,7 +459,7 @@ describe('chai-immutable', function () {
         expect(symbolMap).to.not.have.key(Symbol('foo'));
         fail(
           () => expect(symbolMap).to.have.all.keys(foo, 'baz'),
-          "to have keys Symbol(foo), and 'baz'"
+          "to have keys Symbol(foo), and 'baz'",
         );
       });
 
@@ -572,18 +572,18 @@ describe('chai-immutable', function () {
         // Chai shortens long values, but the collection stays readable
         fail(
           () => expect(lengthyMap).to.have.keys('not-foo'),
-          /expected 'Map \{ "foo": "foo foo/
+          /expected 'Map \{ "foo": "foo foo/,
         );
         fail(
           () => expect(lengthyMap).to.have.deep.keys('not-foo'),
-          /expected 'Map \{ "foo": "foo foo/
+          /expected 'Map \{ "foo": "foo foo/,
         );
 
         withoutTruncation(() => {
           fail(() => expect(lengthyMap).to.have.keys('not-foo'), /(foo ){8}/);
           fail(
             () => expect(lengthyMap).to.have.deep.keys('not-foo'),
-            /(foo ){8}/
+            /(foo ){8}/,
           );
         });
       });
@@ -709,7 +709,7 @@ describe('chai-immutable', function () {
           expect({ x: 1, y: { x: 2, y: 3 } }).to.have.nested.property('y.x', 2);
           expect({ x: 1, y: { x: 2, y: 3 } }).to.have.nested.deep.property(
             'y.x',
-            2
+            2,
           );
         });
 
@@ -719,14 +719,14 @@ describe('chai-immutable', function () {
           expect({ x: 1, y: { x: 2 } }).not.to.have.nested.property('z.z', 42);
           expect({ x: 1, y: { x: 2 } }).not.to.have.nested.deep.property(
             'z.z',
-            42
+            42,
           );
         });
 
         it('should fail given an inexisting property', function () {
           fail(() => expect(nestedObj).to.have.nested.property(['y', 'z']));
           fail(() =>
-            expect(nestedObj).to.have.nested.deep.property(['y', 'z'])
+            expect(nestedObj).to.have.nested.deep.property(['y', 'z']),
           );
         });
 
@@ -755,19 +755,19 @@ describe('chai-immutable', function () {
         it('should fail using `not` given an existing property', function () {
           fail(() => expect(nestedObj).not.to.have.nested.property(['y', 'x']));
           fail(() =>
-            expect(nestedObj).not.to.have.nested.deep.property(['y', 'x'])
+            expect(nestedObj).not.to.have.nested.deep.property(['y', 'x']),
           );
         });
 
         it('should fail given a property with a bad value', function () {
           fail(() =>
-            expect(nestedObj).to.have.nested.property(['y', 'x'], 'different')
+            expect(nestedObj).to.have.nested.property(['y', 'x'], 'different'),
           );
           fail(() =>
             expect(nestedObj).to.have.nested.deep.property(
               ['y', 'x'],
-              'different'
-            )
+              'different',
+            ),
           );
         });
 
@@ -778,21 +778,21 @@ describe('chai-immutable', function () {
 
         it('should fail using `not` given a property with good value', function () {
           fail(() =>
-            expect(nestedObj).not.to.have.nested.property(['y', 'x'], 2)
+            expect(nestedObj).not.to.have.nested.property(['y', 'x'], 2),
           );
           fail(() =>
-            expect(nestedObj).not.to.have.nested.deep.property(['y', 'x'], 2)
+            expect(nestedObj).not.to.have.nested.deep.property(['y', 'x'], 2),
           );
         });
 
         it('should pass using `not` given a property with a bad value', function () {
           expect(nestedObj).not.to.have.nested.property(
             ['y', 'x'],
-            'different'
+            'different',
           );
           expect(nestedObj).not.to.have.nested.deep.property(
             ['y', 'x'],
-            'different'
+            'different',
           );
         });
 
@@ -800,11 +800,11 @@ describe('chai-immutable', function () {
           const nestedObj2 = Immutable.fromJS({ foo: [{ bar: 42 }] });
           expect(nestedObj2).to.have.nested.property(
             'foo[0]',
-            new Map({ bar: 42 })
+            new Map({ bar: 42 }),
           );
           expect(nestedObj2).to.have.nested.deep.property(
             'foo[0]',
-            new Map({ bar: 42 })
+            new Map({ bar: 42 }),
           );
         });
       });
@@ -831,7 +831,7 @@ describe('chai-immutable', function () {
                 new Map({ name: 'Jane' }),
                 new Map({ name: 'John' }),
                 new Map({ name: 'Jim' }),
-              ])
+              ]),
             );
           expect(nestedObj2)
             .to.have.nested.deep.property('items')
@@ -840,18 +840,18 @@ describe('chai-immutable', function () {
                 new Map({ name: 'Jane' }),
                 new Map({ name: 'John' }),
                 new Map({ name: 'Jim' }),
-              ])
+              ]),
             );
         });
 
         it('should pass using `nested` starting with an index', function () {
           expect(nestedObj2.get('items')).to.have.nested.property(
             '[0].name',
-            'Jane'
+            'Jane',
           );
           expect(nestedObj2.get('items')).to.have.nested.deep.property(
             '[0].name',
-            'Jane'
+            'Jane',
           );
         });
 
@@ -868,7 +868,7 @@ describe('chai-immutable', function () {
           expect(nestedObj2).to.have.nested.property('items[2].name', 'Jim');
           expect(nestedObj2).to.have.nested.deep.property(
             'items[2].name',
-            'Jim'
+            'Jim',
           );
         });
 
@@ -883,7 +883,7 @@ describe('chai-immutable', function () {
           expect(nestedCss).to.have.nested.property('\\.link.\\[target\\]', 42);
           expect(nestedCss).to.have.nested.deep.property(
             '\\.link.\\[target\\]',
-            42
+            42,
           );
         });
       });
@@ -914,11 +914,11 @@ describe('chai-immutable', function () {
       it('should fail given a value that is not an Immutable collection', function () {
         fail(
           () => expect('foo').to.have.size(3),
-          "expected 'foo' to be an Immutable collection"
+          "expected 'foo' to be an Immutable collection",
         );
         fail(
           () => expect([1, 2, 3]).to.have.size.least(1),
-          'expected [ 1, 2, 3 ] to be an Immutable collection'
+          'expected [ 1, 2, 3 ] to be an Immutable collection',
         );
       });
 
@@ -1072,7 +1072,7 @@ describe('chai-immutable', function () {
       it('should be shown when referenceEqual fails', function () {
         fail(
           () => expect(list3).to.referenceEqual(new List(), 'oops'),
-          /^oops: /
+          /^oops: /,
         );
       });
 
@@ -1083,7 +1083,7 @@ describe('chai-immutable', function () {
       it('should be shown when property fails', function () {
         fail(
           () => expect(new Map()).to.have.property('a', 1, 'oops'),
-          /^oops: /
+          /^oops: /,
         );
       });
 
@@ -1134,7 +1134,7 @@ describe('chai-immutable', function () {
         //  }
         fail(
           () => assert.equal(actual, expected),
-          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…'
+          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…',
         );
       });
 
@@ -1382,7 +1382,7 @@ describe('chai-immutable', function () {
       it('should fail given a value that is not Immutable', function () {
         fail(
           () => assert.isImmutable([1, 2, 3]),
-          'expected [ 1, 2, 3 ] to be immutable'
+          'expected [ 1, 2, 3 ] to be immutable',
         );
       });
     });
@@ -1396,7 +1396,7 @@ describe('chai-immutable', function () {
       it('should fail given an Immutable value', function () {
         fail(
           () => assert.isNotImmutable(list3),
-          'expected List [ 1, 2, 3 ] to not be immutable'
+          'expected List [ 1, 2, 3 ] to not be immutable',
         );
       });
     });

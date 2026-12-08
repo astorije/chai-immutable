@@ -47,7 +47,7 @@ module.exports = (chai, utils) => {
   function assertIsCollection(obj, msg) {
     new Assertion(obj, msg).assert(
       isCollection(obj),
-      'expected #{this} to be an Immutable collection'
+      'expected #{this} to be an Immutable collection',
     );
   }
 
@@ -83,12 +83,12 @@ module.exports = (chai, utils) => {
           this.assert(
             size === 0,
             'expected #{this} to be empty but got size #{act}',
-            'expected #{this} to not be empty'
+            'expected #{this} to not be empty',
           );
         } else {
           _super.apply(this, arguments);
         }
-      }
+      },
   );
 
   /**
@@ -168,7 +168,7 @@ module.exports = (chai, utils) => {
           `expected ${actual} to not equal ${expected}`,
           toJS(collection),
           toJS(obj),
-          true
+          true,
         );
       } else {
         _super.apply(this, arguments);
@@ -222,7 +222,7 @@ module.exports = (chai, utils) => {
         `expected ${actual} reference to not equal ${expected}`,
         toJS(collection),
         toJS(obj),
-        true
+        true,
       );
     };
   }
@@ -274,7 +274,7 @@ module.exports = (chai, utils) => {
           'expected #{act} to include #{exp}',
           'expected #{act} to not include #{exp}',
           val,
-          obj.toString()
+          obj.toString(),
         );
       } else {
         _super.apply(this, arguments);
@@ -292,7 +292,7 @@ module.exports = (chai, utils) => {
     Assertion.overwriteChainableMethod(
       keyword,
       assertCollectionInclude,
-      chainCollectionInclude
+      chainCollectionInclude,
     );
   });
 
@@ -423,7 +423,7 @@ module.exports = (chai, utils) => {
                   'give a single Array|Object|String|Collection argument or ' +
                   'multiple String arguments',
                 null,
-                ssfi
+                ssfi,
               );
             }
             break;
@@ -471,7 +471,7 @@ module.exports = (chai, utils) => {
           `expected #{act} to not ${str}`,
           keys.slice(0).sort(utils.compareByInspect),
           obj.toString(),
-          true
+          true,
         );
       } else {
         _super.apply(this, arguments);
@@ -652,7 +652,7 @@ module.exports = (chai, utils) => {
             `expected #{this} to have ${descriptor}property ` +
               `${utils.inspect(path)}`,
             `expected #{this} to not have ${descriptor}property ` +
-              `${utils.inspect(path)}`
+              `${utils.inspect(path)}`,
           );
         }
 
@@ -671,7 +671,7 @@ module.exports = (chai, utils) => {
             `expected #{this} to not have ${descriptor}property ` +
               `${utils.inspect(path)} of #{act}`,
             val,
-            value
+            value,
           );
         }
 
@@ -733,7 +733,7 @@ module.exports = (chai, utils) => {
       'expected #{this} to have size #{exp} but got #{act}',
       'expected #{this} to not have size #{act}',
       n,
-      size
+      size,
     );
   }
 
@@ -744,7 +744,7 @@ module.exports = (chai, utils) => {
   Assertion.addChainableMethod(
     'size',
     assertCollectionSize,
-    chainCollectionSize
+    chainCollectionSize,
   );
   Assertion.addMethod('sizeOf', assertCollectionSize);
 
@@ -768,7 +768,7 @@ module.exports = (chai, utils) => {
           'expected #{this} to not have a size of at least #{exp} but got ' +
             '#{act}',
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -794,7 +794,7 @@ module.exports = (chai, utils) => {
           'expected #{this} to not have a size of at most #{exp} but got ' +
             '#{act}',
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -819,7 +819,7 @@ module.exports = (chai, utils) => {
           'expected #{this} to have a size above #{exp} but got #{act}',
           'expected #{this} to not have a size above #{exp} but got #{act}',
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -844,7 +844,7 @@ module.exports = (chai, utils) => {
           'expected #{this} to have a size below #{exp} but got #{act}',
           'expected #{this} to not have a size below #{exp} but got #{act}',
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -885,12 +885,12 @@ module.exports = (chai, utils) => {
             'expected #{this} to have a size within #{exp} but got #{act}',
             'expected #{this} to not have a size within #{exp} but got #{act}',
             `${min}..${max}`,
-            size
+            size,
           );
         } else {
           _super.apply(this, arguments);
         }
-      }
+      },
   );
 
   /**

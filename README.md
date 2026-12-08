@@ -233,7 +233,7 @@ expect(new List(['x', 'y'])).to.have.all.keys([0, 1]);
 // Values in the passed object are ignored:
 expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys({ bar: 6, foo: 7 });
 expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(
-  new Map({ bar: 6, foo: 7 })
+  new Map({ bar: 6, foo: 7 }),
 );
 expect(new List(['x', 'y'])).to.have.all.keys({ 0: 4, 1: 5 });
 ```
@@ -335,19 +335,19 @@ starting point of a `nested.property`.
 
 ```js
 expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
-  'a.b[1]'
+  'a.b[1]',
 );
 expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
   'a.b[1]',
-  'y'
+  'y',
 );
 expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
   ['a', 'b', 1],
-  'y'
+  'y',
 );
 expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
   new List(['a', 'b', 1]),
-  'y'
+  'y',
 );
 ```
 
@@ -356,7 +356,7 @@ adding two backslashes before them.
 
 ```js
 expect(Immutable.fromJS({ '.a': { '[b]': 'x' } })).to.have.nested.property(
-  '\\.a.\\[b\\]'
+  '\\.a.\\[b\\]',
 );
 ```
 
