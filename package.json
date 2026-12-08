@@ -17,11 +17,9 @@
   ],
   "scripts": {
     "format": "run-s -c \"lint:eslint --fix\" \"lint:prettier --write\"",
-    "lint": "run-s -c lint:* eslint-check:*",
+    "lint": "run-s -c lint:*",
     "lint:eslint": "eslint . --report-unused-disable-directives",
     "lint:prettier": "prettier --list-different .",
-    "eslint-check:main": "eslint-config-prettier chai-immutable.js",
-    "eslint-check:test": "eslint-config-prettier test/test.js",
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",
     "test:mocha": "mocha",
