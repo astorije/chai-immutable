@@ -63,6 +63,6 @@
   },
   "resolutions": {
     "glob": "15.0.2",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.11"
   }
 }
