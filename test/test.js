@@ -88,7 +88,6 @@ describe('chai-immutable', function () {
     });
 
     describe('immutable property', function () {
-      // See https://github.com/astorije/chai-immutable/issues/10
       it('should pass given Immutable collections and records', function () {
         const FooRecord = Immutable.Record({ a: 1 });
 
