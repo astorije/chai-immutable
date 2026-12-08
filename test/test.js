@@ -145,7 +145,8 @@ describe('chai-immutable', function () {
       it('should display a helpful failure output on big objects', function () {
         const actual = new Map({ foo: 'foo foo foo foo foo foo foo foo' });
         const expected = new Map({ bar: 'bar bar bar bar bar bar bar bar' });
-        // AssertionError: expected { Object (foo) } to equal { Object (bar) }
+        // AssertionError: expected Map { "foo": "foo foo foo foo foo foo fo… to
+        // equal Map { "bar": "bar bar bar bar bar bar ba…
         // + expected - actual
         //
         //  {
@@ -154,7 +155,43 @@ describe('chai-immutable', function () {
         //  }
         fail(
           () => expect(actual).to.equal(expected),
-          'expected { Object (foo) } to equal { Object (bar) }'
+          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…'
+        );
+
+        withoutTruncation(() => {
+          fail(
+            () => expect(actual).to.equal(expected),
+            'expected Map { "foo": "foo foo foo foo foo foo foo foo" } to equal Map { "bar": "bar bar bar bar bar bar bar bar" }'
+          );
+        });
+      });
+
+      // See https://github.com/astorije/chai-immutable/issues/37
+      it('should show the type of values in failure messages', function () {
+        const FooRecord = Immutable.Record({ a: 1, b: 2 }, 'Foo');
+
+        fail(
+          () => expect(new List([1, 2])).to.equal(new Set([1, 2])),
+          'expected List [ 1, 2 ] to equal Set { 1, 2 }'
+        );
+
+        // Immutable 3 considers a Record equal to a Map with the same values
+        if (!Immutable.is(new FooRecord(), new Map({ a: 1, b: 2 }))) {
+          fail(
+            () => expect(new FooRecord()).to.equal(new Map({ a: 1, b: 2 })),
+            'expected Foo { a: 1, b: 2 } to equal Map { "a": 1, "b": 2 }'
+          );
+        }
+      });
+
+      it('should fail given an expected value that is not Immutable', function () {
+        fail(
+          () => expect(list3).to.equal([1, 2, 3]),
+          'expected List [ 1, 2, 3 ] to equal [ 1, 2, 3 ]'
+        );
+        fail(
+          () => expect(list3).to.equal('foo'),
+          "expected List [ 1, 2, 3 ] to equal 'foo'"
         );
       });
 
@@ -214,7 +251,7 @@ describe('chai-immutable', function () {
 
         fail(
           () => expect(list1).to.referenceEqual(list2),
-          'expected [ 1, 2, 3 ] reference to equal [ 1, 2, 3 ]'
+          'expected List [ 1, 2, 3 ] reference to equal List [ 1, 2, 3 ]'
         );
       });
 
@@ -224,7 +261,14 @@ describe('chai-immutable', function () {
 
         fail(
           () => expect(list1).to.not.referenceEqual(list2),
-          'expected [ 1, 2, 3 ] reference to not equal [ 1, 2, 3 ]'
+          'expected List [ 1, 2, 3 ] reference to not equal List [ 1, 2, 3 ]'
+        );
+      });
+
+      it('should fail given an expected value that is not Immutable', function () {
+        fail(
+          () => expect(list3).to.referenceEqual('foo'),
+          "expected List [ 1, 2, 3 ] reference to equal 'foo'"
         );
       });
     });
@@ -966,7 +1010,8 @@ describe('chai-immutable', function () {
       it('should display a helpful failure output on big objects', function () {
         const actual = new Map({ foo: 'foo foo foo foo foo foo foo foo ' });
         const expected = new Map({ bar: 'bar bar bar bar bar bar bar bar ' });
-        // AssertionError: expected { Object (foo) } to equal { Object (bar) }
+        // AssertionError: expected Map { "foo": "foo foo foo foo foo foo fo… to
+        // equal Map { "bar": "bar bar bar bar bar bar ba…
         // + expected - actual
         //
         //  {
@@ -975,7 +1020,7 @@ describe('chai-immutable', function () {
         //  }
         fail(
           () => assert.equal(actual, expected),
-          'expected { Object (foo) } to equal { Object (bar) }'
+          'expected Map { "foo": "foo foo foo foo foo foo fo… to equal Map { "bar": "bar bar bar bar bar bar ba…'
         );
       });
 
