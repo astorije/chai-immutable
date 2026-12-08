@@ -44,18 +44,20 @@ assert.equal(List.of(1, 2, 3), List.of(1, 2, 3), 'lists should be equal');
 
 ## Installation
 
-### Node.js
-
-Install via [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/):
+Install via [npm](https://www.npmjs.com/), [pnpm](https://pnpm.io/) or
+[Yarn](https://yarnpkg.com/):
 
 ```bash
 npm install --save-dev chai-immutable
+pnpm add --save-dev chai-immutable
 yarn add --dev chai-immutable
 ```
 
 This plugin supports Chai 4, 5 and 6 and Immutable 3, 4 and 5.
 
-You can then use this plugin as any other Chai plugins:
+You can then use this plugin like any other Chai plugin.
+
+### CommonJS
 
 <!-- fulky:skip-test -->
 
