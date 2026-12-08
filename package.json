@@ -72,7 +72,7 @@
     "prettier": "3.10.2",
     "typescript": "7.0.2"
   },
-  "resolutions": {
+  "overrides": {
     "glob": "15.0.2",
     "minimatch": "11.0.11"
   }
