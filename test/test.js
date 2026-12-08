@@ -1436,4 +1436,91 @@ describe("chai-immutable", function () {
       });
     });
   });
+
+  describe("collections inside other values", function () {
+    // Equal to `List.of(1, 2)`, but built differently, so that the two lists
+    // have different internal representations
+    const poppedList = List.of(1, 2, 3).pop();
+
+    describe("BDD interface", function () {
+      it("should compare them by value with eql", function () {
+        expect({ list: poppedList }).to.eql({ list: List.of(1, 2) });
+        expect([new Map({ a: 1, b: 2 })]).to.eql([new Map({ b: 2, a: 1 })]);
+        fail(() =>
+          expect({ list: poppedList }).to.eql({ list: List.of(1, 3) }),
+        );
+      });
+
+      it("should compare them by value with deep.include", function () {
+        expect([poppedList]).to.deep.include(List.of(1, 2));
+        fail(() => expect([poppedList]).to.deep.include(List.of(1, 3)));
+      });
+
+      it("should compare them by value with deep.members", function () {
+        expect([Set.of(1, 2)]).to.have.deep.members([Set.of(2, 1)]);
+        fail(() => expect([Set.of(1, 2)]).to.have.deep.members([Set.of(1)]));
+      });
+
+      it("should compare them by value with deep.property", function () {
+        expect({ list: poppedList }).to.have.deep.property(
+          "list",
+          List.of(1, 2),
+        );
+        fail(() =>
+          expect({ list: poppedList }).to.have.deep.property(
+            "list",
+            List.of(1, 3),
+          ),
+        );
+      });
+
+      it("should compare them by value with deep.oneOf", function () {
+        expect(poppedList).to.be.deep.oneOf([List.of(1, 2)]);
+        fail(() => expect(poppedList).to.be.deep.oneOf([List.of(1, 3)]));
+      });
+
+      it("should not consider them equal to plain values", function () {
+        expect({ list: List.of(1, 2) }).to.not.eql({ list: [1, 2] });
+        expect({ list: [1, 2] }).to.not.eql({ list: List.of(1, 2) });
+      });
+
+      it("should not affect values that are not Immutable", function () {
+        expect({ a: [1, 2] }).to.eql({ a: [1, 2] });
+        fail(() => expect({ a: [1, 2] }).to.eql({ a: [1, 3] }));
+      });
+    });
+
+    describe("TDD interface", function () {
+      it("should compare them by value with deepEqual", function () {
+        assert.deepEqual({ list: poppedList }, { list: List.of(1, 2) });
+        assert.notDeepEqual({ list: poppedList }, { list: List.of(1, 3) });
+      });
+
+      it("should compare them by value with deepInclude", function () {
+        assert.deepInclude([poppedList], List.of(1, 2));
+        assert.notDeepInclude([poppedList], List.of(1, 3));
+      });
+
+      it("should compare them by value with sameDeepMembers", function () {
+        assert.sameDeepMembers([Set.of(1, 2)], [Set.of(2, 1)]);
+        assert.notSameDeepMembers([Set.of(1, 2)], [Set.of(1)]);
+      });
+    });
+
+    it("should keep a deep equality set by the user", function () {
+      const deepEqual = () => true;
+      // A copy of Chai with its own `Assertion` and `assert`, so that loading
+      // the plugin again does not change the Chai used by the other tests
+      const otherChai = {
+        ...chai,
+        Assertion: class extends chai.Assertion {},
+        assert: {},
+        config: { ...chai.config, deepEqual },
+      };
+
+      chaiImmutable(otherChai, chai.util);
+
+      expect(otherChai.config.deepEqual).to.equal(deepEqual);
+    });
+  });
 });

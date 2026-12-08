@@ -44,6 +44,22 @@ module.exports = (chai, utils) => {
       : str;
   }
 
+  // Chai's deep assertions, like `eql` or `deep.include`, compare the values
+  // they find inside arrays and objects by structure. For an Immutable
+  // collection, that is its internal representation, which differs between
+  // equal collections built in different ways. Unless the user set their own,
+  // give Chai a deep equality that compares Immutable values with
+  // `Immutable.is` wherever they are. Chai uses it from version 4.4.
+  if (!chai.config.deepEqual) {
+    chai.config.deepEqual = (actual, expected) =>
+      utils.eql(actual, expected, {
+        comparator: (left, right) =>
+          isImmutable(left) || isImmutable(right)
+            ? Immutable.is(left, right)
+            : null,
+      });
+  }
+
   function assertIsCollection(obj, msg) {
     new Assertion(obj, msg).assert(
       isCollection(obj),
