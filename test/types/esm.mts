@@ -2,7 +2,7 @@
 // the README, gets the same types as with `require()` in `types.ts`.
 
 import * as chai from 'chai';
-import chaiImmutable from '../../chai-immutable.js';
+import chaiImmutable from 'chai-immutable';
 
 chai.use(chaiImmutable);
 
