@@ -726,6 +726,14 @@ module.exports = (chai, utils) => {
    * expect(List.of(1, 2, 3)).to.have.sizeOf(3);
    * ```
    *
+   * `length` and `lengthOf` also check the size of an immutable collection,
+   * the way Chai checks the size of a `Map` or a `Set`:
+   *
+   * ```js
+   * expect(List.of(1, 2, 3)).to.have.lengthOf(3);
+   * expect(List.of(1, 2, 3)).to.have.length.above(2);
+   * ```
+   *
    * @name size
    * @alias sizeOf
    * @param {Number} size
@@ -763,6 +771,31 @@ module.exports = (chai, utils) => {
     chainCollectionSize,
   );
   Assertion.addMethod("sizeOf", assertCollectionSize);
+
+  // `length` and `lengthOf` check the size of Immutable collections, the way
+  // Chai checks the size of a `Map` or a `Set`
+  function assertLength(_super) {
+    return function (n, msg) {
+      if (isCollection(this._obj)) {
+        assertCollectionSize.call(this, n, msg);
+      } else {
+        _super.apply(this, arguments);
+      }
+    };
+  }
+
+  function chainLength(_super) {
+    return function () {
+      if (isCollection(this._obj)) {
+        chainCollectionSize.call(this);
+      } else {
+        _super.call(this);
+      }
+    };
+  }
+
+  Assertion.overwriteChainableMethod("length", assertLength, chainLength);
+  Assertion.overwriteChainableMethod("lengthOf", assertLength, chainLength);
 
   // Numerical comparator overwrites
 
@@ -1046,6 +1079,12 @@ module.exports = (chai, utils) => {
    * ```js
    * assert.sizeOf(List.of(1, 2, 3), 3);
    * assert.sizeOf(new List(), 0);
+   * ```
+   *
+   * Chai's `lengthOf` also works with immutable collections:
+   *
+   * ```js
+   * assert.lengthOf(List.of(1, 2, 3), 3);
    * ```
    *
    * @name sizeOf
