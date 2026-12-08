@@ -894,6 +894,17 @@ describe('chai-immutable', function () {
         fail(() => expect(list3).to.not.have.size(3));
       });
 
+      it('should fail given a value that is not an Immutable collection', function () {
+        fail(
+          () => expect('foo').to.have.size(3),
+          "expected 'foo' to be an Immutable collection"
+        );
+        fail(
+          () => expect([1, 2, 3]).to.have.size.least(1),
+          'expected [ 1, 2, 3 ] to be an Immutable collection'
+        );
+      });
+
       it('should work if using different copies of Immutable', function () {
         expect(clonedImmutableList).to.have.size(3);
       });

@@ -46,10 +46,10 @@ module.exports = (chai, utils) => {
       : str;
   }
 
-  function assertIsIterable(obj, msg) {
+  function assertIsCollection(obj, msg) {
     new Assertion(obj, msg).assert(
       isCollection(obj),
-      'expected #{this} to be an Iterable'
+      'expected #{this} to be an Immutable collection'
     );
   }
 
@@ -605,8 +605,7 @@ module.exports = (chai, utils) => {
    * ```
    *
    * @name property
-   * @alias deep.equal
-   * @param {String|Array|Iterable} path
+   * @param {String|Array|Collection} path
    * @param {Mixed} val (optional)
    * @param {String} message (optional)
    * @returns value of property for chaining
@@ -724,7 +723,7 @@ module.exports = (chai, utils) => {
       utils.flag(this, 'message', msg);
     }
 
-    assertIsIterable(this._obj, utils.flag(this, 'message'));
+    assertIsCollection(this._obj, utils.flag(this, 'message'));
 
     const { size } = this._obj;
     new Assertion(size).a('number');
@@ -758,7 +757,7 @@ module.exports = (chai, utils) => {
           utils.flag(this, 'message', msg);
         }
 
-        assertIsIterable(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -784,7 +783,7 @@ module.exports = (chai, utils) => {
           utils.flag(this, 'message', msg);
         }
 
-        assertIsIterable(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -810,7 +809,7 @@ module.exports = (chai, utils) => {
           utils.flag(this, 'message', msg);
         }
 
-        assertIsIterable(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -835,7 +834,7 @@ module.exports = (chai, utils) => {
           utils.flag(this, 'message', msg);
         }
 
-        assertIsIterable(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -876,7 +875,7 @@ module.exports = (chai, utils) => {
             utils.flag(this, 'message', msg);
           }
 
-          assertIsIterable(this._obj, utils.flag(this, 'message'));
+          assertIsCollection(this._obj, utils.flag(this, 'message'));
 
           const { size } = this._obj;
           new Assertion(size).a('number');
