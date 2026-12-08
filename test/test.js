@@ -16,7 +16,7 @@ function clone(obj) {
 
 const chai = require('chai');
 const Immutable = require('immutable');
-const chaiImmutable = require('../chai-immutable');
+const chaiImmutable = require('chai-immutable');
 
 chai.use(chaiImmutable);
 

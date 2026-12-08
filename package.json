@@ -4,6 +4,13 @@
   "description": "Chai assertions for Immutable collections",
   "main": "chai-immutable.js",
   "types": "chai-immutable.d.ts",
+  "exports": {
+    ".": {
+      "types": "./chai-immutable.d.ts",
+      "default": "./chai-immutable.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "chai-immutable.js",
     "chai-immutable.d.ts"

@@ -2,7 +2,7 @@
 // compile, all others must.
 
 import chai = require('chai');
-import chaiImmutable = require('../../chai-immutable');
+import chaiImmutable = require('chai-immutable');
 
 chai.use(chaiImmutable);
 
