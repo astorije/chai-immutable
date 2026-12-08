@@ -25,6 +25,27 @@ module.exports = (chai, utils) => {
 
   const { Assertion } = chai;
 
+  // Plain JavaScript version of a value, used to show a diff when an assertion
+  // fails. Values that are not Immutable are used as is.
+  function toJS(value) {
+    return isImmutable(value) ? value.toJS() : value;
+  }
+
+  // Display of a value in failure messages. Immutable values show their type
+  // (`List`, `Map`, the name of a `Record`...), and long ones are shortened
+  // the way Chai shortens values, so that the diff shows the details instead.
+  function display(value) {
+    if (!isImmutable(value)) {
+      return utils.objDisplay(value);
+    }
+
+    const str = String(value);
+    const { truncateThreshold } = chai.config;
+    return truncateThreshold && str.length >= truncateThreshold
+      ? `${str.slice(0, truncateThreshold)}…`
+      : str;
+  }
+
   function assertIsIterable(obj) {
     new Assertion(obj).assert(
       isCollection(obj),
@@ -110,12 +131,14 @@ module.exports = (chai, utils) => {
       const obj = this._obj;
 
       if (isImmutable(obj)) {
+        const actual = display(obj);
+        const expected = display(collection);
         this.assert(
           Immutable.is(obj, collection),
-          'expected #{act} to equal #{exp}',
-          'expected #{act} to not equal #{exp}',
-          collection.toJS(),
-          obj.toJS(),
+          `expected ${actual} to equal ${expected}`,
+          `expected ${actual} to not equal ${expected}`,
+          toJS(collection),
+          toJS(obj),
           true
         );
       } else {
@@ -157,12 +180,14 @@ module.exports = (chai, utils) => {
     return function (collection) {
       const obj = this._obj;
 
+      const actual = display(obj);
+      const expected = display(collection);
       this.assert(
         obj === collection,
-        'expected #{act} reference to equal #{exp}',
-        'expected #{act} reference to not equal #{exp}',
-        collection.toJS(),
-        obj.toJS(),
+        `expected ${actual} reference to equal ${expected}`,
+        `expected ${actual} reference to not equal ${expected}`,
+        toJS(collection),
+        toJS(obj),
         true
       );
     };
