@@ -18,7 +18,7 @@
   "scripts": {
     "format": "run-s -c \"lint:eslint --fix\" \"lint:prettier --write\"",
     "lint": "run-s -c lint:*",
-    "lint:eslint": "eslint . --report-unused-disable-directives",
+    "lint:eslint": "eslint .",
     "lint:prettier": "prettier --list-different .",
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",

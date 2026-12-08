@@ -9,6 +9,12 @@ export default [
   {
     ignores: ['coverage/'],
   },
+  {
+    // ESLint only warns about these by default, which does not fail lint
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+  },
   js.configs.recommended,
   {
     files: ['**/*.js'],
