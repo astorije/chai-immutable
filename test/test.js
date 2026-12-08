@@ -446,6 +446,23 @@ describe('chai-immutable', function () {
         expect(map).to.not.have.deep.keys('z1', 'z2');
       });
 
+      it('should work with Symbol keys', function () {
+        const foo = Symbol('foo');
+        const symbolMap = new Map([
+          [foo, 1],
+          ['bar', 2],
+        ]);
+
+        expect(symbolMap).to.include.key(foo);
+        expect(symbolMap).to.have.all.keys(foo, 'bar');
+        expect(symbolMap).to.have.keys([foo, 'bar']);
+        expect(symbolMap).to.not.have.key(Symbol('foo'));
+        fail(
+          () => expect(symbolMap).to.have.all.keys(foo, 'baz'),
+          "to have keys Symbol(foo), and 'baz'"
+        );
+      });
+
       it('should accept an Array of keys to check against', function () {
         expect(map).to.have.keys(['x', 'y']);
         expect(map).to.have.deep.keys(['x', 'y']);
