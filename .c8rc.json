@@ -1,7 +1,5 @@
 {
   "all": true,
   "include": ["chai-immutable.js"],
-  "reporter": ["text", "html"],
-  "check-coverage": true,
-  "100": true
+  "reporter": ["text", "html"]
 }

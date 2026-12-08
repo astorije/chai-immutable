@@ -109,15 +109,19 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      # Fails when coverage drops below the thresholds in .c8rc.json
+      # The lockfile pins Immutable 5, which skips the fallbacks for Immutable 3,
+      # so a second run on Immutable 3 adds to the coverage of the first one
       - run: npm run coverage
+      - run: npm install --no-save 'immutable@^3.0.0'
+      # Fails unless both runs together cover all the code
+      - run: npx --no -- c8 --clean=false --100 mocha
       - name: Add coverage to the run summary
         if: ${{ !cancelled() }}
         run: |
           {
             echo '### Coverage'
             echo '```'
-            npx --no c8 report --reporter=text
+            npx --no -- c8 report --reporter=text
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
