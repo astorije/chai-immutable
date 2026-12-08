@@ -101,6 +101,21 @@ expect(List.of(1, 2, 3)).to.have.size(3, "the list should have 3 items");
 assert.sizeOf(List.of(1, 2, 3), 3, "the list should have 3 items");
 ```
 
+## Collections inside other values
+
+Chai's deep assertions, such as `eql`, `deep.include`, `deep.members` or
+`deep.property`, also compare Immutable collections by value when they are
+inside arrays or objects:
+
+```js
+expect({ list: List.of(1, 2, 3).pop() }).to.eql({ list: List.of(1, 2) });
+expect([Set.of(1, 2)]).to.have.deep.members([Set.of(2, 1)]);
+```
+
+For this, the plugin sets Chai's `chai.config.deepEqual` option when it is
+loaded, unless it is already set. Setting your own `chai.config.deepEqual`
+replaces this behavior.
+
 ## Assertions
 
 - [BDD API Reference (Expect / Should)](#bdd-api-reference-expect--should)
