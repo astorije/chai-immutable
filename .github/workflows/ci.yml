@@ -27,6 +27,19 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn lint
 
+  types:
+    name: Type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn typecheck
+
   test:
     name: Test (Node ${{ matrix.node }}, Chai ${{ matrix.chai }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}

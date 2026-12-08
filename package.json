@@ -18,7 +18,7 @@
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",
     "test:mocha": "mocha",
-    "test:types": "tsc -p test/types",
+    "typecheck": "tsc -p test/types",
     "coverage": "c8 mocha"
   },
   "repository": {
