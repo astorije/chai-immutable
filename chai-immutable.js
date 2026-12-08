@@ -457,7 +457,9 @@ module.exports = (chai, utils) => {
         }
 
         if (keys.length > 1) {
-          keys = keys.map(utils.inspect);
+          // Not `map(utils.inspect)`: `map` passes more arguments, which
+          // `inspect` reads as options
+          keys = keys.map((key) => utils.inspect(key));
           const last = keys.pop();
           const conjunction = any ? 'or' : 'and';
           str += `keys ${keys.join(', ')}, ${conjunction} ${last}`;
