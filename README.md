@@ -28,8 +28,6 @@ pnpm add --save-dev chai-immutable
 yarn add --dev chai-immutable
 ```
 
-This plugin supports Chai 4, 5 and 6 and Immutable 3, 4 and 5.
-
 You can then use this plugin like any other Chai plugin.
 
 ### CommonJS
