@@ -1,8 +1,8 @@
 // Checked by `tsc`, never run: lines marked `@ts-expect-error` must not
 // compile, all others must.
 
-import chai = require('chai');
-import chaiImmutable = require('chai-immutable');
+import chai = require("chai");
+import chaiImmutable = require("chai-immutable");
 
 chai.use(chaiImmutable);
 
@@ -18,28 +18,28 @@ const list = List(1, 2, 3);
 expect(list).to.be.immutable;
 expect([1, 2, 3]).to.not.be.immutable;
 expect(list).to.equal(List(1, 2, 3));
-expect(list).to.equal(List(1, 2, 3), 'message');
+expect(list).to.equal(List(1, 2, 3), "message");
 expect(list).to.referenceEqual(list);
-expect(list).to.not.referenceEqual(List(1, 2, 3), 'message');
-expect(list).to.include(2, 'message');
-expect(Map({ a: 1 })).to.have.property('a', 1, 'message');
+expect(list).to.not.referenceEqual(List(1, 2, 3), "message");
+expect(list).to.include(2, "message");
+expect(Map({ a: 1 })).to.have.property("a", 1, "message");
 expect(list).to.have.size(3);
-expect(list).to.have.size(3, 'message');
-expect(list).to.have.sizeOf(3, 'message');
+expect(list).to.have.size(3, "message");
+expect(list).to.have.sizeOf(3, "message");
 expect(list).to.have.size.least(1);
-expect(list).to.have.size.within(1, 5, 'message');
+expect(list).to.have.size.within(1, 5, "message");
 
-assert.equal(list, List(1, 2, 3), 'message');
-assert.referenceEqual(list, list, 'message');
-assert.notReferenceEqual(list, List(1, 2, 3), 'message');
-assert.sizeOf(list, 3, 'message');
-assert.isImmutable(list, 'message');
-assert.isNotImmutable([1, 2, 3], 'message');
+assert.equal(list, List(1, 2, 3), "message");
+assert.referenceEqual(list, list, "message");
+assert.notReferenceEqual(list, List(1, 2, 3), "message");
+assert.sizeOf(list, 3, "message");
+assert.isImmutable(list, "message");
+assert.isNotImmutable([1, 2, 3], "message");
 
 // @ts-expect-error `immutable` is a property, not a method
 expect(list).to.be.immutable();
 // @ts-expect-error A size is a number
-expect(list).to.have.size('3');
+expect(list).to.have.size("3");
 // @ts-expect-error A size is required
 assert.sizeOf(list);
 // @ts-expect-error A value to compare is required

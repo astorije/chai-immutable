@@ -1,23 +1,23 @@
-'use strict';
+"use strict";
 
-const Immutable = require('immutable');
+const Immutable = require("immutable");
 
 module.exports = (chai, utils) => {
   // Immutable 3 only has `Iterable.isIterable` and `Iterable.isIndexed`,
   // Immutable 5 only has `isCollection` and `isIndexed`, Immutable 4 has both.
   // Immutable 3 has no `isImmutable` either: its Records are collections.
   const isCollection =
-    typeof Immutable.isCollection === 'function'
+    typeof Immutable.isCollection === "function"
       ? Immutable.isCollection
       : Immutable.Iterable.isIterable;
 
   const isIndexed =
-    typeof Immutable.isIndexed === 'function'
+    typeof Immutable.isIndexed === "function"
       ? Immutable.isIndexed
       : Immutable.Iterable.isIndexed;
 
   const isImmutable =
-    typeof Immutable.isImmutable === 'function'
+    typeof Immutable.isImmutable === "function"
       ? Immutable.isImmutable
       : isCollection;
 
@@ -47,7 +47,7 @@ module.exports = (chai, utils) => {
   function assertIsCollection(obj, msg) {
     new Assertion(obj, msg).assert(
       isCollection(obj),
-      'expected #{this} to be an Immutable collection'
+      "expected #{this} to be an Immutable collection",
     );
   }
 
@@ -71,24 +71,24 @@ module.exports = (chai, utils) => {
    */
 
   Assertion.overwriteProperty(
-    'empty',
+    "empty",
     (_super) =>
       function () {
         const obj = this._obj;
 
         if (isCollection(obj)) {
           const { size } = obj;
-          new Assertion(size).a('number');
+          new Assertion(size).a("number");
 
           this.assert(
             size === 0,
-            'expected #{this} to be empty but got size #{act}',
-            'expected #{this} to not be empty'
+            "expected #{this} to be empty but got size #{act}",
+            "expected #{this} to not be empty",
           );
         } else {
           _super.apply(this, arguments);
         }
-      }
+      },
   );
 
   /**
@@ -110,10 +110,10 @@ module.exports = (chai, utils) => {
    * @api public
    */
 
-  const immutableMessage = 'expected #{this} to be immutable';
-  const notImmutableMessage = 'expected #{this} to not be immutable';
+  const immutableMessage = "expected #{this} to be immutable";
+  const notImmutableMessage = "expected #{this} to not be immutable";
 
-  Assertion.addProperty('immutable', function () {
+  Assertion.addProperty("immutable", function () {
     this.assert(isImmutable(this._obj), immutableMessage, notImmutableMessage);
   });
 
@@ -157,7 +157,7 @@ module.exports = (chai, utils) => {
 
       if (isImmutable(obj)) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
         const actual = display(obj);
@@ -168,7 +168,7 @@ module.exports = (chai, utils) => {
           `expected ${actual} to not equal ${expected}`,
           toJS(collection),
           toJS(obj),
-          true
+          true,
         );
       } else {
         _super.apply(this, arguments);
@@ -176,11 +176,11 @@ module.exports = (chai, utils) => {
     };
   }
 
-  Assertion.overwriteMethod('equal', assertImmutableEqual);
-  Assertion.overwriteMethod('equals', assertImmutableEqual);
-  Assertion.overwriteMethod('eq', assertImmutableEqual);
-  Assertion.overwriteMethod('eql', assertImmutableEqual);
-  Assertion.overwriteMethod('eqls', assertImmutableEqual);
+  Assertion.overwriteMethod("equal", assertImmutableEqual);
+  Assertion.overwriteMethod("equals", assertImmutableEqual);
+  Assertion.overwriteMethod("eq", assertImmutableEqual);
+  Assertion.overwriteMethod("eql", assertImmutableEqual);
+  Assertion.overwriteMethod("eqls", assertImmutableEqual);
 
   /**
    * ### .referenceEqual(value)
@@ -209,7 +209,7 @@ module.exports = (chai, utils) => {
   function assertCollectionReferenceEqual() {
     return function (collection, msg) {
       if (msg) {
-        utils.flag(this, 'message', msg);
+        utils.flag(this, "message", msg);
       }
 
       const obj = this._obj;
@@ -222,12 +222,12 @@ module.exports = (chai, utils) => {
         `expected ${actual} reference to not equal ${expected}`,
         toJS(collection),
         toJS(obj),
-        true
+        true,
       );
     };
   }
 
-  Assertion.addMethod('referenceEqual', assertCollectionReferenceEqual());
+  Assertion.addMethod("referenceEqual", assertCollectionReferenceEqual());
 
   /**
    * ### .include(value)
@@ -243,9 +243,9 @@ module.exports = (chai, utils) => {
    * ```js
    * expect(new List([1, 2, 3])).to.include(2);
    * expect(new List([1, 2, 3])).to.deep.include(2);
-   * expect(new Map({ foo: 'bar', hello: 'world' })).to.include('bar');
+   * expect(new Map({ foo: "bar", hello: "world" })).to.include("bar");
    * expect(new Map({ a: 1, b: 2, c: 3 })).to.include(new Map({ a: 1, b: 2 }));
-   * expect(new Map({ foo: 'bar', hello: 'world' })).to.include.keys('foo');
+   * expect(new Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
    * ```
    *
    * @name include
@@ -264,17 +264,17 @@ module.exports = (chai, utils) => {
 
       if (isCollection(obj)) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
         const isIncluded =
           obj.includes(val) || (isCollection(val) && obj.isSuperset(val));
         this.assert(
           isIncluded,
-          'expected #{act} to include #{exp}',
-          'expected #{act} to not include #{exp}',
+          "expected #{act} to include #{exp}",
+          "expected #{act} to not include #{exp}",
           val,
-          obj.toString()
+          obj.toString(),
         );
       } else {
         _super.apply(this, arguments);
@@ -288,11 +288,11 @@ module.exports = (chai, utils) => {
     };
   }
 
-  ['include', 'contain', 'contains', 'includes'].forEach((keyword) => {
+  ["include", "contain", "contains", "includes"].forEach((keyword) => {
     Assertion.overwriteChainableMethod(
       keyword,
       assertCollectionInclude,
-      chainCollectionInclude
+      chainCollectionInclude,
     );
   });
 
@@ -307,19 +307,19 @@ module.exports = (chai, utils) => {
    * object/collection matter; the values are ignored.
    *
    * ```js
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys('foo', 'bar');
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new List(['bar', 'foo']));
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Set(['bar', 'foo']));
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Stack(['bar', 'foo']));
-   * expect(new List(['x', 'y'])).to.have.all.keys(0, 1);
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys("foo", "bar");
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new List(["bar", "foo"]));
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Set(["bar", "foo"]));
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Stack(["bar", "foo"]));
+   * expect(new List(["x", "y"])).to.have.all.keys(0, 1);
    *
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(['foo', 'bar']);
-   * expect(new List(['x', 'y'])).to.have.all.keys([0, 1]);
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(["foo", "bar"]);
+   * expect(new List(["x", "y"])).to.have.all.keys([0, 1]);
    *
    * // Values in the passed object are ignored:
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys({ 'bar': 6, 'foo': 7 });
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Map({ 'bar': 6, 'foo': 7 }));
-   * expect(new List(['x', 'y'])).to.have.all.keys({0: 4, 1: 5});
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys({ "bar": 6, "foo": 7 });
+   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Map({ "bar": 6, "foo": 7 }));
+   * expect(new List(["x", "y"])).to.have.all.keys({0: 4, 1: 5});
    * ```
    *
    * Note that `deep.property` behaves exactly like `property` in the context of
@@ -337,11 +337,11 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Recommended; asserts that target doesn't have any of the given keys
-   * expect(new Map({a: 1, b: 2})).to.not.have.any.keys('c', 'd');
+   * expect(new Map({a: 1, b: 2})).to.not.have.any.keys("c", "d");
    *
    * // Not recommended; asserts that target doesn't have all of the given
    * // keys but may or may not have some of them
-   * expect(new Map({a: 1, b: 2})).to.not.have.all.keys('c', 'd');
+   * expect(new Map({a: 1, b: 2})).to.not.have.all.keys("c", "d");
    * ```
    *
    * When asserting `.keys` without negation, `.all` is preferred because
@@ -350,11 +350,11 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Recommended; asserts that target has all the given keys
-   * expect(new Map({a: 1, b: 2})).to.have.all.keys('a', 'b');
+   * expect(new Map({a: 1, b: 2})).to.have.all.keys("a", "b");
    *
    * // Not recommended; asserts that target has at least one of the given
    * // keys but may or may not have more of them
-   * expect(new Map({a: 1, b: 2})).to.have.any.keys('a', 'b');
+   * expect(new Map({a: 1, b: 2})).to.have.any.keys("a", "b");
    * ```
    *
    * Note that `.all` is used by default when neither `.all` nor `.any` appear
@@ -363,17 +363,17 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Both assertions are identical
-   * expect(new Map({a: 1, b: 2})).to.have.all.keys('a', 'b'); // Recommended
-   * expect(new Map({a: 1, b: 2})).to.have.keys('a', 'b'); // Not recommended
+   * expect(new Map({a: 1, b: 2})).to.have.all.keys("a", "b"); // Recommended
+   * expect(new Map({a: 1, b: 2})).to.have.keys("a", "b"); // Not recommended
    * ```
    *
    * Add `.include` earlier in the chain to require that the target's keys be a
    * superset of the expected keys, rather than identical sets.
    *
    * ```js
-   * // Target object's keys are a superset of ['a', 'b'] but not identical
-   * expect(new Map({a: 1, b: 2, c: 3})).to.include.all.keys('a', 'b');
-   * expect(new Map({a: 1, b: 2, c: 3})).to.not.have.all.keys('a', 'b');
+   * // Target object's keys are a superset of ["a", "b"] but not identical
+   * expect(new Map({a: 1, b: 2, c: 3})).to.include.all.keys("a", "b");
+   * expect(new Map({a: 1, b: 2, c: 3})).to.not.have.all.keys("a", "b");
    * ```
    *
    * However, if `.any` and `.include` are combined, only the `.any` takes
@@ -381,14 +381,14 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Both assertions are identical
-   * expect(new Map({a: 1})).to.have.any.keys('a', 'b');
-   * expect(new Map({a: 1})).to.include.any.keys('a', 'b');
+   * expect(new Map({a: 1})).to.have.any.keys("a", "b");
+   * expect(new Map({a: 1})).to.include.any.keys("a", "b");
    * ```
    *
    * The alias `.key` can be used interchangeably with `.keys`.
    *
    * ```js
-   * expect(new Map({ foo: 1 })).to.have.key('foo');
+   * expect(new Map({ foo: 1 })).to.have.key("foo");
    * ```
    *
    * @name keys
@@ -404,10 +404,10 @@ module.exports = (chai, utils) => {
       const obj = this._obj;
 
       if (isCollection(obj)) {
-        const ssfi = utils.flag(this, 'ssfi');
+        const ssfi = utils.flag(this, "ssfi");
 
         switch (utils.type(keys)) {
-          case 'Object':
+          case "Object":
             if (isIndexed(keys)) {
               keys = keys.toJS();
             } else if (isCollection(keys)) {
@@ -416,14 +416,14 @@ module.exports = (chai, utils) => {
               keys = Object.keys(keys);
             }
           // `keys` is now an array so this statement safely falls through
-          case 'Array':
+          case "Array":
             if (arguments.length > 1) {
               throw new chai.AssertionError(
-                'when testing keys against an immutable collection, you must ' +
-                  'give a single Array|Object|String|Collection argument or ' +
-                  'multiple String arguments',
+                "when testing keys against an immutable collection, you must " +
+                  "give a single Array|Object|String|Collection argument or " +
+                  "multiple String arguments",
                 null,
-                ssfi
+                ssfi,
               );
             }
             break;
@@ -433,16 +433,16 @@ module.exports = (chai, utils) => {
         }
 
         // Only stringify non-Symbols because Symbols would become "Symbol()"
-        keys = keys.map((val) => (typeof val === 'symbol' ? val : String(val)));
+        keys = keys.map((val) => (typeof val === "symbol" ? val : String(val)));
 
         if (!keys.length) {
-          throw new chai.AssertionError('keys required', null, ssfi);
+          throw new chai.AssertionError("keys required", null, ssfi);
         }
 
-        const any = utils.flag(this, 'any');
-        const contains = utils.flag(this, 'contains');
+        const any = utils.flag(this, "any");
+        const contains = utils.flag(this, "contains");
         let ok;
-        let str = contains ? 'contain ' : 'have ';
+        let str = contains ? "contain " : "have ";
 
         if (any) {
           ok = keys.some((key) => obj.has(key));
@@ -459,8 +459,8 @@ module.exports = (chai, utils) => {
           // `inspect` reads as options
           keys = keys.map((key) => utils.inspect(key));
           const last = keys.pop();
-          const conjunction = any ? 'or' : 'and';
-          str += `keys ${keys.join(', ')}, ${conjunction} ${last}`;
+          const conjunction = any ? "or" : "and";
+          str += `keys ${keys.join(", ")}, ${conjunction} ${last}`;
         } else {
           str += `key ${utils.inspect(keys[0])}`;
         }
@@ -471,7 +471,7 @@ module.exports = (chai, utils) => {
           `expected #{act} to not ${str}`,
           keys.slice(0).sort(utils.compareByInspect),
           obj.toString(),
-          true
+          true,
         );
       } else {
         _super.apply(this, arguments);
@@ -479,8 +479,8 @@ module.exports = (chai, utils) => {
     };
   }
 
-  Assertion.overwriteMethod('keys', assertKeyedCollectionKeys);
-  Assertion.overwriteMethod('key', assertKeyedCollectionKeys);
+  Assertion.overwriteMethod("keys", assertKeyedCollectionKeys);
+  Assertion.overwriteMethod("key", assertKeyedCollectionKeys);
 
   /**
    * ## parsePath(path)
@@ -489,7 +489,7 @@ module.exports = (chai, utils) => {
    * indices.
    *
    * ```js
-   * const parsed = parsePath('myobject.key.subkey');
+   * const parsed = parsePath("myobject.key.subkey");
    * ```
    *
    * ### Paths:
@@ -508,7 +508,7 @@ module.exports = (chai, utils) => {
   function parsePath(path) {
     // Given the following path: 'a.b[1]'
     // Separates keys followed by indices with a dot: 'a.b.[1]'
-    const str = path.replace(/([^\\])\[/g, '$1.[');
+    const str = path.replace(/([^\\])\[/g, "$1.[");
     // Extracts all indices and keys into an array: ['a', 'b', '[1]']
     const parts = str.match(/(\\\.|[^.]+?)+/g);
 
@@ -525,7 +525,7 @@ module.exports = (chai, utils) => {
       if (mArr) {
         return parseFloat(mArr[1]);
       } else {
-        return value.replace(/\\([.[\]])/g, '$1');
+        return value.replace(/\\([.[\]])/g, "$1");
       }
     });
   }
@@ -536,14 +536,14 @@ module.exports = (chai, utils) => {
    * Asserts that the target has a property with the given `path`.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property('a');
+   * expect(new Map({a: 1})).to.have.property("a");
    * ```
    *
    * When `val` is provided, `.property` also asserts that the property's value
    * is equal to the given `val`. `val` can be an immutable collection.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property('a', 1);
+   * expect(new Map({a: 1})).to.have.property("a", 1);
    * ```
    *
    * Note that `deep.property` behaves exactly like `property` in the context of
@@ -554,23 +554,23 @@ module.exports = (chai, utils) => {
    * starting point of a `nested.property`.
    *
    * ```js
-   * expect(Immutable.fromJS({a: {b: ['x', 'y']}})).to.have.nested.property('a.b[1]');
-   * expect(Immutable.fromJS({a: {b: ['x', 'y']}})).to.have.nested.property('a.b[1]', 'y');
-   * expect(Immutable.fromJS({a: {b: ['x', 'y']}})).to.have.nested.property(['a', 'b', 1], 'y');
-   * expect(Immutable.fromJS({a: {b: ['x', 'y']}})).to.have.nested.property(new List(['a', 'b', 1]), 'y');
+   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property("a.b[1]");
+   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property("a.b[1]", "y");
+   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property(["a", "b", 1], "y");
+   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property(new List(["a", "b", 1]), "y");
    * ```
    *
    * If `.` or `[]` are part of an actual property name, they can be escaped by
    * adding two backslashes before them.
    *
    * ```js
-   * expect(Immutable.fromJS({'.a': {'[b]': 'x'}})).to.have.nested.property('\\.a.\\[b\\]');
+   * expect(Immutable.fromJS({".a": {"[b]": "x"}})).to.have.nested.property("\\.a.\\[b\\]");
    * ```
    *
    * Add `.not` earlier in the chain to negate `.property`.
    *
    * ```js
-   * expect(new Map({a: 1})).to.not.have.property('b');
+   * expect(new Map({a: 1})).to.not.have.property("b");
    * ```
    *
    * However, it's dangerous to negate `.property` when providing `val`. The
@@ -584,8 +584,8 @@ module.exports = (chai, utils) => {
    * `path`, it's often best to assert exactly that.
    *
    * ```js
-   * expect(new Map({b: 2})).to.not.have.property('a'); // Recommended
-   * expect(new Map({b: 2})).to.not.have.property('a', 1); // Not recommended
+   * expect(new Map({b: 2})).to.not.have.property("a"); // Recommended
+   * expect(new Map({b: 2})).to.not.have.property("a", 1); // Not recommended
    * ```
    *
    * When the target is expected to have a property at the given key `path`,
@@ -593,15 +593,15 @@ module.exports = (chai, utils) => {
    * than asserting that it doesn't have one of many unexpected values.
    *
    * ```js
-   * expect(new Map({a: 3})).to.have.property('a', 3); // Recommended
-   * expect(new Map({a: 3})).to.not.have.property('a', 1); // Not recommended
+   * expect(new Map({a: 3})).to.have.property("a", 3); // Recommended
+   * expect(new Map({a: 3})).to.not.have.property("a", 1); // Not recommended
    * ```
    *
    * `.property` changes the target of any assertions that follow in the chain
    * to be the value of the property from the original target object.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property('a').that.is.a('number');
+   * expect(new Map({a: 1})).to.have.property("a").that.is.a("number");
    * ```
    *
    * @name property
@@ -619,19 +619,19 @@ module.exports = (chai, utils) => {
 
       if (isCollection(obj)) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
-        const isNested = utils.flag(this, 'nested');
-        const negate = utils.flag(this, 'negate');
+        const isNested = utils.flag(this, "nested");
+        const negate = utils.flag(this, "negate");
 
         let descriptor;
         let hasProperty;
         let value;
 
         if (isNested) {
-          descriptor = 'nested ';
-          if (typeof path === 'string') {
+          descriptor = "nested ";
+          if (typeof path === "string") {
             path = parsePath(path);
           }
           value = obj.getIn(path);
@@ -652,7 +652,7 @@ module.exports = (chai, utils) => {
             `expected #{this} to have ${descriptor}property ` +
               `${utils.inspect(path)}`,
             `expected #{this} to not have ${descriptor}property ` +
-              `${utils.inspect(path)}`
+              `${utils.inspect(path)}`,
           );
         }
 
@@ -671,18 +671,18 @@ module.exports = (chai, utils) => {
             `expected #{this} to not have ${descriptor}property ` +
               `${utils.inspect(path)} of #{act}`,
             val,
-            value
+            value,
           );
         }
 
-        utils.flag(this, 'object', value);
+        utils.flag(this, "object", value);
       } else {
         _super.apply(this, arguments);
       }
     };
   }
 
-  Assertion.overwriteMethod('property', assertProperty);
+  Assertion.overwriteMethod("property", assertProperty);
 
   /**
    * ### .size(value)
@@ -720,55 +720,55 @@ module.exports = (chai, utils) => {
 
   function assertCollectionSize(n, msg) {
     if (msg) {
-      utils.flag(this, 'message', msg);
+      utils.flag(this, "message", msg);
     }
 
-    assertIsCollection(this._obj, utils.flag(this, 'message'));
+    assertIsCollection(this._obj, utils.flag(this, "message"));
 
     const { size } = this._obj;
-    new Assertion(size).a('number');
+    new Assertion(size).a("number");
 
     this.assert(
       size === n,
-      'expected #{this} to have size #{exp} but got #{act}',
-      'expected #{this} to not have size #{act}',
+      "expected #{this} to have size #{exp} but got #{act}",
+      "expected #{this} to not have size #{act}",
       n,
-      size
+      size,
     );
   }
 
   function chainCollectionSize() {
-    utils.flag(this, 'immutable.collection.size', true);
+    utils.flag(this, "immutable.collection.size", true);
   }
 
   Assertion.addChainableMethod(
-    'size',
+    "size",
     assertCollectionSize,
-    chainCollectionSize
+    chainCollectionSize,
   );
-  Assertion.addMethod('sizeOf', assertCollectionSize);
+  Assertion.addMethod("sizeOf", assertCollectionSize);
 
   // Numerical comparator overwrites
 
   function assertCollectionSizeLeast(_super) {
     return function (n, msg) {
-      if (utils.flag(this, 'immutable.collection.size')) {
+      if (utils.flag(this, "immutable.collection.size")) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
-        assertIsCollection(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, "message"));
 
         const { size } = this._obj;
-        new Assertion(size).a('number');
+        new Assertion(size).a("number");
 
         this.assert(
           size >= n,
-          'expected #{this} to have a size of at least #{exp} but got #{act}',
-          'expected #{this} to not have a size of at least #{exp} but got ' +
-            '#{act}',
+          "expected #{this} to have a size of at least #{exp} but got #{act}",
+          "expected #{this} to not have a size of at least #{exp} but got " +
+            "#{act}",
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -778,23 +778,23 @@ module.exports = (chai, utils) => {
 
   function assertCollectionSizeMost(_super) {
     return function (n, msg) {
-      if (utils.flag(this, 'immutable.collection.size')) {
+      if (utils.flag(this, "immutable.collection.size")) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
-        assertIsCollection(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, "message"));
 
         const { size } = this._obj;
-        new Assertion(size).a('number');
+        new Assertion(size).a("number");
 
         this.assert(
           size <= n,
-          'expected #{this} to have a size of at most #{exp} but got #{act}',
-          'expected #{this} to not have a size of at most #{exp} but got ' +
-            '#{act}',
+          "expected #{this} to have a size of at most #{exp} but got #{act}",
+          "expected #{this} to not have a size of at most #{exp} but got " +
+            "#{act}",
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -804,22 +804,22 @@ module.exports = (chai, utils) => {
 
   function assertCollectionSizeAbove(_super) {
     return function (n, msg) {
-      if (utils.flag(this, 'immutable.collection.size')) {
+      if (utils.flag(this, "immutable.collection.size")) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
-        assertIsCollection(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, "message"));
 
         const { size } = this._obj;
-        new Assertion(size).a('number');
+        new Assertion(size).a("number");
 
         this.assert(
           size > n,
-          'expected #{this} to have a size above #{exp} but got #{act}',
-          'expected #{this} to not have a size above #{exp} but got #{act}',
+          "expected #{this} to have a size above #{exp} but got #{act}",
+          "expected #{this} to not have a size above #{exp} but got #{act}",
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -829,22 +829,22 @@ module.exports = (chai, utils) => {
 
   function assertCollectionSizeBelow(_super) {
     return function (n, msg) {
-      if (utils.flag(this, 'immutable.collection.size')) {
+      if (utils.flag(this, "immutable.collection.size")) {
         if (msg) {
-          utils.flag(this, 'message', msg);
+          utils.flag(this, "message", msg);
         }
 
-        assertIsCollection(this._obj, utils.flag(this, 'message'));
+        assertIsCollection(this._obj, utils.flag(this, "message"));
 
         const { size } = this._obj;
-        new Assertion(size).a('number');
+        new Assertion(size).a("number");
 
         this.assert(
           size < n,
-          'expected #{this} to have a size below #{exp} but got #{act}',
-          'expected #{this} to not have a size below #{exp} but got #{act}',
+          "expected #{this} to have a size below #{exp} but got #{act}",
+          "expected #{this} to not have a size below #{exp} but got #{act}",
           n,
-          size
+          size,
         );
       } else {
         _super.apply(this, arguments);
@@ -852,45 +852,45 @@ module.exports = (chai, utils) => {
     };
   }
 
-  Assertion.overwriteMethod('least', assertCollectionSizeLeast);
-  Assertion.overwriteMethod('gte', assertCollectionSizeLeast);
+  Assertion.overwriteMethod("least", assertCollectionSizeLeast);
+  Assertion.overwriteMethod("gte", assertCollectionSizeLeast);
 
-  Assertion.overwriteMethod('most', assertCollectionSizeMost);
-  Assertion.overwriteMethod('lte', assertCollectionSizeMost);
+  Assertion.overwriteMethod("most", assertCollectionSizeMost);
+  Assertion.overwriteMethod("lte", assertCollectionSizeMost);
 
-  Assertion.overwriteMethod('above', assertCollectionSizeAbove);
-  Assertion.overwriteMethod('gt', assertCollectionSizeAbove);
-  Assertion.overwriteMethod('greaterThan', assertCollectionSizeAbove);
+  Assertion.overwriteMethod("above", assertCollectionSizeAbove);
+  Assertion.overwriteMethod("gt", assertCollectionSizeAbove);
+  Assertion.overwriteMethod("greaterThan", assertCollectionSizeAbove);
 
-  Assertion.overwriteMethod('below', assertCollectionSizeBelow);
-  Assertion.overwriteMethod('lt', assertCollectionSizeBelow);
-  Assertion.overwriteMethod('lessThan', assertCollectionSizeBelow);
+  Assertion.overwriteMethod("below", assertCollectionSizeBelow);
+  Assertion.overwriteMethod("lt", assertCollectionSizeBelow);
+  Assertion.overwriteMethod("lessThan", assertCollectionSizeBelow);
 
   Assertion.overwriteMethod(
-    'within',
+    "within",
     (_super) =>
       function (min, max, msg) {
-        if (utils.flag(this, 'immutable.collection.size')) {
+        if (utils.flag(this, "immutable.collection.size")) {
           if (msg) {
-            utils.flag(this, 'message', msg);
+            utils.flag(this, "message", msg);
           }
 
-          assertIsCollection(this._obj, utils.flag(this, 'message'));
+          assertIsCollection(this._obj, utils.flag(this, "message"));
 
           const { size } = this._obj;
-          new Assertion(size).a('number');
+          new Assertion(size).a("number");
 
           this.assert(
             min <= size && size <= max,
-            'expected #{this} to have a size within #{exp} but got #{act}',
-            'expected #{this} to not have a size within #{exp} but got #{act}',
+            "expected #{this} to have a size within #{exp} but got #{act}",
+            "expected #{this} to not have a size within #{exp} but got #{act}",
             `${min}..${max}`,
-            size
+            size,
           );
         } else {
           _super.apply(this, arguments);
         }
-      }
+      },
   );
 
   /**
