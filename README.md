@@ -37,8 +37,8 @@ You can then use this plugin like any other Chai plugin.
 <!-- fulky:skip-test -->
 
 ```js
-const chai = require('chai');
-const chaiImmutable = require('chai-immutable');
+const chai = require("chai");
+const chaiImmutable = require("chai-immutable");
 
 chai.use(chaiImmutable);
 ```
@@ -48,8 +48,8 @@ chai.use(chaiImmutable);
 <!-- fulky:skip-test -->
 
 ```js
-import * as chai from 'chai';
-import chaiImmutable from 'chai-immutable';
+import * as chai from "chai";
+import chaiImmutable from "chai-immutable";
 
 chai.use(chaiImmutable);
 ```
@@ -70,17 +70,17 @@ If you are using this plugin with
 <!-- fulky:skip-test -->
 
 ```js
-const chai = require('chai');
-const chaiAsPromised = require('chai-as-promised');
-const chaiImmutable = require('chai-immutable');
-const dirtyChai = require('dirty-chai');
+const chai = require("chai");
+const chaiAsPromised = require("chai-as-promised");
+const chaiImmutable = require("chai-immutable");
+const dirtyChai = require("dirty-chai");
 const { expect } = chai;
 
 chai.use(chaiImmutable);
 chai.use(chaiAsPromised);
 chai.use(dirtyChai);
 
-const { List } = require('immutable');
+const { List } = require("immutable");
 
 /* ... */
 
@@ -96,9 +96,9 @@ as the last argument of the assertion. With `assert`, give it as the last
 argument:
 
 ```js
-expect(List.of(1, 2, 3), 'the list should have 3 items').to.have.size(3);
-expect(List.of(1, 2, 3)).to.have.size(3, 'the list should have 3 items');
-assert.sizeOf(List.of(1, 2, 3), 3, 'the list should have 3 items');
+expect(List.of(1, 2, 3), "the list should have 3 items").to.have.size(3);
+expect(List.of(1, 2, 3)).to.have.size(3, "the list should have 3 items");
+assert.sizeOf(List.of(1, 2, 3), 3, "the list should have 3 items");
 ```
 
 ## Assertions
@@ -204,9 +204,9 @@ immutable data structures.
 ```js
 expect(new List([1, 2, 3])).to.include(2);
 expect(new List([1, 2, 3])).to.deep.include(2);
-expect(new Map({ foo: 'bar', hello: 'world' })).to.include('bar');
+expect(new Map({ foo: "bar", hello: "world" })).to.include("bar");
 expect(new Map({ a: 1, b: 2, c: 3 })).to.include(new Map({ a: 1, b: 2 }));
-expect(new Map({ foo: 'bar', hello: 'world' })).to.include.keys('foo');
+expect(new Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
 ```
 
 ### .keys(key1[, key2[, ...]])
@@ -221,21 +221,21 @@ immutable collection. In the last 2 cases, only the keys in the given
 object/collection matter; the values are ignored.
 
 ```js
-expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys('foo', 'bar');
-expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new List(['bar', 'foo']));
-expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Set(['bar', 'foo']));
-expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Stack(['bar', 'foo']));
-expect(new List(['x', 'y'])).to.have.all.keys(0, 1);
+expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys("foo", "bar");
+expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new List(["bar", "foo"]));
+expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Set(["bar", "foo"]));
+expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Stack(["bar", "foo"]));
+expect(new List(["x", "y"])).to.have.all.keys(0, 1);
 
-expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(['foo', 'bar']);
-expect(new List(['x', 'y'])).to.have.all.keys([0, 1]);
+expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(["foo", "bar"]);
+expect(new List(["x", "y"])).to.have.all.keys([0, 1]);
 
 // Values in the passed object are ignored:
 expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys({ bar: 6, foo: 7 });
 expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(
   new Map({ bar: 6, foo: 7 }),
 );
-expect(new List(['x', 'y'])).to.have.all.keys({ 0: 4, 1: 5 });
+expect(new List(["x", "y"])).to.have.all.keys({ 0: 4, 1: 5 });
 ```
 
 Note that `deep.property` behaves exactly like `property` in the context of
@@ -253,11 +253,11 @@ uncertain expectations.
 
 ```js
 // Recommended; asserts that target doesn't have any of the given keys
-expect(new Map({ a: 1, b: 2 })).to.not.have.any.keys('c', 'd');
+expect(new Map({ a: 1, b: 2 })).to.not.have.any.keys("c", "d");
 
 // Not recommended; asserts that target doesn't have all of the given
 // keys but may or may not have some of them
-expect(new Map({ a: 1, b: 2 })).to.not.have.all.keys('c', 'd');
+expect(new Map({ a: 1, b: 2 })).to.not.have.all.keys("c", "d");
 ```
 
 When asserting `.keys` without negation, `.all` is preferred because
@@ -266,11 +266,11 @@ When asserting `.keys` without negation, `.all` is preferred because
 
 ```js
 // Recommended; asserts that target has all the given keys
-expect(new Map({ a: 1, b: 2 })).to.have.all.keys('a', 'b');
+expect(new Map({ a: 1, b: 2 })).to.have.all.keys("a", "b");
 
 // Not recommended; asserts that target has at least one of the given
 // keys but may or may not have more of them
-expect(new Map({ a: 1, b: 2 })).to.have.any.keys('a', 'b');
+expect(new Map({ a: 1, b: 2 })).to.have.any.keys("a", "b");
 ```
 
 Note that `.all` is used by default when neither `.all` nor `.any` appear
@@ -279,8 +279,8 @@ it improves readability.
 
 ```js
 // Both assertions are identical
-expect(new Map({ a: 1, b: 2 })).to.have.all.keys('a', 'b'); // Recommended
-expect(new Map({ a: 1, b: 2 })).to.have.keys('a', 'b'); // Not recommended
+expect(new Map({ a: 1, b: 2 })).to.have.all.keys("a", "b"); // Recommended
+expect(new Map({ a: 1, b: 2 })).to.have.keys("a", "b"); // Not recommended
 ```
 
 Add `.include` earlier in the chain to require that the target's keys be a
@@ -288,8 +288,8 @@ superset of the expected keys, rather than identical sets.
 
 ```js
 // Target object's keys are a superset of ['a', 'b'] but not identical
-expect(new Map({ a: 1, b: 2, c: 3 })).to.include.all.keys('a', 'b');
-expect(new Map({ a: 1, b: 2, c: 3 })).to.not.have.all.keys('a', 'b');
+expect(new Map({ a: 1, b: 2, c: 3 })).to.include.all.keys("a", "b");
+expect(new Map({ a: 1, b: 2, c: 3 })).to.not.have.all.keys("a", "b");
 ```
 
 However, if `.any` and `.include` are combined, only the `.any` takes
@@ -297,14 +297,14 @@ effect. The `.include` is ignored in this case.
 
 ```js
 // Both assertions are identical
-expect(new Map({ a: 1 })).to.have.any.keys('a', 'b');
-expect(new Map({ a: 1 })).to.include.any.keys('a', 'b');
+expect(new Map({ a: 1 })).to.have.any.keys("a", "b");
+expect(new Map({ a: 1 })).to.include.any.keys("a", "b");
 ```
 
 The alias `.key` can be used interchangeably with `.keys`.
 
 ```js
-expect(new Map({ foo: 1 })).to.have.key('foo');
+expect(new Map({ foo: 1 })).to.have.key("foo");
 ```
 
 ### .property(path[, val])
@@ -316,14 +316,14 @@ expect(new Map({ foo: 1 })).to.have.key('foo');
 Asserts that the target has a property with the given `path`.
 
 ```js
-expect(new Map({ a: 1 })).to.have.property('a');
+expect(new Map({ a: 1 })).to.have.property("a");
 ```
 
 When `val` is provided, `.property` also asserts that the property's value
 is equal to the given `val`. `val` can be an immutable collection.
 
 ```js
-expect(new Map({ a: 1 })).to.have.property('a', 1);
+expect(new Map({ a: 1 })).to.have.property("a", 1);
 ```
 
 Note that `deep.property` behaves exactly like `property` in the context of
@@ -334,20 +334,20 @@ referencing nested properties. An immutable `List` can also be used as the
 starting point of a `nested.property`.
 
 ```js
-expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
-  'a.b[1]',
+expect(Immutable.fromJS({ a: { b: ["x", "y"] } })).to.have.nested.property(
+  "a.b[1]",
 );
-expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
-  'a.b[1]',
-  'y',
+expect(Immutable.fromJS({ a: { b: ["x", "y"] } })).to.have.nested.property(
+  "a.b[1]",
+  "y",
 );
-expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
-  ['a', 'b', 1],
-  'y',
+expect(Immutable.fromJS({ a: { b: ["x", "y"] } })).to.have.nested.property(
+  ["a", "b", 1],
+  "y",
 );
-expect(Immutable.fromJS({ a: { b: ['x', 'y'] } })).to.have.nested.property(
-  new List(['a', 'b', 1]),
-  'y',
+expect(Immutable.fromJS({ a: { b: ["x", "y"] } })).to.have.nested.property(
+  new List(["a", "b", 1]),
+  "y",
 );
 ```
 
@@ -355,15 +355,15 @@ If `.` or `[]` are part of an actual property name, they can be escaped by
 adding two backslashes before them.
 
 ```js
-expect(Immutable.fromJS({ '.a': { '[b]': 'x' } })).to.have.nested.property(
-  '\\.a.\\[b\\]',
+expect(Immutable.fromJS({ ".a": { "[b]": "x" } })).to.have.nested.property(
+  "\\.a.\\[b\\]",
 );
 ```
 
 Add `.not` earlier in the chain to negate `.property`.
 
 ```js
-expect(new Map({ a: 1 })).to.not.have.property('b');
+expect(new Map({ a: 1 })).to.not.have.property("b");
 ```
 
 However, it's dangerous to negate `.property` when providing `val`. The
@@ -377,8 +377,8 @@ When the target isn't expected to have a property at the given
 `path`, it's often best to assert exactly that.
 
 ```js
-expect(new Map({ b: 2 })).to.not.have.property('a'); // Recommended
-expect(new Map({ b: 2 })).to.not.have.property('a', 1); // Not recommended
+expect(new Map({ b: 2 })).to.not.have.property("a"); // Recommended
+expect(new Map({ b: 2 })).to.not.have.property("a", 1); // Not recommended
 ```
 
 When the target is expected to have a property at the given key `path`,
@@ -386,8 +386,8 @@ it's often best to assert that the property has its expected value, rather
 than asserting that it doesn't have one of many unexpected values.
 
 ```js
-expect(new Map({ a: 3 })).to.have.property('a', 3); // Recommended
-expect(new Map({ a: 3 })).to.not.have.property('a', 1); // Not recommended
+expect(new Map({ a: 3 })).to.have.property("a", 3); // Recommended
+expect(new Map({ a: 3 })).to.not.have.property("a", 1); // Not recommended
 ```
 
 `.property` changes the target of any assertions that follow in the chain
@@ -395,8 +395,8 @@ to be the value of the property from the original target object.
 
 ```js
 expect(new Map({ a: 1 }))
-  .to.have.property('a')
-  .that.is.a('number');
+  .to.have.property("a")
+  .that.is.a("number");
 ```
 
 ### .size(value)
