@@ -1,4 +1,8 @@
 {
-  "extends": ["config:recommended", ":rebaseStalePrs"],
+  "extends": [
+    "config:recommended",
+    ":rebaseStalePrs",
+    "helpers:pinGitHubActionDigests"
+  ],
   "labels": ["dependencies"]
 }
