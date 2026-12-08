@@ -989,6 +989,47 @@ describe('chai-immutable', function () {
         expect(clonedImmutableList).to.have.size.above(2);
       });
     });
+
+    // See https://github.com/astorije/chai-immutable/issues/207
+    describe('custom messages', function () {
+      it('should be shown when equal fails', function () {
+        fail(() => expect(list3).to.equal(new List(), 'oops'), /^oops: /);
+        fail(() => expect(list3).to.not.eql(list3, 'oops'), /^oops: /);
+      });
+
+      it('should be shown when referenceEqual fails', function () {
+        fail(
+          () => expect(list3).to.referenceEqual(new List(), 'oops'),
+          /^oops: /
+        );
+      });
+
+      it('should be shown when include fails', function () {
+        fail(() => expect(list3).to.include(42, 'oops'), /^oops: /);
+      });
+
+      it('should be shown when property fails', function () {
+        fail(
+          () => expect(new Map()).to.have.property('a', 1, 'oops'),
+          /^oops: /
+        );
+      });
+
+      it('should be shown when size fails', function () {
+        fail(() => expect(list3).to.have.size(42, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.sizeOf(42, 'oops'), /^oops: /);
+        fail(() => expect('foo').to.have.size(3, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.size.least(42, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.size.most(1, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.size.above(42, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.size.below(1, 'oops'), /^oops: /);
+        fail(() => expect(list3).to.have.size.within(5, 10, 'oops'), /^oops: /);
+      });
+
+      it('should still be accepted by expect', function () {
+        fail(() => expect(list3, 'oops').to.equal(new List()), /^oops: /);
+      });
+    });
   });
 
   describe('TDD interface', function () {
@@ -1274,6 +1315,21 @@ describe('chai-immutable', function () {
 
       it('should work if using different copies of Immutable', function () {
         assert.sizeOf(clonedImmutableList, 3);
+      });
+    });
+
+    // See https://github.com/astorije/chai-immutable/issues/207
+    describe('custom messages', function () {
+      it('should be shown when assertions fail', function () {
+        fail(() => assert.equal(list3, new List(), 'oops'), /^oops: /);
+        fail(() => assert.equal(42, 43, 'oops'), /^oops: /);
+        fail(() => assert.notEqual(list3, list3, 'oops'), /^oops: /);
+        fail(() => assert.notEqual(42, 42, 'oops'), /^oops: /);
+        fail(() => assert.referenceEqual(list3, new List(), 'oops'), /^oops: /);
+        fail(() => assert.notReferenceEqual(list3, list3, 'oops'), /^oops: /);
+        fail(() => assert.include(list3, 42, 'oops'), /^oops: /);
+        fail(() => assert.property(new Map(), 'a', 'oops'), /^oops: /);
+        fail(() => assert.sizeOf(list3, 42, 'oops'), /^oops: /);
       });
     });
   });

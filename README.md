@@ -19,6 +19,14 @@ chai.use(require('./chai-immutable'));
 
 ## Assertions
 
+Like Chai's own assertions, assertions that take arguments accept a custom
+message as their last argument, which is shown when the assertion fails.
+
+```js
+expect(List.of(1, 2, 3)).to.have.size(3, 'the list should have 3 items');
+assert.equal(List.of(1, 2, 3), List.of(1, 2, 3), 'lists should be equal');
+```
+
 - BDD API Reference (Expect / Should)
   - [`.empty`](#empty)
   - [`.equal(collection)`](#equalcollection)
@@ -111,6 +119,7 @@ expect(List.of(1, 2, 3)).to.not.be.empty;
 ### .equal(collection)
 
 - **@param** _{ Collection }_ collection
+- **@param** _{ String }_ message (optional)
 
 Asserts that the values of the target are equivalent to the values of
 `collection`. Aliases of Chai's original `equal` method are also supported.
@@ -134,6 +143,7 @@ tested against immutable data structures, therefore they are aliases to
 ### .referenceEqual(value)
 
 - **@param** _{Collection}_ value
+- **@param** _{ String }_ message (optional)
 
 Asserts that the reference of the target is equivalent to the reference of
 `collection`. This method preserves the original behavior of Chai's `equal`.
@@ -152,6 +162,7 @@ expect(a).to.not.referenceEqual(c);
 ### .include(value)
 
 - **@param** _{ Mixed }_ val
+- **@param** _{ String }_ message (optional)
 
 The `include` and `contain` assertions can be used as either property
 based language chains or as methods to assert the inclusion of a value or
@@ -271,6 +282,7 @@ expect(new Map({ foo: 1 })).to.have.key('foo');
 
 - **@param** _{ String | Array | Iterable }_ path
 - **@param** _{ Mixed }_ val (optional)
+- **@param** _{ String }_ message (optional)
 
 Asserts that the target has a property with the given `path`.
 
@@ -361,6 +373,7 @@ expect(new Map({ a: 1 }))
 ### .size(value)
 
 - **@param** _{ Number }_ size
+- **@param** _{ String }_ message (optional)
 
 Asserts that the immutable collection has the expected size.
 
@@ -391,6 +404,7 @@ expect(List.of(1, 2, 3)).to.have.sizeOf(3);
 
 - **@param** _{ Collection }_ actual
 - **@param** _{ Collection }_ expected
+- **@param** _{ String }_ message (optional)
 
 Asserts that the values of `actual` are equivalent to the values of
 `expected`. Note that `.strictEqual()` and `.deepEqual()` assert
@@ -412,6 +426,7 @@ information.
 
 - **@param** _{Collection}_ actual
 - **@param** _{Collection}_ expected
+- **@param** _{ String }_ message (optional)
 
 Asserts that the reference of `actual` is equivalent to the reference of
 `expected`. This method preserves the original behavior of Chai's `equal`.
@@ -431,6 +446,7 @@ assert.throws(() => assert.referenceEqual(a, c));
 
 - **@param** _{ Collection }_ actual
 - **@param** _{ Collection }_ expected
+- **@param** _{ String }_ message (optional)
 
 Asserts that the values of `actual` are not equivalent to the values of
 `expected`. Note that `.notStrictEqual()` and `.notDeepEqual()` assert
@@ -446,6 +462,7 @@ assert.notEqual(a, b);
 
 - **@param** _{Collection}_ actual
 - **@param** _{Collection}_ expected
+- **@param** _{ String }_ message (optional)
 
 Asserts that the reference of `actual` is not equivalent to the reference of
 `expected`. This method preserves the original behavior of Chai's `notEqual`.
@@ -465,6 +482,7 @@ assert.notReferenceEqual(a, c);
 
 - **@param** _{ Collection }_ collection
 - **@param** _{ Number }_ size
+- **@param** _{ String }_ message (optional)
 
 Asserts that the immutable collection has the expected size.
 

@@ -46,8 +46,8 @@ module.exports = (chai, utils) => {
       : str;
   }
 
-  function assertIsIterable(obj) {
-    new Assertion(obj).assert(
+  function assertIsIterable(obj, msg) {
+    new Assertion(obj, msg).assert(
       isCollection(obj),
       'expected #{this} to be an Iterable'
     );
@@ -122,15 +122,20 @@ module.exports = (chai, utils) => {
    * @alias eqls
    * @alias deep.equal
    * @param {Collection} value
+   * @param {String} message (optional)
    * @namespace BDD
    * @api public
    */
 
   function assertImmutableEqual(_super) {
-    return function (collection) {
+    return function (collection, msg) {
       const obj = this._obj;
 
       if (isImmutable(obj)) {
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
         const actual = display(obj);
         const expected = display(collection);
         this.assert(
@@ -172,12 +177,17 @@ module.exports = (chai, utils) => {
    *
    * @name referenceEqual
    * @param {Collection} value
+   * @param {String} message (optional)
    * @namespace BDD
    * @api public
    */
 
   function assertCollectionReferenceEqual() {
-    return function (collection) {
+    return function (collection, msg) {
+      if (msg) {
+        utils.flag(this, 'message', msg);
+      }
+
       const obj = this._obj;
 
       const actual = display(obj);
@@ -219,15 +229,20 @@ module.exports = (chai, utils) => {
    * @alias includes
    * @alias contains
    * @param {Mixed} val
+   * @param {String} message (optional)
    * @namespace BDD
    * @api public
    */
 
   function assertCollectionInclude(_super) {
-    return function (val) {
+    return function (val, msg) {
       const obj = this._obj;
 
       if (isCollection(obj)) {
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
         const isIncluded =
           obj.includes(val) || (isCollection(val) && obj.isSuperset(val));
         this.assert(
@@ -567,16 +582,21 @@ module.exports = (chai, utils) => {
    * @alias deep.equal
    * @param {String|Array|Iterable} path
    * @param {Mixed} val (optional)
+   * @param {String} message (optional)
    * @returns value of property for chaining
    * @namespace BDD
    * @api public
    */
 
   function assertProperty(_super) {
-    return function (path, val) {
+    return function (path, val, msg) {
       const obj = this._obj;
 
       if (isCollection(obj)) {
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
         const isNested = utils.flag(this, 'nested');
         const negate = utils.flag(this, 'negate');
 
@@ -668,12 +688,17 @@ module.exports = (chai, utils) => {
    * @name size
    * @alias sizeOf
    * @param {Number} size
+   * @param {String} message (optional)
    * @namespace BDD
    * @api public
    */
 
-  function assertCollectionSize(n) {
-    assertIsIterable(this._obj);
+  function assertCollectionSize(n, msg) {
+    if (msg) {
+      utils.flag(this, 'message', msg);
+    }
+
+    assertIsIterable(this._obj, utils.flag(this, 'message'));
 
     const { size } = this._obj;
     new Assertion(size).a('number');
@@ -701,9 +726,13 @@ module.exports = (chai, utils) => {
   // Numerical comparator overwrites
 
   function assertCollectionSizeLeast(_super) {
-    return function (n) {
+    return function (n, msg) {
       if (utils.flag(this, 'immutable.collection.size')) {
-        assertIsIterable(this._obj);
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
+        assertIsIterable(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -723,9 +752,13 @@ module.exports = (chai, utils) => {
   }
 
   function assertCollectionSizeMost(_super) {
-    return function (n) {
+    return function (n, msg) {
       if (utils.flag(this, 'immutable.collection.size')) {
-        assertIsIterable(this._obj);
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
+        assertIsIterable(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -745,9 +778,13 @@ module.exports = (chai, utils) => {
   }
 
   function assertCollectionSizeAbove(_super) {
-    return function (n) {
+    return function (n, msg) {
       if (utils.flag(this, 'immutable.collection.size')) {
-        assertIsIterable(this._obj);
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
+        assertIsIterable(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -766,9 +803,13 @@ module.exports = (chai, utils) => {
   }
 
   function assertCollectionSizeBelow(_super) {
-    return function (n) {
+    return function (n, msg) {
       if (utils.flag(this, 'immutable.collection.size')) {
-        assertIsIterable(this._obj);
+        if (msg) {
+          utils.flag(this, 'message', msg);
+        }
+
+        assertIsIterable(this._obj, utils.flag(this, 'message'));
 
         const { size } = this._obj;
         new Assertion(size).a('number');
@@ -803,9 +844,13 @@ module.exports = (chai, utils) => {
   Assertion.overwriteMethod(
     'within',
     (_super) =>
-      function (min, max) {
+      function (min, max, msg) {
         if (utils.flag(this, 'immutable.collection.size')) {
-          assertIsIterable(this._obj);
+          if (msg) {
+            utils.flag(this, 'message', msg);
+          }
+
+          assertIsIterable(this._obj, utils.flag(this, 'message'));
 
           const { size } = this._obj;
           new Assertion(size).a('number');
@@ -853,18 +898,19 @@ module.exports = (chai, utils) => {
    * @name equal
    * @param {Collection} actual
    * @param {Collection} expected
+   * @param {String} message (optional)
    * @namespace Assert
    * @api public
    */
 
-  assert.equal = (actual, expected) => {
+  assert.equal = (actual, expected, msg) => {
     // It seems like we shouldn't actually need this check, however,
     // `assert.equal` actually behaves differently than its BDD counterpart!
     // Namely, the BDD version is strict while the "assert" one isn't.
     if (isCollection(actual)) {
-      return new Assertion(actual).equal(expected);
+      return new Assertion(actual, msg).equal(expected);
     } else {
-      return originalEqual(actual, expected);
+      return originalEqual(actual, expected, msg);
     }
   };
 
@@ -888,6 +934,7 @@ module.exports = (chai, utils) => {
    * @name referenceEqual
    * @param {Collection} actual
    * @param {Collection} expected
+   * @param {String} message (optional)
    * @namespace Assert
    * @api public
    */
@@ -910,15 +957,16 @@ module.exports = (chai, utils) => {
    * @name notEqual
    * @param {Collection} actual
    * @param {Collection} expected
+   * @param {String} message (optional)
    * @namespace Assert
    * @api public
    */
 
-  assert.notEqual = (actual, expected) => {
+  assert.notEqual = (actual, expected, msg) => {
     if (isCollection(actual)) {
-      return new Assertion(actual).not.equal(expected);
+      return new Assertion(actual, msg).not.equal(expected);
     } else {
-      return originalNotEqual(actual, expected);
+      return originalNotEqual(actual, expected, msg);
     }
   };
 
@@ -942,6 +990,7 @@ module.exports = (chai, utils) => {
    * @name notReferenceEqual
    * @param {Collection} actual
    * @param {Collection} expected
+   * @param {String} message (optional)
    * @namespace Assert
    * @api public
    */
@@ -961,11 +1010,12 @@ module.exports = (chai, utils) => {
    * @name sizeOf
    * @param {Collection} collection
    * @param {Number} size
+   * @param {String} message (optional)
    * @namespace Assert
    * @api public
    */
 
-  assert.sizeOf = (collection, expected) => {
-    new Assertion(collection).size(expected);
+  assert.sizeOf = (collection, expected, msg) => {
+    new Assertion(collection, msg).size(expected);
   };
 };
