@@ -23,9 +23,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: yarn
-      - run: yarn install --frozen-lockfile
-      - run: yarn lint
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
 
   types:
     name: Type check
@@ -36,9 +36,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: yarn
-      - run: yarn install --frozen-lockfile
-      - run: yarn typecheck
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
 
   test:
     name: Test (Node ${{ matrix.node }}, Chai ${{ matrix.chai }}, Immutable ${{ matrix.immutable }}, ${{ matrix.os }})
@@ -80,15 +80,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-          cache: yarn
-      - run: yarn install --frozen-lockfile
+          cache: npm
+      - run: npm ci
       # The lockfile pins Chai 6 and Immutable 5, so only other versions need
-      # installing
-      - if: matrix.chai != 6
-        run: yarn add --dev chai@^${{ matrix.chai }}.0.0
-      - if: matrix.immutable != 5
-        run: yarn add --dev immutable@^${{ matrix.immutable }}.0.0
-      - run: yarn test
+      # installing, in a single command since each `npm install --no-save`
+      # undoes the previous one
+      - if: matrix.chai != 6 || matrix.immutable != 5
+        shell: bash
+        run: |
+          packages=()
+          if [ '${{ matrix.chai }}' != 6 ]; then
+            packages+=('chai@^${{ matrix.chai }}.0.0')
+          fi
+          if [ '${{ matrix.immutable }}' != 5 ]; then
+            packages+=('immutable@^${{ matrix.immutable }}.0.0')
+          fi
+          npm install --no-save "${packages[@]}"
+      - run: npm test
 
   coverage:
     name: Coverage
@@ -99,17 +107,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: yarn
-      - run: yarn install --frozen-lockfile
+          cache: npm
+      - run: npm ci
       # Fails when coverage drops below the thresholds in .c8rc.json
-      - run: yarn coverage
+      - run: npm run coverage
       - name: Add coverage to the run summary
         if: ${{ !cancelled() }}
         run: |
           {
             echo '### Coverage'
             echo '```'
-            yarn --silent c8 report --reporter=text
+            npx --no c8 report --reporter=text
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
