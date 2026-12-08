@@ -17,45 +17,22 @@ const {
 chai.use(require('./chai-immutable'));
 -->
 
-## Assertions
-
-Like Chai's own assertions, assertions that take arguments accept a custom
-message as their last argument, which is shown when the assertion fails.
-
-```js
-expect(List.of(1, 2, 3)).to.have.size(3, 'the list should have 3 items');
-assert.equal(List.of(1, 2, 3), List.of(1, 2, 3), 'lists should be equal');
-```
-
-- BDD API Reference (Expect / Should)
-  - [`.empty`](#empty)
-  - [`.equal(collection)`](#equalcollection)
-  - [`.referenceEqual(value)`](#referenceequalvalue)
-  - [`.include(value)`](#includevalue)
-  - [`.keys(key1[, key2[, ...]])`](#keyskey1-key2-)
-  - [`.property(path[, val])`](#propertypath-val)
-  - [`.size(value)`](#sizevalue)
-- TDD API Reference (Assert)
-  - [`.equal(actual, expected)`](#equalactual-expected)
-  - [`.referenceEqual(actual, expected)`](#referenceequalactual-expected)
-  - [`.notEqual(actual, expected)`](#notequalactual-expected)
-  - [`.notReferenceEqual(actual, expected)`](#notreferenceequalactual-expected)
-  - [`.sizeOf(collection, length)`](#sizeofcollection-length)
-
 ## Installation
 
-### Node.js
-
-Install via [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/):
+Install via [npm](https://www.npmjs.com/), [pnpm](https://pnpm.io/) or
+[Yarn](https://yarnpkg.com/):
 
 ```bash
 npm install --save-dev chai-immutable
+pnpm add --save-dev chai-immutable
 yarn add --dev chai-immutable
 ```
 
 This plugin supports Chai 4, 5 and 6 and Immutable 3, 4 and 5.
 
-You can then use this plugin as any other Chai plugins:
+You can then use this plugin like any other Chai plugin.
+
+### CommonJS
 
 <!-- fulky:skip-test -->
 
@@ -110,6 +87,36 @@ const { List } = require('immutable');
 expect(Promise.resolve(List.of(1, 2, 3))).to.eventually.have.size(3);
 expect(true).to.be.true();
 ```
+
+## Custom failure messages
+
+Like Chai's own assertions, every assertion accepts a custom message, which is
+shown when the assertion fails. With `expect`, give it either to `expect()` or
+as the last argument of the assertion. With `assert`, give it as the last
+argument:
+
+```js
+expect(List.of(1, 2, 3), 'the list should have 3 items').to.have.size(3);
+expect(List.of(1, 2, 3)).to.have.size(3, 'the list should have 3 items');
+assert.sizeOf(List.of(1, 2, 3), 3, 'the list should have 3 items');
+```
+
+## Assertions
+
+- [BDD API Reference (Expect / Should)](#bdd-api-reference-expect--should)
+  - [`.empty`](#empty)
+  - [`.equal(collection)`](#equalcollection)
+  - [`.referenceEqual(value)`](#referenceequalvalue)
+  - [`.include(value)`](#includevalue)
+  - [`.keys(key1[, key2[, ...]])`](#keyskey1-key2-)
+  - [`.property(path[, val])`](#propertypath-val)
+  - [`.size(value)`](#sizevalue)
+- [TDD API Reference (Assert)](#tdd-api-reference-assert)
+  - [`.equal(actual, expected)`](#equalactual-expected)
+  - [`.referenceEqual(actual, expected)`](#referenceequalactual-expected)
+  - [`.notEqual(actual, expected)`](#notequalactual-expected)
+  - [`.notReferenceEqual(actual, expected)`](#notreferenceequalactual-expected)
+  - [`.sizeOf(collection, length)`](#sizeofcollection-length)
 
 ## BDD API Reference (Expect / Should)
 
