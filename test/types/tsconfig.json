@@ -5,5 +5,5 @@
     "noEmit": true,
     "types": []
   },
-  "files": ["types.ts"]
+  "files": ["types.ts", "esm.mts"]
 }
