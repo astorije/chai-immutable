@@ -94,6 +94,32 @@ module.exports = (chai, utils) => {
   );
 
   /**
+   * ### .immutable
+   *
+   * Asserts that the target is an Immutable collection (a `List`, `Map`, `Set`,
+   * `Seq`...) or `Record`. This is unrelated to Chai's `.frozen`, which checks
+   * `Object.isFrozen()`.
+   *
+   * ```js
+   * expect(List.of(1, 2, 3)).to.be.immutable;
+   * expect(Map({ a: 1 })).to.be.immutable;
+   * expect([1, 2, 3]).to.not.be.immutable;
+   * expect({ a: 1 }).to.not.be.immutable;
+   * ```
+   *
+   * @name immutable
+   * @namespace BDD
+   * @api public
+   */
+
+  const immutableMessage = 'expected #{this} to be immutable';
+  const notImmutableMessage = 'expected #{this} to not be immutable';
+
+  Assertion.addProperty('immutable', function () {
+    this.assert(isImmutable(this._obj), immutableMessage, notImmutableMessage);
+  });
+
+  /**
    * ### .equal(collection)
    *
    * Asserts that the values of the target are equivalent to the values of
@@ -1017,5 +1043,47 @@ module.exports = (chai, utils) => {
 
   assert.sizeOf = (collection, expected, msg) => {
     new Assertion(collection, msg).size(expected);
+  };
+
+  /**
+   * ### .isImmutable(value)
+   *
+   * Asserts that `value` is an Immutable collection or `Record`.
+   *
+   * ```js
+   * assert.isImmutable(List.of(1, 2, 3));
+   * assert.isImmutable(Map({ a: 1 }));
+   * ```
+   *
+   * @name isImmutable
+   * @param {Mixed} value
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
+
+  assert.isImmutable = (value, msg) => {
+    new Assertion(value, msg).assert(isImmutable(value), immutableMessage);
+  };
+
+  /**
+   * ### .isNotImmutable(value)
+   *
+   * Asserts that `value` is not an Immutable collection or `Record`.
+   *
+   * ```js
+   * assert.isNotImmutable([1, 2, 3]);
+   * assert.isNotImmutable({ a: 1 });
+   * ```
+   *
+   * @name isNotImmutable
+   * @param {Mixed} value
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
+
+  assert.isNotImmutable = (value, msg) => {
+    new Assertion(value, msg).assert(!isImmutable(value), notImmutableMessage);
   };
 };

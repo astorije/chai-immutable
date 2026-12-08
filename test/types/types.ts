@@ -15,6 +15,8 @@ declare function List(...values: number[]): { size: number };
 declare function Map(values: object): { size: number };
 const list = List(1, 2, 3);
 
+expect(list).to.be.immutable;
+expect([1, 2, 3]).to.not.be.immutable;
 expect(list).to.equal(List(1, 2, 3));
 expect(list).to.equal(List(1, 2, 3), 'message');
 expect(list).to.referenceEqual(list);
@@ -31,7 +33,11 @@ assert.equal(list, List(1, 2, 3), 'message');
 assert.referenceEqual(list, list, 'message');
 assert.notReferenceEqual(list, List(1, 2, 3), 'message');
 assert.sizeOf(list, 3, 'message');
+assert.isImmutable(list, 'message');
+assert.isNotImmutable([1, 2, 3], 'message');
 
+// @ts-expect-error `immutable` is a property, not a method
+expect(list).to.be.immutable();
 // @ts-expect-error A size is a number
 expect(list).to.have.size('3');
 // @ts-expect-error A size is required

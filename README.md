@@ -105,6 +105,7 @@ assert.sizeOf(List.of(1, 2, 3), 3, 'the list should have 3 items');
 
 - [BDD API Reference (Expect / Should)](#bdd-api-reference-expect--should)
   - [`.empty`](#empty)
+  - [`.immutable`](#immutable)
   - [`.equal(collection)`](#equalcollection)
   - [`.referenceEqual(value)`](#referenceequalvalue)
   - [`.include(value)`](#includevalue)
@@ -117,6 +118,8 @@ assert.sizeOf(List.of(1, 2, 3), 3, 'the list should have 3 items');
   - [`.notEqual(actual, expected)`](#notequalactual-expected)
   - [`.notReferenceEqual(actual, expected)`](#notreferenceequalactual-expected)
   - [`.sizeOf(collection, length)`](#sizeofcollection-length)
+  - [`.isImmutable(value)`](#isimmutablevalue)
+  - [`.isNotImmutable(value)`](#isnotimmutablevalue)
 
 ## BDD API Reference (Expect / Should)
 
@@ -127,6 +130,19 @@ Asserts that the immutable collection is empty.
 ```js
 expect(List()).to.be.empty;
 expect(List.of(1, 2, 3)).to.not.be.empty;
+```
+
+### .immutable
+
+Asserts that the target is an Immutable collection (a `List`, `Map`, `Set`,
+`Seq`...) or `Record`. This is unrelated to Chai's `.frozen`, which checks
+`Object.isFrozen()`.
+
+```js
+expect(List.of(1, 2, 3)).to.be.immutable;
+expect(Map({ a: 1 })).to.be.immutable;
+expect([1, 2, 3]).to.not.be.immutable;
+expect({ a: 1 }).to.not.be.immutable;
 ```
 
 ### .equal(collection)
@@ -502,4 +518,28 @@ Asserts that the immutable collection has the expected size.
 ```js
 assert.sizeOf(List.of(1, 2, 3), 3);
 assert.sizeOf(new List(), 0);
+```
+
+### .isImmutable(value)
+
+- **@param** _{ Mixed }_ value
+- **@param** _{ String }_ message (optional)
+
+Asserts that `value` is an Immutable collection or `Record`.
+
+```js
+assert.isImmutable(List.of(1, 2, 3));
+assert.isImmutable(Map({ a: 1 }));
+```
+
+### .isNotImmutable(value)
+
+- **@param** _{ Mixed }_ value
+- **@param** _{ String }_ message (optional)
+
+Asserts that `value` is not an Immutable collection or `Record`.
+
+```js
+assert.isNotImmutable([1, 2, 3]);
+assert.isNotImmutable({ a: 1 });
 ```

@@ -87,6 +87,50 @@ describe('chai-immutable', function () {
       });
     });
 
+    describe('immutable property', function () {
+      it('should pass given Immutable collections and records', function () {
+        const FooRecord = Immutable.Record({ a: 1 });
+
+        expect(new List()).to.be.immutable;
+        expect(list3).to.be.immutable;
+        expect(new Map({ a: 1 })).to.be.immutable;
+        expect(Immutable.OrderedMap({ a: 1 })).to.be.immutable;
+        expect(new Set([1])).to.be.immutable;
+        expect(new Stack([1])).to.be.immutable;
+        expect(Immutable.Seq([1, 2])).to.be.immutable;
+        expect(deepMap).to.be.immutable;
+        expect(new FooRecord()).to.be.immutable;
+      });
+
+      it('should pass using `not` given values that are not Immutable', function () {
+        expect([1, 2, 3]).to.not.be.immutable;
+        expect({ a: 1 }).to.not.be.immutable;
+        expect(Object.freeze({ a: 1 })).to.not.be.immutable;
+        expect('foo').to.not.be.immutable;
+        expect(42).to.not.be.immutable;
+        expect(null).to.not.be.immutable;
+        expect(undefined).to.not.be.immutable;
+      });
+
+      it('should work if using different copies of Immutable', function () {
+        expect(clonedImmutableList).to.be.immutable;
+      });
+
+      it('should fail given a value that is not Immutable', function () {
+        fail(
+          () => expect([1, 2, 3]).to.be.immutable,
+          'expected [ 1, 2, 3 ] to be immutable'
+        );
+      });
+
+      it('should fail using `not` given an Immutable value', function () {
+        fail(
+          () => expect(list3).to.not.be.immutable,
+          'expected List [ 1, 2, 3 ] to not be immutable'
+        );
+      });
+    });
+
     describe('equal method', function () {
       it('should pass given equal values', function () {
         expect(list3).to.equal(List.of(1, 2, 3));
@@ -1028,6 +1072,7 @@ describe('chai-immutable', function () {
 
       it('should still be accepted by expect', function () {
         fail(() => expect(list3, 'oops').to.equal(new List()), /^oops: /);
+        fail(() => expect([], 'oops').to.be.immutable, /^oops: /);
       });
     });
   });
@@ -1300,6 +1345,34 @@ describe('chai-immutable', function () {
       });
     });
 
+    describe('isImmutable assertion', function () {
+      it('should pass given an Immutable value', function () {
+        assert.isImmutable(list3);
+        assert.isImmutable(new Map({ a: 1 }));
+      });
+
+      it('should fail given a value that is not Immutable', function () {
+        fail(
+          () => assert.isImmutable([1, 2, 3]),
+          'expected [ 1, 2, 3 ] to be immutable'
+        );
+      });
+    });
+
+    describe('isNotImmutable assertion', function () {
+      it('should pass given a value that is not Immutable', function () {
+        assert.isNotImmutable([1, 2, 3]);
+        assert.isNotImmutable({ a: 1 });
+      });
+
+      it('should fail given an Immutable value', function () {
+        fail(
+          () => assert.isNotImmutable(list3),
+          'expected List [ 1, 2, 3 ] to not be immutable'
+        );
+      });
+    });
+
     describe('sizeOf assertion', function () {
       it('should pass given the right size', function () {
         assert.sizeOf(list3, 3);
@@ -1330,6 +1403,8 @@ describe('chai-immutable', function () {
         fail(() => assert.include(list3, 42, 'oops'), /^oops: /);
         fail(() => assert.property(new Map(), 'a', 'oops'), /^oops: /);
         fail(() => assert.sizeOf(list3, 42, 'oops'), /^oops: /);
+        fail(() => assert.isImmutable([], 'oops'), /^oops: /);
+        fail(() => assert.isNotImmutable(list3, 'oops'), /^oops: /);
       });
     });
   });
