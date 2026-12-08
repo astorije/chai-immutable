@@ -309,7 +309,7 @@ expect(new Map({ foo: 1 })).to.have.key('foo');
 
 ### .property(path[, val])
 
-- **@param** _{ String | Array | Iterable }_ path
+- **@param** _{ String | Array | Collection }_ path
 - **@param** _{ Mixed }_ val (optional)
 - **@param** _{ String }_ message (optional)
 
