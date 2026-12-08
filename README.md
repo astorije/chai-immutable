@@ -1,6 +1,6 @@
 # Chai Immutable
 
-This plugin provides a set of [Chai](https://www.chaijs.com/) assertions for [Immutable](https://immutable-js.com/), the library of immutable JavaScript collections.
+This plugin provides a set of [Chai](https://www.chaijs.com/) assertions for [Immutable](https://immutable-js.com/), the library of immutable collections for JavaScript and TypeScript.
 
 <!-- fulky:globals
 const chai = require('chai');
