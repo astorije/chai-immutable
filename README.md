@@ -77,6 +77,12 @@ import chaiImmutable from 'chai-immutable';
 chai.use(chaiImmutable);
 ```
 
+### TypeScript
+
+This plugin includes its type declarations. They extend Chai's own types, which
+come from [`@types/chai`](https://www.npmjs.com/package/@types/chai) and need to
+be installed separately.
+
 ### Using `chai-immutable` with other plugins
 
 If you are using this plugin with
