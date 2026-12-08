@@ -5,6 +5,10 @@ const Immutable = require('immutable');
 module.exports = (chai, utils) => {
   // Immutable 3 only has `Iterable.isIterable` and `Iterable.isIndexed`,
   // Immutable 5 only has `isCollection` and `isIndexed`, Immutable 4 has both.
+  // Immutable 3 has no `isImmutable` either: its Records are collections.
+  // Coverage runs with Immutable 5, so the Immutable 3 fallbacks are left out
+  // of it; the CI jobs on Immutable 3 run them.
+  /* c8 ignore start */
   const isCollection =
     typeof Immutable.isCollection === 'function'
       ? Immutable.isCollection
@@ -15,13 +19,11 @@ module.exports = (chai, utils) => {
       ? Immutable.isIndexed
       : Immutable.Iterable.isIndexed;
 
-  function isImmutable(value) {
-    if (typeof Immutable.isImmutable === 'undefined') {
-      return isCollection(value);
-    } else {
-      return Immutable.isImmutable(value);
-    }
-  }
+  const isImmutable =
+    typeof Immutable.isImmutable === 'function'
+      ? Immutable.isImmutable
+      : isCollection;
+  /* c8 ignore stop */
 
   const { Assertion } = chai;
 
