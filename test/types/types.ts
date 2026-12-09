@@ -17,16 +17,7 @@ const list = List(1, 2, 3);
 
 expect(list).to.be.immutable;
 expect([1, 2, 3]).to.not.be.immutable;
-// Every type `immutableType` accepts at runtime, as listed by its `TypeError`
-// message in test/test.js: update both when adding a type
 expect(list).to.have.immutableType("List");
-expect(list).to.have.immutableType("Map");
-expect(list).to.have.immutableType("OrderedMap");
-expect(list).to.have.immutableType("Set");
-expect(list).to.have.immutableType("OrderedSet");
-expect(list).to.have.immutableType("Stack");
-expect(list).to.have.immutableType("Seq");
-expect(list).to.have.immutableType("Record");
 expect(list).to.not.have.immutableType("List", "message");
 expect(list).to.equal(List(1, 2, 3));
 expect(list).to.equal(List(1, 2, 3), "message");

@@ -14,6 +14,8 @@ function clone(obj) {
   return copy;
 }
 
+const fs = require("node:fs");
+const path = require("node:path");
 const chai = require("chai");
 const Immutable = require("immutable");
 const chaiImmutable = require("chai-immutable");
@@ -213,6 +215,31 @@ describe("chai-immutable", function () {
           expect(list3).to.not.have.immutableType("toString"),
         ).to.throw(TypeError);
         expect(() => expect(list3).to.have.immutableType()).to.throw(TypeError);
+      });
+
+      it("should accept the types its TypeScript declarations list", function () {
+        const declarations = fs.readFileSync(
+          path.join(__dirname, "..", "chai-immutable.d.ts"),
+          "utf8",
+        );
+        const union = /type ImmutableTypeName =([^;]+);/.exec(declarations)[1];
+        const declared = Array.from(
+          union.matchAll(/"(\w+)"/g),
+          (match) => match[1],
+        );
+
+        // The error for an unknown type lists the types the plugin accepts
+        let error;
+        try {
+          expect(list3).to.have.immutableType("?");
+        } catch (caught) {
+          error = caught;
+        }
+        const accepted = /expected one of: (.+)$/
+          .exec(error.message)[1]
+          .split(", ");
+
+        expect(declared).to.have.members(accepted);
       });
     });
 
