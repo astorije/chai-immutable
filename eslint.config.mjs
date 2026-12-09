@@ -17,9 +17,15 @@ export default [
   },
   js.configs.recommended,
   {
+    // `.mjs` files are ES modules, the default
     files: ["**/*.js"],
     languageOptions: {
       sourceType: "commonjs",
+    },
+  },
+  {
+    files: ["**/*.{js,mjs}"],
+    languageOptions: {
       globals: globals.node,
     },
     // On top of `recommended`: rules that catch likely bugs, or keep the code
@@ -48,11 +54,11 @@ export default [
     ...mocha.configs.recommended,
   },
   {
-    files: ["test/**/*.js"],
+    files: ["test/**/*.{js,mjs}"],
     ...chaiExpect.configs["recommended-flat"],
   },
   {
-    files: ["test/**/*.js"],
+    files: ["test/**/*.{js,mjs}"],
     ...chaiFriendly.configs.recommendedFlat,
   },
   {
