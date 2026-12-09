@@ -23,6 +23,7 @@
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",
     "test:mocha": "mocha",
+    "test:vitest": "vitest run",
     "typecheck": "tsc -p test/types",
     "coverage": "c8 mocha"
   },
@@ -75,7 +76,8 @@
     "mocha": "12.0.3",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "glob": "15.0.3",
