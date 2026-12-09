@@ -53,15 +53,15 @@ function withoutTruncation(fn) {
 
 describe("chai-immutable", function () {
   const list3 = List.of(1, 2, 3);
-  const deepMap = new Map({ foo: "bar", list: List.of(1, 2, 3) });
-  const sameDeepMap = new Map({ foo: "bar", list: List.of(1, 2, 3) });
-  const differentDeepMap = new Map({ foo: "bar", list: List.of(42) });
+  const deepMap = Map({ foo: "bar", list: List.of(1, 2, 3) });
+  const sameDeepMap = Map({ foo: "bar", list: List.of(1, 2, 3) });
+  const differentDeepMap = Map({ foo: "bar", list: List.of(42) });
   const clonedImmutableList = clonedImmutable.List.of(1, 2, 3);
 
   describe("BDD interface", function () {
     describe("empty property", function () {
       it("should pass given an empty collection", function () {
-        expect(new List()).to.be.empty;
+        expect(List()).to.be.empty;
       });
 
       it("should pass using `not` given a non-empty collection", function () {
@@ -79,11 +79,11 @@ describe("chai-immutable", function () {
       });
 
       it("should fail using `not` given an empty collection", function () {
-        fail(() => expect(new List()).to.not.be.empty);
+        fail(() => expect(List()).to.not.be.empty);
       });
 
       it("should work if using different copies of Immutable", function () {
-        expect(new clonedImmutable.List()).to.be.empty;
+        expect(clonedImmutable.List()).to.be.empty;
       });
     });
 
@@ -91,12 +91,12 @@ describe("chai-immutable", function () {
       it("should pass given Immutable collections and records", function () {
         const FooRecord = Immutable.Record({ a: 1 });
 
-        expect(new List()).to.be.immutable;
+        expect(List()).to.be.immutable;
         expect(list3).to.be.immutable;
-        expect(new Map({ a: 1 })).to.be.immutable;
+        expect(Map({ a: 1 })).to.be.immutable;
         expect(Immutable.OrderedMap({ a: 1 })).to.be.immutable;
-        expect(new Set([1])).to.be.immutable;
-        expect(new Stack([1])).to.be.immutable;
+        expect(Set([1])).to.be.immutable;
+        expect(Stack([1])).to.be.immutable;
         expect(Immutable.Seq([1, 2])).to.be.immutable;
         expect(deepMap).to.be.immutable;
         expect(new FooRecord()).to.be.immutable;
@@ -137,22 +137,22 @@ describe("chai-immutable", function () {
       });
 
       it("should pass using `not` given different values", function () {
-        expect(list3).to.not.equal(new List());
+        expect(list3).to.not.equal(List());
       });
 
       it("aliases of equal should also work", function () {
         expect(list3).to.equal(List.of(1, 2, 3));
-        expect(list3).to.not.equal(new List());
+        expect(list3).to.not.equal(List());
         expect(list3).to.equals(List.of(1, 2, 3));
-        expect(list3).to.not.equals(new List());
+        expect(list3).to.not.equals(List());
         expect(list3).to.eq(List.of(1, 2, 3));
-        expect(list3).to.not.eq(new List());
+        expect(list3).to.not.eq(List());
         expect(list3).to.eql(List.of(1, 2, 3));
         expect(list3).to.eqls(List.of(1, 2, 3));
-        expect(list3).to.not.eql(new List());
-        expect(list3).to.not.eqls(new List());
+        expect(list3).to.not.eql(List());
+        expect(list3).to.not.eqls(List());
         expect(list3).to.deep.equal(List.of(1, 2, 3));
-        expect(list3).to.not.deep.equal(new List());
+        expect(list3).to.not.deep.equal(List());
       });
 
       it("should not affect the original assertions", function () {
@@ -182,13 +182,13 @@ describe("chai-immutable", function () {
       });
 
       it("should pass using `not` given a non-Immutable value", function () {
-        expect([]).to.not.equal(new List());
+        expect([]).to.not.equal(List());
       });
 
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
-        const actual = new Map({ foo: "foo foo foo foo foo foo foo foo" });
-        const expected = new Map({ bar: "bar bar bar bar bar bar bar bar" });
+        const actual = Map({ foo: "foo foo foo foo foo foo foo foo" });
+        const expected = Map({ bar: "bar bar bar bar bar bar bar bar" });
         // AssertionError: expected Map { "foo": "foo foo foo foo foo foo fo… to
         // equal Map { "bar": "bar bar bar bar bar bar ba…
         // + expected - actual
@@ -215,14 +215,14 @@ describe("chai-immutable", function () {
         const FooRecord = Immutable.Record({ a: 1, b: 2 }, "Foo");
 
         fail(
-          () => expect(new List([1, 2])).to.equal(new Set([1, 2])),
+          () => expect(List([1, 2])).to.equal(Set([1, 2])),
           "expected List [ 1, 2 ] to equal Set { 1, 2 }",
         );
 
         // Immutable 3 considers a Record equal to a Map with the same values
-        if (!Immutable.is(new FooRecord(), new Map({ a: 1, b: 2 }))) {
+        if (!Immutable.is(new FooRecord(), Map({ a: 1, b: 2 }))) {
           fail(
-            () => expect(new FooRecord()).to.equal(new Map({ a: 1, b: 2 })),
+            () => expect(new FooRecord()).to.equal(Map({ a: 1, b: 2 })),
             'expected Foo { a: 1, b: 2 } to equal Map { "a": 1, "b": 2 }',
           );
         }
@@ -240,11 +240,11 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given a non-Immutable value", function () {
-        fail(() => expect([]).to.equal(new List()));
+        fail(() => expect([]).to.equal(List()));
       });
 
       it("should fail given different values", function () {
-        fail(() => expect(list3).to.equal(new List()));
+        fail(() => expect(list3).to.equal(List()));
       });
 
       it("should fail using `not` given equal values", function () {
@@ -319,38 +319,36 @@ describe("chai-immutable", function () {
 
     describe("include method", function () {
       it("should pass given an existing value", function () {
-        expect(new List([1, 2, 3])).to.include(2);
-        expect(new List([1, 2, 3])).to.deep.include(2);
+        expect(List([1, 2, 3])).to.include(2);
+        expect(List([1, 2, 3])).to.deep.include(2);
       });
 
       it("should pass using `not` given an inexisting value", function () {
-        expect(new List([1, 2, 3])).to.not.include(42);
-        expect(new List([1, 2, 3])).to.not.deep.include(42);
+        expect(List([1, 2, 3])).to.not.include(42);
+        expect(List([1, 2, 3])).to.not.deep.include(42);
       });
 
       it("should chain and pass given an existing key", function () {
-        expect(new Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
-        expect(new Map({ foo: "bar", hello: "world" })).to.deep.include.keys(
-          "foo",
-        );
+        expect(Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
+        expect(Map({ foo: "bar", hello: "world" })).to.deep.include.keys("foo");
       });
 
       it("should chain and pass using `not` given an inexisting key", function () {
-        expect(new Map({ foo: "bar", hello: "world" })).to.not.include.keys(
+        expect(Map({ foo: "bar", hello: "world" })).to.not.include.keys(
           "not-foo",
         );
-        expect(
-          new Map({ foo: "bar", hello: "world" }),
-        ).to.not.deep.include.keys("not-foo");
+        expect(Map({ foo: "bar", hello: "world" })).to.not.deep.include.keys(
+          "not-foo",
+        );
       });
 
       it("aliases of include should also work", function () {
-        expect(new List([1, 2, 3])).contain(2);
-        expect(new List([1, 2, 3])).not.contain(42);
-        expect(new List([1, 2, 3])).contains(2);
-        expect(new List([1, 2, 3])).not.contains(42);
-        expect(new List([1, 2, 3])).includes(2);
-        expect(new List([1, 2, 3])).not.includes(42);
+        expect(List([1, 2, 3])).contain(2);
+        expect(List([1, 2, 3])).not.contain(42);
+        expect(List([1, 2, 3])).contains(2);
+        expect(List([1, 2, 3])).not.contains(42);
+        expect(List([1, 2, 3])).includes(2);
+        expect(List([1, 2, 3])).not.includes(42);
       });
 
       it("should not affect the original assertions", function () {
@@ -364,7 +362,7 @@ describe("chai-immutable", function () {
 
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
-        const lengthyMap = new Map({ foo: "foo foo foo foo foo foo foo foo " });
+        const lengthyMap = Map({ foo: "foo foo foo foo foo foo foo foo " });
 
         // Chai shortens long values, but the collection stays readable
         fail(
@@ -386,23 +384,23 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given an inexisting value", function () {
-        fail(() => expect(new List([1, 2, 3])).to.include(42));
-        fail(() => expect(new List([1, 2, 3])).to.deep.include(42));
+        fail(() => expect(List([1, 2, 3])).to.include(42));
+        fail(() => expect(List([1, 2, 3])).to.deep.include(42));
       });
 
       it("should fail using `not` given an existing value", function () {
-        fail(() => expect(new List([1, 2, 3])).not.to.include(2));
-        fail(() => expect(new List([1, 2, 3])).not.to.deep.include(2));
+        fail(() => expect(List([1, 2, 3])).not.to.include(2));
+        fail(() => expect(List([1, 2, 3])).not.to.deep.include(2));
       });
 
       it("should chain and fail given an inexisting key", function () {
         fail(() =>
-          expect(new Map({ foo: "bar", hello: "world" })).to.include.keys(
+          expect(Map({ foo: "bar", hello: "world" })).to.include.keys(
             "not-foo",
           ),
         );
         fail(() =>
-          expect(new Map({ foo: "bar", hello: "world" })).to.deep.include.keys(
+          expect(Map({ foo: "bar", hello: "world" })).to.deep.include.keys(
             "not-foo",
           ),
         );
@@ -410,14 +408,14 @@ describe("chai-immutable", function () {
 
       it("should chain and fail using `not` given an existing key", function () {
         fail(() =>
-          expect(new Map({ foo: "bar", hello: "world" })).to.not.include.keys(
+          expect(Map({ foo: "bar", hello: "world" })).to.not.include.keys(
             "foo",
           ),
         );
         fail(() =>
-          expect(
-            new Map({ foo: "bar", hello: "world" }),
-          ).to.not.deep.include.keys("foo"),
+          expect(Map({ foo: "bar", hello: "world" })).to.not.deep.include.keys(
+            "foo",
+          ),
         );
       });
     });
@@ -427,7 +425,7 @@ describe("chai-immutable", function () {
     if (typeof assert.containsSubset === "function") {
       // eslint-disable-next-line mocha/no-conditional-tests
       describe("containSubset method", function () {
-        const map = new Map({ a: 1, b: 2 });
+        const map = Map({ a: 1, b: 2 });
 
         it("should accept an immutable collection as target", function () {
           expect(map).to.containSubset({ a: 1 });
@@ -438,8 +436,8 @@ describe("chai-immutable", function () {
         });
 
         it("should accept an immutable collection as subset", function () {
-          expect(map).to.containSubset(new Map({ a: 1 }));
-          expect({ a: 1, b: 2 }).to.containSubset(new Map({ a: 1 }));
+          expect(map).to.containSubset(Map({ a: 1 }));
+          expect({ a: 1, b: 2 }).to.containSubset(Map({ a: 1 }));
         });
 
         it("should accept immutable collections inside values", function () {
@@ -449,7 +447,7 @@ describe("chai-immutable", function () {
           expect([{ list: List.of(1, 2) }]).to.containSubset([
             { list: [1, 2] },
           ]);
-          expect(new Map({ list: List.of(1, 2) })).to.containSubset({
+          expect(Map({ list: List.of(1, 2) })).to.containSubset({
             list: [1, 2],
           });
 
@@ -501,7 +499,7 @@ describe("chai-immutable", function () {
 
         it("should work with the assert interface", function () {
           assert.containsSubset(map, { a: 1 });
-          assert.containSubset(map, new Map({ a: 1 }));
+          assert.containSubset(map, Map({ a: 1 }));
           assert.doesNotContainSubset(map, { c: 3 });
           fail(() => assert.containsSubset(map, { c: 3 }, "oops"), /^oops: /);
         });
@@ -510,11 +508,11 @@ describe("chai-immutable", function () {
 
     describe("keys method", function () {
       const obj = { x: 1, y: 2 };
-      const map = new Map(obj);
+      const map = Map(obj);
 
       it("should pass given an existing key", function () {
-        expect(new Map({ x: 1 })).to.have.key("x");
-        expect(new Map({ x: 1 })).to.have.deep.key("x");
+        expect(Map({ x: 1 })).to.have.key("x");
+        expect(Map({ x: 1 })).to.have.deep.key("x");
       });
 
       it("should pass using `not` given an inexisting key", function () {
@@ -534,7 +532,7 @@ describe("chai-immutable", function () {
 
       it("should work with Symbol keys", function () {
         const foo = Symbol("foo");
-        const symbolMap = new Map([
+        const symbolMap = Map([
           [foo, 1],
           ["bar", 2],
         ]);
@@ -555,29 +553,29 @@ describe("chai-immutable", function () {
       });
 
       it("should accept a List of keys to check against", function () {
-        expect(map).to.have.keys(new List(["x", "y"]));
-        expect(map).to.have.deep.keys(new List(["x", "y"]));
+        expect(map).to.have.keys(List(["x", "y"]));
+        expect(map).to.have.deep.keys(List(["x", "y"]));
       });
 
       it("should accept a Set of keys to check against", function () {
-        expect(map).to.have.keys(new Set(["x", "y"]));
-        expect(map).to.have.deep.keys(new Set(["x", "y"]));
+        expect(map).to.have.keys(Set(["x", "y"]));
+        expect(map).to.have.deep.keys(Set(["x", "y"]));
       });
 
       it("should accept a Stack of keys to check against", function () {
-        expect(map).to.have.keys(new Stack(["x", "y"]));
-        expect(map).to.have.deep.keys(new Stack(["x", "y"]));
+        expect(map).to.have.keys(Stack(["x", "y"]));
+        expect(map).to.have.deep.keys(Stack(["x", "y"]));
       });
 
       it("should accept an Object to check against", function () {
         expect(map).to.have.keys({ x: 6, y: 7 });
         expect(map).to.have.deep.keys({ x: 6, y: 7 });
-        expect(new List(["x", "y"])).to.have.all.keys({ 0: 4, 1: 5 });
+        expect(List(["x", "y"])).to.have.all.keys({ 0: 4, 1: 5 });
       });
 
       it("should accept a Map to check against", function () {
-        expect(map).to.have.keys(new Map({ x: 6, y: 7 }));
-        expect(map).to.have.deep.keys(new Map({ x: 6, y: 7 }));
+        expect(map).to.have.keys(Map({ x: 6, y: 7 }));
+        expect(map).to.have.deep.keys(Map({ x: 6, y: 7 }));
       });
 
       it("should error when given multiple non-scalar arguments", function () {
@@ -587,22 +585,22 @@ describe("chai-immutable", function () {
           "multiple String arguments";
 
         fail(() => expect(map).to.have.all.keys(["x"], "y"), msg);
-        fail(() => expect(map).to.have.all.keys(new List(["x"]), "y"), msg);
-        fail(() => expect(map).to.have.all.keys(new Set(["x"]), "y"), msg);
-        fail(() => expect(map).to.have.all.keys(new Stack(["x"]), "y"), msg);
+        fail(() => expect(map).to.have.all.keys(List(["x"]), "y"), msg);
+        fail(() => expect(map).to.have.all.keys(Set(["x"]), "y"), msg);
+        fail(() => expect(map).to.have.all.keys(Stack(["x"]), "y"), msg);
         fail(() => expect(map).to.have.all.keys({ x: 1 }, "y"), msg);
-        fail(() => expect(map).to.have.all.keys(new Map({ x: 1 }), "y"), msg);
+        fail(() => expect(map).to.have.all.keys(Map({ x: 1 }), "y"), msg);
       });
 
       it("should error when given no arguments", function () {
         const msg = "keys required";
 
         fail(() => expect(map).to.have.all.keys([]), msg);
-        fail(() => expect(map).to.have.all.keys(new List()), msg);
-        fail(() => expect(map).to.have.all.keys(new Set()), msg);
-        fail(() => expect(map).to.have.all.keys(new Stack()), msg);
+        fail(() => expect(map).to.have.all.keys(List()), msg);
+        fail(() => expect(map).to.have.all.keys(Set()), msg);
+        fail(() => expect(map).to.have.all.keys(Stack()), msg);
         fail(() => expect(map).to.have.all.keys({}), msg);
-        fail(() => expect(map).to.have.all.keys(new Map()), msg);
+        fail(() => expect(map).to.have.all.keys(Map()), msg);
       });
 
       it("should pass using `any` given an existing key", function () {
@@ -653,7 +651,7 @@ describe("chai-immutable", function () {
 
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
-        const lengthyMap = new Map({ foo: "foo foo foo foo foo foo foo foo " });
+        const lengthyMap = Map({ foo: "foo foo foo foo foo foo foo foo " });
 
         // Chai shortens long values, but the collection stays readable
         fail(
@@ -675,13 +673,13 @@ describe("chai-immutable", function () {
       });
 
       it("should pass against Lists", function () {
-        expect(new List(["x", "y"])).to.have.all.keys(0, 1);
-        expect(new List(["x", "y"])).to.have.all.keys([0, 1]);
+        expect(List(["x", "y"])).to.have.all.keys(0, 1);
+        expect(List(["x", "y"])).to.have.all.keys([0, 1]);
       });
 
       it("should fail given an inexisting key", function () {
-        fail(() => expect(new Map({ x: 1 })).to.have.key("z"));
-        fail(() => expect(new Map({ x: 1 })).to.have.deep.key("z"));
+        fail(() => expect(Map({ x: 1 })).to.have.key("z"));
+        fail(() => expect(Map({ x: 1 })).to.have.deep.key("z"));
         fail(() => expect({ x: 1 }).to.have.key("z"));
         fail(() => expect({ x: 1 }).to.have.deep.key("z"));
       });
@@ -722,8 +720,8 @@ describe("chai-immutable", function () {
       });
 
       it("should work if using different copies of Immutable", function () {
-        expect(new clonedImmutable.Map({ x: 1 })).to.have.key("x");
-        expect(new clonedImmutable.Map({ x: 1 })).to.have.deep.key("x");
+        expect(clonedImmutable.Map({ x: 1 })).to.have.key("x");
+        expect(clonedImmutable.Map({ x: 1 })).to.have.deep.key("x");
       });
     });
 
@@ -780,8 +778,8 @@ describe("chai-immutable", function () {
 
       it("should pass given an immutable value", function () {
         const obj2 = Immutable.fromJS({ foo: { bar: 42 } });
-        expect(obj2).to.have.property("foo", new Map({ bar: 42 }));
-        expect(obj2).to.have.deep.property("foo", new Map({ bar: 42 }));
+        expect(obj2).to.have.property("foo", Map({ bar: 42 }));
+        expect(obj2).to.have.deep.property("foo", Map({ bar: 42 }));
       });
 
       it("should change the subject to the value of that property", function () {
@@ -819,7 +817,7 @@ describe("chai-immutable", function () {
         it("should pass using `not` given an inexisting property", function () {
           expect(nestedObj).not.to.have.nested.property(["y", "z"]);
           expect(nestedObj).not.to.have.nested.deep.property(["y", "z"]);
-          expect(nestedObj).not.to.have.property("a", new Map({ x: 2 }));
+          expect(nestedObj).not.to.have.property("a", Map({ x: 2 }));
         });
 
         it("should pass using `not` given an inexisting property and value", function () {
@@ -886,11 +884,11 @@ describe("chai-immutable", function () {
           const nestedObj2 = Immutable.fromJS({ foo: [{ bar: 42 }] });
           expect(nestedObj2).to.have.nested.property(
             "foo[0]",
-            new Map({ bar: 42 }),
+            Map({ bar: 42 }),
           );
           expect(nestedObj2).to.have.nested.deep.property(
             "foo[0]",
-            new Map({ bar: 42 }),
+            Map({ bar: 42 }),
           );
         });
       });
@@ -903,29 +901,29 @@ describe("chai-immutable", function () {
         it("should pass using `nested` given a single index", function () {
           expect(nestedObj2.get("items"))
             .to.have.nested.property("[1]")
-            .that.equals(new Map({ name: "John" }));
+            .that.equals(Map({ name: "John" }));
           expect(nestedObj2.get("items"))
             .to.have.nested.deep.property("[1]")
-            .that.equals(new Map({ name: "John" }));
+            .that.equals(Map({ name: "John" }));
         });
 
         it("should pass using `nested` given a single key", function () {
           expect(nestedObj2)
             .to.have.nested.property("items")
             .that.equals(
-              new List([
-                new Map({ name: "Jane" }),
-                new Map({ name: "John" }),
-                new Map({ name: "Jim" }),
+              List([
+                Map({ name: "Jane" }),
+                Map({ name: "John" }),
+                Map({ name: "Jim" }),
               ]),
             );
           expect(nestedObj2)
             .to.have.nested.deep.property("items")
             .that.equals(
-              new List([
-                new Map({ name: "Jane" }),
-                new Map({ name: "John" }),
-                new Map({ name: "Jim" }),
+              List([
+                Map({ name: "Jane" }),
+                Map({ name: "John" }),
+                Map({ name: "Jim" }),
               ]),
             );
         });
@@ -944,10 +942,10 @@ describe("chai-immutable", function () {
         it("should pass using `nested` ending with an index", function () {
           expect(nestedObj2)
             .to.have.nested.property("items[1]")
-            .that.equals(new Map({ name: "John" }));
+            .that.equals(Map({ name: "John" }));
           expect(nestedObj2)
             .to.have.nested.deep.property("items[1]")
-            .that.equals(new Map({ name: "John" }));
+            .that.equals(Map({ name: "John" }));
         });
 
         it("should pass using `nested` given mix of keys and indices", function () {
@@ -959,13 +957,13 @@ describe("chai-immutable", function () {
         });
 
         it("should expect unescaped path strings", function () {
-          const css = new Map({ ".link[target]": 42 });
+          const css = Map({ ".link[target]": 42 });
           expect(css).to.have.property(".link[target]", 42);
           expect(css).to.have.deep.property(".link[target]", 42);
         });
 
         it("should expect escaped path strings using `nested`", function () {
-          const nestedCss = new Map({ ".link": new Map({ "[target]": 42 }) });
+          const nestedCss = Map({ ".link": Map({ "[target]": 42 }) });
           expect(nestedCss).to.have.nested.property("\\.link.\\[target\\]", 42);
           expect(nestedCss).to.have.nested.deep.property(
             "\\.link.\\[target\\]",
@@ -1152,8 +1150,8 @@ describe("chai-immutable", function () {
       it("should check the size of a collection", function () {
         expect(list3).to.have.lengthOf(3);
         expect(list3).to.have.length(3);
-        expect(new Map({ a: 1 })).to.have.lengthOf(1);
-        expect(new List()).to.have.lengthOf(0);
+        expect(Map({ a: 1 })).to.have.lengthOf(1);
+        expect(List()).to.have.lengthOf(0);
       });
 
       it("should pass using `not` given a different size", function () {
@@ -1191,15 +1189,12 @@ describe("chai-immutable", function () {
     // See https://github.com/astorije/chai-immutable/issues/207
     describe("custom messages", function () {
       it("should be shown when equal fails", function () {
-        fail(() => expect(list3).to.equal(new List(), "oops"), /^oops: /);
+        fail(() => expect(list3).to.equal(List(), "oops"), /^oops: /);
         fail(() => expect(list3).to.not.eql(list3, "oops"), /^oops: /);
       });
 
       it("should be shown when referenceEqual fails", function () {
-        fail(
-          () => expect(list3).to.referenceEqual(new List(), "oops"),
-          /^oops: /,
-        );
+        fail(() => expect(list3).to.referenceEqual(List(), "oops"), /^oops: /);
       });
 
       it("should be shown when include fails", function () {
@@ -1207,10 +1202,7 @@ describe("chai-immutable", function () {
       });
 
       it("should be shown when property fails", function () {
-        fail(
-          () => expect(new Map()).to.have.property("a", 1, "oops"),
-          /^oops: /,
-        );
+        fail(() => expect(Map()).to.have.property("a", 1, "oops"), /^oops: /);
       });
 
       it("should be shown when size fails", function () {
@@ -1225,7 +1217,7 @@ describe("chai-immutable", function () {
       });
 
       it("should still be accepted by expect", function () {
-        fail(() => expect(list3, "oops").to.equal(new List()), /^oops: /);
+        fail(() => expect(list3, "oops").to.equal(List()), /^oops: /);
         fail(() => expect([], "oops").to.be.immutable, /^oops: /);
       });
     });
@@ -1248,8 +1240,8 @@ describe("chai-immutable", function () {
 
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
-        const actual = new Map({ foo: "foo foo foo foo foo foo foo foo " });
-        const expected = new Map({ bar: "bar bar bar bar bar bar bar bar " });
+        const actual = Map({ foo: "foo foo foo foo foo foo foo foo " });
+        const expected = Map({ bar: "bar bar bar bar bar bar bar bar " });
         // AssertionError: expected Map { "foo": "foo foo foo foo foo foo fo… to
         // equal Map { "bar": "bar bar bar bar bar bar ba…
         // + expected - actual
@@ -1265,11 +1257,11 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given a non-Immutable value", function () {
-        fail(() => assert.equal([], new List()));
+        fail(() => assert.equal([], List()));
       });
 
       it("should fail given different values", function () {
-        fail(() => assert.equal(list3, new List()));
+        fail(() => assert.equal(list3, List()));
       });
 
       it("should fail given deeply different values", function () {
@@ -1299,7 +1291,7 @@ describe("chai-immutable", function () {
 
     describe("notEqual assertion", function () {
       it("should pass given different values", function () {
-        assert.notEqual(list3, new List());
+        assert.notEqual(list3, List());
       });
 
       it("should pass given deeply different values", function () {
@@ -1312,7 +1304,7 @@ describe("chai-immutable", function () {
       });
 
       it("should pass given a non-Immutable value", function () {
-        assert.notEqual([], new List());
+        assert.notEqual([], List());
       });
 
       it("should fail given equal values", function () {
@@ -1356,8 +1348,8 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given different values", function () {
-        fail(() => assert.strictEqual(list3, new List()));
-        fail(() => assert.deepEqual(list3, new List()));
+        fail(() => assert.strictEqual(list3, List()));
+        fail(() => assert.deepEqual(list3, List()));
       });
 
       it("should fail given deeply different values", function () {
@@ -1373,8 +1365,8 @@ describe("chai-immutable", function () {
 
     describe("unoverridden notStrictEqual and notDeepEqual assertions", function () {
       it("should pass given different values", function () {
-        assert.notStrictEqual(list3, new List());
-        assert.notDeepEqual(list3, new List());
+        assert.notStrictEqual(list3, List());
+        assert.notDeepEqual(list3, List());
       });
 
       it("should pass given deeply different values", function () {
@@ -1393,23 +1385,23 @@ describe("chai-immutable", function () {
       });
 
       it("should work if using different copies of Immutable", function () {
-        assert.notStrictEqual(clonedImmutableList, new List());
-        assert.notDeepEqual(clonedImmutableList, new List());
+        assert.notStrictEqual(clonedImmutableList, List());
+        assert.notDeepEqual(clonedImmutableList, List());
       });
     });
 
     describe("include assertion", function () {
-      const map1 = new Map({ a: 1 });
-      const map2 = new Map({ b: 2 });
-      const list = new List([map1, map2]);
-      const map = new Map({ foo: map1, bar: map2 });
+      const map1 = Map({ a: 1 });
+      const map2 = Map({ b: 2 });
+      const list = List([map1, map2]);
+      const map = Map({ foo: map1, bar: map2 });
 
       it("should ensure deep equality", function () {
         assert.include(list, map1);
-        assert.include(list, new Map({ a: 1 }));
+        assert.include(list, Map({ a: 1 }));
 
         assert.include(map, map1);
-        assert.include(map, new Map({ a: 1 }));
+        assert.include(map, Map({ a: 1 }));
       });
 
       it("should find plain values", function () {
@@ -1417,29 +1409,29 @@ describe("chai-immutable", function () {
       });
 
       it("should treat partial collections as sub-collections", function () {
-        assert.include(map, new Map({ foo: map1 }));
-        assert.include(map, new Map({ foo: map1, bar: map2 }));
+        assert.include(map, Map({ foo: map1 }));
+        assert.include(map, Map({ foo: map1, bar: map2 }));
       });
     });
 
     describe("notInclude assertion", function () {
-      const map1 = new Map({ a: 1 });
-      const map2 = new Map({ b: 2 });
-      const list = new List([map1, map2]);
-      const map = new Map({ foo: map1, bar: map2 });
+      const map1 = Map({ a: 1 });
+      const map2 = Map({ b: 2 });
+      const list = List([map1, map2]);
+      const map = Map({ foo: map1, bar: map2 });
 
       it("should ensure deep equality", function () {
-        fail(() => assert.notInclude(map, new Map({ foo: map1 })));
-        fail(() => assert.notInclude(map, new Map({ foo: map1, bar: map2 })));
+        fail(() => assert.notInclude(map, Map({ foo: map1 })));
+        fail(() => assert.notInclude(map, Map({ foo: map1, bar: map2 })));
       });
 
       it("should fail for existing collections", function () {
         fail(() => assert.notInclude(list, map1));
-        fail(() => assert.notInclude(list, new Map({ a: 1 })));
+        fail(() => assert.notInclude(list, Map({ a: 1 })));
       });
 
       it("should treat partial overlap as failure", function () {
-        assert.notInclude(map, new Map({ foo: new Map({ a: 1, b: 2 }) }));
+        assert.notInclude(map, Map({ foo: Map({ a: 1, b: 2 }) }));
       });
     });
 
@@ -1480,8 +1472,8 @@ describe("chai-immutable", function () {
         assert.notDeepPropertyVal(obj, "z", 1);
         assert.notPropertyVal(obj, "x", 42);
         assert.notDeepPropertyVal(obj, "x", 42);
-        assert.notPropertyVal(obj, "foo", new Map({ bar: "baz" }));
-        assert.notDeepPropertyVal(obj, "foo", new Map({ bar: "baz" }));
+        assert.notPropertyVal(obj, "foo", Map({ bar: "baz" }));
+        assert.notDeepPropertyVal(obj, "foo", Map({ bar: "baz" }));
       });
 
       it("should fail for existing property and value using `not`", function () {
@@ -1502,7 +1494,7 @@ describe("chai-immutable", function () {
     describe("isImmutable assertion", function () {
       it("should pass given an Immutable value", function () {
         assert.isImmutable(list3);
-        assert.isImmutable(new Map({ a: 1 }));
+        assert.isImmutable(Map({ a: 1 }));
       });
 
       it("should fail given a value that is not Immutable", function () {
@@ -1545,7 +1537,7 @@ describe("chai-immutable", function () {
       });
 
       it("should work with empty collections", function () {
-        assert.sizeOf(new List(), 0);
+        assert.sizeOf(List(), 0);
       });
 
       it("should fail given the wrong size", function () {
@@ -1560,14 +1552,14 @@ describe("chai-immutable", function () {
     // See https://github.com/astorije/chai-immutable/issues/207
     describe("custom messages", function () {
       it("should be shown when assertions fail", function () {
-        fail(() => assert.equal(list3, new List(), "oops"), /^oops: /);
+        fail(() => assert.equal(list3, List(), "oops"), /^oops: /);
         fail(() => assert.equal(42, 43, "oops"), /^oops: /);
         fail(() => assert.notEqual(list3, list3, "oops"), /^oops: /);
         fail(() => assert.notEqual(42, 42, "oops"), /^oops: /);
-        fail(() => assert.referenceEqual(list3, new List(), "oops"), /^oops: /);
+        fail(() => assert.referenceEqual(list3, List(), "oops"), /^oops: /);
         fail(() => assert.notReferenceEqual(list3, list3, "oops"), /^oops: /);
         fail(() => assert.include(list3, 42, "oops"), /^oops: /);
-        fail(() => assert.property(new Map(), "a", "oops"), /^oops: /);
+        fail(() => assert.property(Map(), "a", "oops"), /^oops: /);
         fail(() => assert.sizeOf(list3, 42, "oops"), /^oops: /);
         fail(() => assert.isImmutable([], "oops"), /^oops: /);
         fail(() => assert.isNotImmutable(list3, "oops"), /^oops: /);
@@ -1583,7 +1575,7 @@ describe("chai-immutable", function () {
     describe("BDD interface", function () {
       it("should compare them by value with eql", function () {
         expect({ list: poppedList }).to.eql({ list: List.of(1, 2) });
-        expect([new Map({ a: 1, b: 2 })]).to.eql([new Map({ b: 2, a: 1 })]);
+        expect([Map({ a: 1, b: 2 })]).to.eql([Map({ b: 2, a: 1 })]);
         fail(() =>
           expect({ list: poppedList }).to.eql({ list: List.of(1, 3) }),
         );
