@@ -134,6 +134,68 @@ module.exports = (chai, utils) => {
   });
 
   /**
+   * ### .immutableType(type)
+   *
+   * Asserts that the target is an Immutable collection or `Record` of the given
+   * type: `"List"`, `"Map"`, `"OrderedMap"`, `"Set"`, `"OrderedSet"`,
+   * `"Stack"`, `"Seq"` or `"Record"`. Types match the way Immutable's own
+   * checks do: an `OrderedMap` is also a `Map`, and an `OrderedSet` also a
+   * `Set`. Any other type throws a `TypeError`.
+   *
+   * ```js
+   * expect(List.of(1, 2, 3)).to.have.immutableType("List");
+   * expect(OrderedMap({ a: 1 })).to.have.immutableType("OrderedMap");
+   * expect(OrderedMap({ a: 1 })).to.have.immutableType("Map");
+   * expect(Map({ a: 1 })).to.not.have.immutableType("OrderedMap");
+   * expect([1, 2, 3]).to.not.have.immutableType("List");
+   * ```
+   *
+   * @name immutableType
+   * @param {String} type
+   * @param {String} message (optional)
+   * @namespace BDD
+   * @api public
+   */
+
+  // Immutable 3 has no `Record.isRecord`, but its records are instances of
+  // `Record`
+  const isRecord =
+    typeof Immutable.Record.isRecord === "function"
+      ? Immutable.Record.isRecord
+      : (value) => value instanceof Immutable.Record;
+
+  // These checks exist in every supported version of Immutable
+  const typeChecks = {
+    List: Immutable.List.isList,
+    Map: Immutable.Map.isMap,
+    OrderedMap: Immutable.OrderedMap.isOrderedMap,
+    Set: Immutable.Set.isSet,
+    OrderedSet: Immutable.OrderedSet.isOrderedSet,
+    Stack: Immutable.Stack.isStack,
+    Seq: Immutable.Seq.isSeq,
+    Record: isRecord,
+  };
+
+  Assertion.addMethod("immutableType", function (type, msg) {
+    if (msg) {
+      utils.flag(this, "message", msg);
+    }
+
+    if (!Object.hasOwn(typeChecks, type)) {
+      const types = Object.keys(typeChecks).join(", ");
+      throw new TypeError(
+        `${utils.objDisplay(type)} is not an Immutable type, expected one of: ${types}`,
+      );
+    }
+
+    this.assert(
+      typeChecks[type](this._obj),
+      `expected #{this} to be an Immutable ${type}`,
+      `expected #{this} to not be an Immutable ${type}`,
+    );
+  });
+
+  /**
    * ### .equal(collection)
    *
    * Asserts that the values of the target are equivalent to the values of
@@ -1235,5 +1297,51 @@ module.exports = (chai, utils) => {
 
   assert.isNotImmutable = (value, msg) => {
     new Assertion(value, msg).assert(!isImmutable(value), notImmutableMessage);
+  };
+
+  /**
+   * ### .immutableTypeOf(value, type)
+   *
+   * Asserts that `value` is an Immutable collection or `Record` of the given
+   * type, like [`.immutableType`](#immutabletypetype).
+   *
+   * ```js
+   * assert.immutableTypeOf(List.of(1, 2, 3), "List");
+   * assert.immutableTypeOf(OrderedMap({ a: 1 }), "Map");
+   * ```
+   *
+   * @name immutableTypeOf
+   * @param {Mixed} value
+   * @param {String} type
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
+
+  assert.immutableTypeOf = (value, type, msg) => {
+    new Assertion(value, msg).to.have.immutableType(type);
+  };
+
+  /**
+   * ### .notImmutableTypeOf(value, type)
+   *
+   * Asserts that `value` is not an Immutable collection or `Record` of the
+   * given type, like [`.not.immutableType`](#immutabletypetype).
+   *
+   * ```js
+   * assert.notImmutableTypeOf(Map({ a: 1 }), "List");
+   * assert.notImmutableTypeOf([1, 2, 3], "List");
+   * ```
+   *
+   * @name notImmutableTypeOf
+   * @param {Mixed} value
+   * @param {String} type
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
+
+  assert.notImmutableTypeOf = (value, type, msg) => {
+    new Assertion(value, msg).to.not.have.immutableType(type);
   };
 };

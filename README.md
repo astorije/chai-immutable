@@ -10,6 +10,7 @@ const Immutable = require('immutable');
 const {
   List,
   Map,
+  OrderedMap,
   Set,
   Stack,
 } = Immutable;
@@ -138,6 +139,7 @@ replaces this behavior.
 - [BDD API Reference (Expect / Should)](#bdd-api-reference-expect--should)
   - [`.empty`](#empty)
   - [`.immutable`](#immutable)
+  - [`.immutableType(type)`](#immutabletypetype)
   - [`.equal(collection)`](#equalcollection)
   - [`.referenceEqual(value)`](#referenceequalvalue)
   - [`.include(value)`](#includevalue)
@@ -154,6 +156,8 @@ replaces this behavior.
   - [`.sizeOf(collection, length)`](#sizeofcollection-length)
   - [`.isImmutable(value)`](#isimmutablevalue)
   - [`.isNotImmutable(value)`](#isnotimmutablevalue)
+  - [`.immutableTypeOf(value, type)`](#immutabletypeofvalue-type)
+  - [`.notImmutableTypeOf(value, type)`](#notimmutabletypeofvalue-type)
 
 ## BDD API Reference (Expect / Should)
 
@@ -177,6 +181,25 @@ expect(List.of(1, 2, 3)).to.be.immutable;
 expect(Map({ a: 1 })).to.be.immutable;
 expect([1, 2, 3]).to.not.be.immutable;
 expect({ a: 1 }).to.not.be.immutable;
+```
+
+### .immutableType(type)
+
+- **@param** _{ String }_ type
+- **@param** _{ String }_ message (optional)
+
+Asserts that the target is an Immutable collection or `Record` of the given
+type: `"List"`, `"Map"`, `"OrderedMap"`, `"Set"`, `"OrderedSet"`, `"Stack"`,
+`"Seq"` or `"Record"`. Types match the way Immutable's own checks do: an
+`OrderedMap` is also a `Map`, and an `OrderedSet` also a `Set`. Any other type
+throws a `TypeError`.
+
+```js
+expect(List.of(1, 2, 3)).to.have.immutableType("List");
+expect(OrderedMap({ a: 1 })).to.have.immutableType("OrderedMap");
+expect(OrderedMap({ a: 1 })).to.have.immutableType("Map");
+expect(Map({ a: 1 })).to.not.have.immutableType("OrderedMap");
+expect([1, 2, 3]).to.not.have.immutableType("List");
 ```
 
 ### .equal(collection)
@@ -623,4 +646,32 @@ Asserts that `value` is not an Immutable collection or `Record`.
 ```js
 assert.isNotImmutable([1, 2, 3]);
 assert.isNotImmutable({ a: 1 });
+```
+
+### .immutableTypeOf(value, type)
+
+- **@param** _{ Mixed }_ value
+- **@param** _{ String }_ type
+- **@param** _{ String }_ message (optional)
+
+Asserts that `value` is an Immutable collection or `Record` of the given type,
+like [`.immutableType`](#immutabletypetype).
+
+```js
+assert.immutableTypeOf(List.of(1, 2, 3), "List");
+assert.immutableTypeOf(OrderedMap({ a: 1 }), "Map");
+```
+
+### .notImmutableTypeOf(value, type)
+
+- **@param** _{ Mixed }_ value
+- **@param** _{ String }_ type
+- **@param** _{ String }_ message (optional)
+
+Asserts that `value` is not an Immutable collection or `Record` of the given
+type, like [`.not.immutableType`](#immutabletypetype).
+
+```js
+assert.notImmutableTypeOf(Map({ a: 1 }), "List");
+assert.notImmutableTypeOf([1, 2, 3], "List");
 ```

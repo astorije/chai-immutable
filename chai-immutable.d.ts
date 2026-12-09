@@ -6,11 +6,29 @@
 // it adds are declared here.
 declare global {
   namespace Chai {
+    /** The Immutable types `immutableType` can check for. */
+    type ImmutableTypeName =
+      | "List"
+      | "Map"
+      | "OrderedMap"
+      | "Set"
+      | "OrderedSet"
+      | "Stack"
+      | "Seq"
+      | "Record";
+
     interface Assertion {
       /**
        * Asserts that the target is an Immutable collection or `Record`.
        */
       immutable: Assertion;
+
+      /**
+       * Asserts that the target is an Immutable collection or `Record` of the
+       * given type. An `OrderedMap` is also a `Map`, and an `OrderedSet` also a
+       * `Set`.
+       */
+      immutableType(type: ImmutableTypeName, message?: string): Assertion;
 
       /**
        * Asserts that the target is the same reference as `value`, which is
@@ -35,6 +53,26 @@ declare global {
 
       /** Asserts that `value` is not an Immutable collection or `Record`. */
       isNotImmutable(value: unknown, message?: string): void;
+
+      /**
+       * Asserts that `value` is an Immutable collection or `Record` of the
+       * given type.
+       */
+      immutableTypeOf(
+        value: unknown,
+        type: ImmutableTypeName,
+        message?: string,
+      ): void;
+
+      /**
+       * Asserts that `value` is not an Immutable collection or `Record` of the
+       * given type.
+       */
+      notImmutableTypeOf(
+        value: unknown,
+        type: ImmutableTypeName,
+        message?: string,
+      ): void;
 
       /** Asserts that `actual` is the same reference as `expected`. */
       referenceEqual<T>(actual: T, expected: T, message?: string): void;

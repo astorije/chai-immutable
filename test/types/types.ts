@@ -17,6 +17,8 @@ const list = List(1, 2, 3);
 
 expect(list).to.be.immutable;
 expect([1, 2, 3]).to.not.be.immutable;
+expect(list).to.have.immutableType("List");
+expect(list).to.not.have.immutableType("List", "message");
 expect(list).to.equal(List(1, 2, 3));
 expect(list).to.equal(List(1, 2, 3), "message");
 expect(list).to.referenceEqual(list);
@@ -35,9 +37,15 @@ assert.notReferenceEqual(list, List(1, 2, 3), "message");
 assert.sizeOf(list, 3, "message");
 assert.isImmutable(list, "message");
 assert.isNotImmutable([1, 2, 3], "message");
+assert.immutableTypeOf(list, "List", "message");
+assert.notImmutableTypeOf(list, "Map", "message");
 
 // @ts-expect-error `immutable` is a property, not a method
 expect(list).to.be.immutable();
+// @ts-expect-error Types are Immutable's type names
+expect(list).to.have.immutableType("list");
+// @ts-expect-error A type is required
+assert.immutableTypeOf(list);
 // @ts-expect-error A size is a number
 expect(list).to.have.size("3");
 // @ts-expect-error A size is required

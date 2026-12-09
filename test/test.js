@@ -14,6 +14,8 @@ function clone(obj) {
   return copy;
 }
 
+const fs = require("node:fs");
+const path = require("node:path");
 const chai = require("chai");
 const Immutable = require("immutable");
 const chaiImmutable = require("chai-immutable");
@@ -128,6 +130,116 @@ describe("chai-immutable", function () {
           () => expect(list3).to.not.be.immutable,
           "expected List [ 1, 2, 3 ] to not be immutable",
         );
+      });
+    });
+
+    describe("immutableType method", function () {
+      const FooRecord = Immutable.Record({ a: 1 });
+
+      it("should pass given a value of the given type", function () {
+        expect(list3).to.have.immutableType("List");
+        expect(Map({ a: 1 })).to.have.immutableType("Map");
+        expect(Immutable.OrderedMap({ a: 1 })).to.have.immutableType(
+          "OrderedMap",
+        );
+        expect(Set([1])).to.have.immutableType("Set");
+        expect(Immutable.OrderedSet([1])).to.have.immutableType("OrderedSet");
+        expect(Stack([1])).to.have.immutableType("Stack");
+        expect(Immutable.Seq([1, 2])).to.have.immutableType("Seq");
+        expect(Immutable.Range(0, 3)).to.have.immutableType("Seq");
+        expect(new FooRecord()).to.have.immutableType("Record");
+      });
+
+      it("should pass given an ordered collection and its unordered type", function () {
+        expect(Immutable.OrderedMap({ a: 1 })).to.have.immutableType("Map");
+        expect(Immutable.OrderedSet([1])).to.have.immutableType("Set");
+      });
+
+      it("should pass using `not` given a value of another type", function () {
+        expect(Map({ a: 1 })).to.not.have.immutableType("List");
+        expect(Map({ a: 1 })).to.not.have.immutableType("OrderedMap");
+        expect(Set([1])).to.not.have.immutableType("OrderedSet");
+        expect(list3).to.not.have.immutableType("Seq");
+        expect(list3.toSeq()).to.not.have.immutableType("List");
+        expect(new FooRecord()).to.not.have.immutableType("Map");
+        expect(Map({ a: 1 })).to.not.have.immutableType("Record");
+      });
+
+      it("should pass using `not` given values that are not Immutable", function () {
+        expect([1, 2, 3]).to.not.have.immutableType("List");
+        expect(new globalThis.Map([["a", 1]])).to.not.have.immutableType("Map");
+        expect(new globalThis.Set([1])).to.not.have.immutableType("Set");
+        expect({ a: 1 }).to.not.have.immutableType("Record");
+        expect(null).to.not.have.immutableType("List");
+      });
+
+      it("should work if using different copies of Immutable", function () {
+        expect(clonedImmutableList).to.have.immutableType("List");
+        expect(clonedImmutableList).to.not.have.immutableType("Map");
+      });
+
+      it("should fail given a value of another type", function () {
+        fail(
+          () => expect(Map({ a: 1 })).to.have.immutableType("List"),
+          'expected Map { "a": 1 } to be an Immutable List',
+        );
+      });
+
+      it("should fail given a value that is not Immutable", function () {
+        fail(
+          () => expect([1, 2, 3]).to.have.immutableType("List"),
+          "expected [ 1, 2, 3 ] to be an Immutable List",
+        );
+      });
+
+      it("should fail using `not` given a value of the given type", function () {
+        fail(
+          () => expect(list3).to.not.have.immutableType("List"),
+          "expected List [ 1, 2, 3 ] to not be an Immutable List",
+        );
+      });
+
+      it("should fail with a custom message", function () {
+        fail(
+          () => expect(list3).to.have.immutableType("Map", "oops"),
+          "oops: expected List [ 1, 2, 3 ] to be an Immutable Map",
+        );
+      });
+
+      it("should throw given an unknown type", function () {
+        expect(() => expect(list3).to.have.immutableType("list")).to.throw(
+          TypeError,
+          "'list' is not an Immutable type, expected one of: List, Map, OrderedMap, Set, OrderedSet, Stack, Seq, Record",
+        );
+        expect(() =>
+          expect(list3).to.not.have.immutableType("toString"),
+        ).to.throw(TypeError);
+        expect(() => expect(list3).to.have.immutableType()).to.throw(TypeError);
+      });
+
+      it("should accept the types its TypeScript declarations list", function () {
+        const declarations = fs.readFileSync(
+          path.join(__dirname, "..", "chai-immutable.d.ts"),
+          "utf8",
+        );
+        const union = /type ImmutableTypeName =([^;]+);/.exec(declarations)[1];
+        const declared = Array.from(
+          union.matchAll(/"(\w+)"/g),
+          (match) => match[1],
+        );
+
+        // The error for an unknown type lists the types the plugin accepts
+        let error;
+        try {
+          expect(list3).to.have.immutableType("?");
+        } catch (caught) {
+          error = caught;
+        }
+        const accepted = /expected one of: (.+)$/
+          .exec(error.message)[1]
+          .split(", ");
+
+        expect(declared).to.have.members(accepted);
       });
     });
 
@@ -1515,6 +1627,48 @@ describe("chai-immutable", function () {
         fail(
           () => assert.isNotImmutable(list3),
           "expected List [ 1, 2, 3 ] to not be immutable",
+        );
+      });
+    });
+
+    describe("immutableTypeOf assertion", function () {
+      it("should pass given a value of the given type", function () {
+        assert.immutableTypeOf(list3, "List");
+        assert.immutableTypeOf(Immutable.OrderedMap({ a: 1 }), "Map");
+      });
+
+      it("should fail given a value of another type", function () {
+        fail(
+          () => assert.immutableTypeOf(Map({ a: 1 }), "List"),
+          'expected Map { "a": 1 } to be an Immutable List',
+        );
+      });
+
+      it("should fail with a custom message", function () {
+        fail(
+          () => assert.immutableTypeOf([1, 2, 3], "List", "oops"),
+          "oops: expected [ 1, 2, 3 ] to be an Immutable List",
+        );
+      });
+    });
+
+    describe("notImmutableTypeOf assertion", function () {
+      it("should pass given a value of another type", function () {
+        assert.notImmutableTypeOf(Map({ a: 1 }), "List");
+        assert.notImmutableTypeOf([1, 2, 3], "List");
+      });
+
+      it("should fail given a value of the given type", function () {
+        fail(
+          () => assert.notImmutableTypeOf(list3, "List"),
+          "expected List [ 1, 2, 3 ] to not be an Immutable List",
+        );
+      });
+
+      it("should fail with a custom message", function () {
+        fail(
+          () => assert.notImmutableTypeOf(list3, "List", "oops"),
+          "oops: expected List [ 1, 2, 3 ] to not be an Immutable List",
         );
       });
     });
