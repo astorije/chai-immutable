@@ -58,6 +58,25 @@ This plugin includes its type declarations. They extend Chai's own types, which
 come from [`@types/chai`](https://www.npmjs.com/package/@types/chai) and need to
 be installed separately.
 
+### Vitest
+
+[Vitest](https://vitest.dev/)'s `expect` and `assert` are built on Chai, so this
+plugin works with them. Give it to the `chai` that Vitest exports, for example
+in a [setup file](https://vitest.dev/config/setupfiles):
+
+<!-- fulky:skip-test -->
+
+```js
+import { chai } from "vitest";
+import chaiImmutable from "chai-immutable";
+
+chai.use(chaiImmutable);
+```
+
+Vitest's own `toEqual` already compares Immutable collections by value. This
+plugin adds the Chai-style assertions, such as
+`expect(list).to.have.size(3)`.
+
 ### Using `chai-immutable` with other plugins
 
 If you are using this plugin with
