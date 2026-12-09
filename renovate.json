@@ -1,5 +1,5 @@
 {
-  "extends": ["config:recommended", "customManagers:githubActionsVersions"],
+  "extends": ["config:recommended"],
   "rebaseWhen": "conflicted",
   "labels": ["dependencies"]
 }

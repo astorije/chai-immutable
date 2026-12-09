@@ -33,21 +33,18 @@ jobs:
     name: Lint workflows
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      # renovate: datasource=docker depName=rhysd/actionlint
-      ACTIONLINT_VERSION: 1.7.12
-      # renovate: datasource=pypi depName=zizmor
-      ZIZMOR_VERSION: 1.33.1
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       # Checks workflow syntax and expressions, and runs ShellCheck on scripts
-      - run: >-
-          docker run --rm -v "$PWD:/repo" --workdir /repo
-          "rhysd/actionlint:$ACTIONLINT_VERSION" -color
+      - uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
       # Checks for security issues, like script injection or broad permissions
-      - run: pipx run "zizmor==$ZIZMOR_VERSION" --format=github .
+      - uses: docker://ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516
+        with:
+          args: --format=github .
         env:
           GH_TOKEN: ${{ github.token }}
 

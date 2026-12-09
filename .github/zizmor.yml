@@ -2,6 +2,8 @@ rules:
   unpinned-uses:
     config:
       policies:
-        # Actions are pinned to a version tag, not a commit hash: Renovate
-        # updates them either way, and tags stay readable
-        "*": ref-pin
+        # GitHub's own actions are pinned to a version tag, which Renovate
+        # updates. Anything else must be pinned to a commit hash, since whoever
+        # controls a tag can move it to other code.
+        "actions/*": ref-pin
+        "*": hash-pin
