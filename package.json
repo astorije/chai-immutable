@@ -2,6 +2,7 @@
   "name": "chai-immutable",
   "version": "2.1.0",
   "description": "Chai assertions for Immutable collections in JavaScript and TypeScript",
+  "type": "commonjs",
   "main": "chai-immutable.js",
   "types": "chai-immutable.d.ts",
   "exports": {
@@ -20,6 +21,7 @@
     "lint": "run-s -c lint:*",
     "lint:eslint": "eslint .",
     "lint:prettier": "prettier --list-different .",
+    "lint:package": "publint --strict && attw --pack .",
     "test": "run-s -c test:*",
     "test:readme": "mocha --require fulky/md-compiler README.md",
     "test:mocha": "mocha",
@@ -29,7 +31,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/astorije/chai-immutable.git"
+    "url": "git+https://github.com/astorije/chai-immutable.git"
   },
   "keywords": [
     "chai",
@@ -61,6 +63,7 @@
     }
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@eslint/js": "10.0.1",
     "@types/chai": "5.2.3",
     "c8": "12.0.0",
@@ -76,6 +79,7 @@
     "mocha": "12.0.3",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
+    "publint": "0.3.25",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
