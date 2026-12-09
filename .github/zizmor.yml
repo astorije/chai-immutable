@@ -1,0 +1,7 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Actions are pinned to a version tag, not a commit hash: Renovate
+        # updates them either way, and tags stay readable
+        "*": ref-pin

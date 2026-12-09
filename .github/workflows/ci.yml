@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
@@ -27,12 +29,36 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # renovate: datasource=docker depName=rhysd/actionlint
+      ACTIONLINT_VERSION: 1.7.12
+      # renovate: datasource=pypi depName=zizmor
+      ZIZMOR_VERSION: 1.33.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Checks workflow syntax and expressions, and runs ShellCheck on scripts
+      - run: >-
+          docker run --rm -v "$PWD:/repo" --workdir /repo
+          "rhysd/actionlint:$ACTIONLINT_VERSION" -color
+      # Checks for security issues, like script injection or broad permissions
+      - run: pipx run "zizmor==$ZIZMOR_VERSION" --format=github .
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   types:
     name: Type check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
@@ -77,6 +103,8 @@ jobs:
             immutable: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
@@ -85,9 +113,10 @@ jobs:
       # The lockfile pins Chai 6 and Immutable 5, so only other versions need
       # installing, in a single command since each `npm install --no-save`
       # undoes the previous one
+      # Installing other versions than the lockfile's is the point of this step
       - if: matrix.chai != 6 || matrix.immutable != 5
         shell: bash
-        run: |
+        run: | # zizmor: ignore[adhoc-packages]
           packages=()
           if [ '${{ matrix.chai }}' != 6 ]; then
             packages+=('chai@^${{ matrix.chai }}.0.0')
@@ -104,6 +133,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
@@ -112,7 +143,7 @@ jobs:
       # The lockfile pins Immutable 5, which skips the fallbacks for Immutable 3,
       # so a second run on Immutable 3 adds to the coverage of the first one
       - run: npm run coverage
-      - run: npm install --no-save 'immutable@^3.0.0'
+      - run: npm install --no-save 'immutable@^3.0.0' # zizmor: ignore[adhoc-packages]
       # Fails unless both runs together cover all the code
       - run: npx --no -- c8 --clean=false --100 mocha
       - name: Add coverage to the run summary
