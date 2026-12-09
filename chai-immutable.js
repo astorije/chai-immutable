@@ -257,11 +257,11 @@ module.exports = (chai, utils) => {
    * immutable data structures.
    *
    * ```js
-   * expect(new List([1, 2, 3])).to.include(2);
-   * expect(new List([1, 2, 3])).to.deep.include(2);
-   * expect(new Map({ foo: "bar", hello: "world" })).to.include("bar");
-   * expect(new Map({ a: 1, b: 2, c: 3 })).to.include(new Map({ a: 1, b: 2 }));
-   * expect(new Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
+   * expect(List([1, 2, 3])).to.include(2);
+   * expect(List([1, 2, 3])).to.deep.include(2);
+   * expect(Map({ foo: "bar", hello: "world" })).to.include("bar");
+   * expect(Map({ a: 1, b: 2, c: 3 })).to.include(Map({ a: 1, b: 2 }));
+   * expect(Map({ foo: "bar", hello: "world" })).to.include.keys("foo");
    * ```
    *
    * @name include
@@ -320,8 +320,8 @@ module.exports = (chai, utils) => {
    * are compared as their plain JavaScript versions.
    *
    * ```js
-   * expect(new Map({ a: 1, b: 2 })).to.containSubset({ a: 1 });
-   * expect(new Map({ a: 1, b: 2 })).to.containSubset(new Map({ a: 1 }));
+   * expect(Map({ a: 1, b: 2 })).to.containSubset({ a: 1 });
+   * expect(Map({ a: 1, b: 2 })).to.containSubset(Map({ a: 1 }));
    * expect({ list: List.of(1, 2) }).to.containSubset({ list: List.of(1, 2) });
    * ```
    *
@@ -396,19 +396,19 @@ module.exports = (chai, utils) => {
    * object/collection matter; the values are ignored.
    *
    * ```js
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys("foo", "bar");
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new List(["bar", "foo"]));
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Set(["bar", "foo"]));
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Stack(["bar", "foo"]));
-   * expect(new List(["x", "y"])).to.have.all.keys(0, 1);
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys("foo", "bar");
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(List(["bar", "foo"]));
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(Set(["bar", "foo"]));
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(Stack(["bar", "foo"]));
+   * expect(List(["x", "y"])).to.have.all.keys(0, 1);
    *
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(["foo", "bar"]);
-   * expect(new List(["x", "y"])).to.have.all.keys([0, 1]);
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(["foo", "bar"]);
+   * expect(List(["x", "y"])).to.have.all.keys([0, 1]);
    *
    * // Values in the passed object are ignored:
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys({ "bar": 6, "foo": 7 });
-   * expect(new Map({ foo: 1, bar: 2 })).to.have.all.keys(new Map({ "bar": 6, "foo": 7 }));
-   * expect(new List(["x", "y"])).to.have.all.keys({0: 4, 1: 5});
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys({ "bar": 6, "foo": 7 });
+   * expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(Map({ "bar": 6, "foo": 7 }));
+   * expect(List(["x", "y"])).to.have.all.keys({0: 4, 1: 5});
    * ```
    *
    * Note that `deep.property` behaves exactly like `property` in the context of
@@ -426,11 +426,11 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Recommended; asserts that target doesn't have any of the given keys
-   * expect(new Map({a: 1, b: 2})).to.not.have.any.keys("c", "d");
+   * expect(Map({a: 1, b: 2})).to.not.have.any.keys("c", "d");
    *
    * // Not recommended; asserts that target doesn't have all of the given
    * // keys but may or may not have some of them
-   * expect(new Map({a: 1, b: 2})).to.not.have.all.keys("c", "d");
+   * expect(Map({a: 1, b: 2})).to.not.have.all.keys("c", "d");
    * ```
    *
    * When asserting `.keys` without negation, `.all` is preferred because
@@ -439,11 +439,11 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Recommended; asserts that target has all the given keys
-   * expect(new Map({a: 1, b: 2})).to.have.all.keys("a", "b");
+   * expect(Map({a: 1, b: 2})).to.have.all.keys("a", "b");
    *
    * // Not recommended; asserts that target has at least one of the given
    * // keys but may or may not have more of them
-   * expect(new Map({a: 1, b: 2})).to.have.any.keys("a", "b");
+   * expect(Map({a: 1, b: 2})).to.have.any.keys("a", "b");
    * ```
    *
    * Note that `.all` is used by default when neither `.all` nor `.any` appear
@@ -452,8 +452,8 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Both assertions are identical
-   * expect(new Map({a: 1, b: 2})).to.have.all.keys("a", "b"); // Recommended
-   * expect(new Map({a: 1, b: 2})).to.have.keys("a", "b"); // Not recommended
+   * expect(Map({a: 1, b: 2})).to.have.all.keys("a", "b"); // Recommended
+   * expect(Map({a: 1, b: 2})).to.have.keys("a", "b"); // Not recommended
    * ```
    *
    * Add `.include` earlier in the chain to require that the target's keys be a
@@ -461,8 +461,8 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Target object's keys are a superset of ["a", "b"] but not identical
-   * expect(new Map({a: 1, b: 2, c: 3})).to.include.all.keys("a", "b");
-   * expect(new Map({a: 1, b: 2, c: 3})).to.not.have.all.keys("a", "b");
+   * expect(Map({a: 1, b: 2, c: 3})).to.include.all.keys("a", "b");
+   * expect(Map({a: 1, b: 2, c: 3})).to.not.have.all.keys("a", "b");
    * ```
    *
    * However, if `.any` and `.include` are combined, only the `.any` takes
@@ -470,14 +470,14 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * // Both assertions are identical
-   * expect(new Map({a: 1})).to.have.any.keys("a", "b");
-   * expect(new Map({a: 1})).to.include.any.keys("a", "b");
+   * expect(Map({a: 1})).to.have.any.keys("a", "b");
+   * expect(Map({a: 1})).to.include.any.keys("a", "b");
    * ```
    *
    * The alias `.key` can be used interchangeably with `.keys`.
    *
    * ```js
-   * expect(new Map({ foo: 1 })).to.have.key("foo");
+   * expect(Map({ foo: 1 })).to.have.key("foo");
    * ```
    *
    * @name keys
@@ -625,14 +625,14 @@ module.exports = (chai, utils) => {
    * Asserts that the target has a property with the given `path`.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property("a");
+   * expect(Map({a: 1})).to.have.property("a");
    * ```
    *
    * When `val` is provided, `.property` also asserts that the property's value
    * is equal to the given `val`. `val` can be an immutable collection.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property("a", 1);
+   * expect(Map({a: 1})).to.have.property("a", 1);
    * ```
    *
    * Note that `deep.property` behaves exactly like `property` in the context of
@@ -646,7 +646,7 @@ module.exports = (chai, utils) => {
    * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property("a.b[1]");
    * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property("a.b[1]", "y");
    * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property(["a", "b", 1], "y");
-   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property(new List(["a", "b", 1]), "y");
+   * expect(Immutable.fromJS({a: {b: ["x", "y"]}})).to.have.nested.property(List(["a", "b", 1]), "y");
    * ```
    *
    * If `.` or `[]` are part of an actual property name, they can be escaped by
@@ -659,7 +659,7 @@ module.exports = (chai, utils) => {
    * Add `.not` earlier in the chain to negate `.property`.
    *
    * ```js
-   * expect(new Map({a: 1})).to.not.have.property("b");
+   * expect(Map({a: 1})).to.not.have.property("b");
    * ```
    *
    * However, it's dangerous to negate `.property` when providing `val`. The
@@ -673,8 +673,8 @@ module.exports = (chai, utils) => {
    * `path`, it's often best to assert exactly that.
    *
    * ```js
-   * expect(new Map({b: 2})).to.not.have.property("a"); // Recommended
-   * expect(new Map({b: 2})).to.not.have.property("a", 1); // Not recommended
+   * expect(Map({b: 2})).to.not.have.property("a"); // Recommended
+   * expect(Map({b: 2})).to.not.have.property("a", 1); // Not recommended
    * ```
    *
    * When the target is expected to have a property at the given key `path`,
@@ -682,15 +682,15 @@ module.exports = (chai, utils) => {
    * than asserting that it doesn't have one of many unexpected values.
    *
    * ```js
-   * expect(new Map({a: 3})).to.have.property("a", 3); // Recommended
-   * expect(new Map({a: 3})).to.not.have.property("a", 1); // Not recommended
+   * expect(Map({a: 3})).to.have.property("a", 3); // Recommended
+   * expect(Map({a: 3})).to.not.have.property("a", 1); // Not recommended
    * ```
    *
    * `.property` changes the target of any assertions that follow in the chain
    * to be the value of the property from the original target object.
    *
    * ```js
-   * expect(new Map({a: 1})).to.have.property("a").that.is.a("number");
+   * expect(Map({a: 1})).to.have.property("a").that.is.a("number");
    * ```
    *
    * @name property
@@ -1153,9 +1153,9 @@ module.exports = (chai, utils) => {
    * as their plain JavaScript versions.
    *
    * ```js
-   * assert.containsSubset(new Map({ a: 1, b: 2 }), { a: 1 });
-   * assert.containsSubset(new Map({ a: 1, b: 2 }), new Map({ a: 1 }));
-   * assert.doesNotContainSubset(new Map({ a: 1, b: 2 }), { c: 3 });
+   * assert.containsSubset(Map({ a: 1, b: 2 }), { a: 1 });
+   * assert.containsSubset(Map({ a: 1, b: 2 }), Map({ a: 1 }));
+   * assert.doesNotContainSubset(Map({ a: 1, b: 2 }), { c: 3 });
    * ```
    *
    * @name containsSubset
@@ -1174,7 +1174,7 @@ module.exports = (chai, utils) => {
    *
    * ```js
    * assert.sizeOf(List.of(1, 2, 3), 3);
-   * assert.sizeOf(new List(), 0);
+   * assert.sizeOf(List(), 0);
    * ```
    *
    * Chai's `lengthOf` also works with immutable collections:
