@@ -366,12 +366,16 @@ module.exports = (chai, utils) => {
 
         const isIncluded =
           obj.includes(val) || (isCollection(val) && obj.isSuperset(val));
+        // There is no diff to show between a collection and a value it should
+        // include, as with Chai's own `include`
+        const target = display(obj);
         this.assert(
           isIncluded,
-          "expected #{act} to include #{exp}",
-          "expected #{act} to not include #{exp}",
+          `expected ${target} to include #{exp}`,
+          `expected ${target} to not include #{exp}`,
           val,
-          obj.toString(),
+          undefined,
+          false,
         );
       } else {
         _super.apply(this, arguments);
@@ -648,20 +652,22 @@ module.exports = (chai, utils) => {
         if (keys.length > 1) {
           // Not `map(utils.inspect)`: `map` passes more arguments, which
           // `inspect` reads as options
-          keys = keys.map((key) => utils.inspect(key));
-          const last = keys.pop();
+          const inspected = keys.map((key) => utils.inspect(key));
+          const last = inspected.pop();
           const conjunction = any ? "or" : "and";
-          str += `keys ${keys.join(", ")}, ${conjunction} ${last}`;
+          str += `keys ${inspected.join(", ")}, ${conjunction} ${last}`;
         } else {
           str += `key ${utils.inspect(keys[0])}`;
         }
 
+        // Not `#{act}`, which would show the actual keys, compared below
+        const target = display(obj);
         this.assert(
           ok,
-          `expected #{act} to ${str}`,
-          `expected #{act} to not ${str}`,
+          `expected ${target} to ${str}`,
+          `expected ${target} to not ${str}`,
           keys.slice(0).sort(utils.compareByInspect),
-          obj.toString(),
+          obj.keySeq().toArray().sort(utils.compareByInspect),
           true,
         );
       } else {
