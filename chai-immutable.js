@@ -637,8 +637,9 @@ module.exports = (chai, utils) => {
    * ### .oneOf(list)
    *
    * Asserts that the target is a member of `list`, which can be an array or an
-   * immutable collection. An immutable target is compared to each member by
-   * value, like with `.equal`, so `.deep` is not needed.
+   * immutable collection. When the target or `list` is immutable, the target is
+   * compared to each member by value, like with `.equal`, so `.deep` is not
+   * needed.
    *
    * ```js
    * expect(2).to.be.oneOf(List.of(1, 2, 3));
@@ -662,9 +663,10 @@ module.exports = (chai, utils) => {
         const members = isCollection(list) ? list.valueSeq().toArray() : list;
 
         // Chai compares the target to each member with `===` unless `.deep`
-        // is used, but an immutable value is compared by value
+        // is used, but an immutable value is compared by value, and so are the
+        // members of an immutable collection, like `List.includes` does
         if (
-          isImmutable(this._obj) &&
+          (isImmutable(this._obj) || isCollection(list)) &&
           Array.isArray(members) &&
           !utils.flag(this, "deep") &&
           !utils.flag(this, "contains")

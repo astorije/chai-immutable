@@ -850,6 +850,12 @@ describe("chai-immutable", function () {
         expect(list3).to.be.oneOf([List.of(1, 2, 3)]);
       });
 
+      it("should compare any target by value given an immutable collection", function () {
+        expect(NaN).to.be.oneOf(List.of(NaN));
+        expect(new Date(0)).to.be.oneOf(List.of(new Date(0)));
+        expect(new Date(0)).to.not.be.oneOf(List.of(new Date(1)));
+      });
+
       it("should pass using `not` given a value that is not a member", function () {
         expect(4).to.not.be.oneOf(List.of(1, 2, 3));
         expect(Map({ a: 1 })).to.not.be.oneOf([Map({ a: 2 })]);

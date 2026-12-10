@@ -386,8 +386,8 @@ expect(Map({ foo: 1 })).to.have.key("foo");
 - **@param** _{ String }_ message (optional)
 
 Asserts that the target is a member of `list`, which can be an array or an
-immutable collection. An immutable target is compared to each member by value,
-like with `.equal`, so `.deep` is not needed.
+immutable collection. When the target or `list` is immutable, the target is
+compared to each member by value, like with `.equal`, so `.deep` is not needed.
 
 ```js
 expect(2).to.be.oneOf(List.of(1, 2, 3));
