@@ -674,6 +674,61 @@ module.exports = (chai, utils) => {
   Assertion.overwriteMethod("key", assertKeyedCollectionKeys);
 
   /**
+   * ### .oneOf(list)
+   *
+   * Asserts that the target is a member of `list`, which can be an array or an
+   * immutable collection. When the target or `list` is immutable, the target is
+   * compared to each member by value, like with `.equal`, so `.deep` is not
+   * needed.
+   *
+   * ```js
+   * expect(2).to.be.oneOf(List.of(1, 2, 3));
+   * expect(Map({ a: 1 })).to.be.oneOf([Map({ a: 1 }), Map({ b: 2 })]);
+   * expect(Map({ a: 1 })).to.be.oneOf(List.of(Map({ a: 1 })));
+   * expect(4).to.not.be.oneOf(List.of(1, 2, 3));
+   * ```
+   *
+   * @name oneOf
+   * @param {Array|Collection} list
+   * @param {String} message (optional)
+   * @namespace BDD
+   * @api public
+   */
+
+  Assertion.overwriteMethod(
+    "oneOf",
+    (_super) =>
+      function (list, msg) {
+        // Chai only accepts an array of members
+        const members = isCollection(list) ? list.valueSeq().toArray() : list;
+
+        // Chai compares the target to each member with `===` unless `.deep`
+        // is used, but an immutable value is compared by value, and so are the
+        // members of an immutable collection, like `List.includes` does
+        if (
+          (isImmutable(this._obj) || isCollection(list)) &&
+          Array.isArray(members) &&
+          !utils.flag(this, "deep") &&
+          !utils.flag(this, "contains")
+        ) {
+          if (msg) {
+            utils.flag(this, "message", msg);
+          }
+
+          this.assert(
+            members.some((member) => Immutable.is(this._obj, member)),
+            "expected #{this} to be one of #{exp}",
+            "expected #{this} to not be one of #{exp}",
+            members,
+            this._obj,
+          );
+        } else {
+          _super.call(this, members, msg);
+        }
+      },
+  );
+
+  /**
    * ## parsePath(path)
    *
    * Helper function used to parse string paths into arrays of keys and
@@ -1265,6 +1320,25 @@ module.exports = (chai, utils) => {
    * @alias containSubset
    * @param {Mixed} actual
    * @param {Mixed} subset
+   * @param {String} message (optional)
+   * @namespace Assert
+   * @api public
+   */
+
+  /**
+   * ### .oneOf(inList, list)
+   *
+   * Asserts that `inList` is a member of `list`, which can be an array or an
+   * immutable collection, like [`.oneOf`](#oneoflist).
+   *
+   * ```js
+   * assert.oneOf(2, List.of(1, 2, 3));
+   * assert.oneOf(Map({ a: 1 }), [Map({ a: 1 }), Map({ b: 2 })]);
+   * ```
+   *
+   * @name oneOf
+   * @param {Mixed} inList
+   * @param {Array|Collection} list
    * @param {String} message (optional)
    * @namespace Assert
    * @api public

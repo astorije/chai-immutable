@@ -146,6 +146,7 @@ replaces this behavior.
   - [`.include(value)`](#includevalue)
   - [`.containSubset(subset)`](#containsubsetsubset)
   - [`.keys(key1[, key2[, ...]])`](#keyskey1-key2-)
+  - [`.oneOf(list)`](#oneoflist)
   - [`.property(path[, val])`](#propertypath-val)
   - [`.size(value)`](#sizevalue)
 - [TDD API Reference (Assert)](#tdd-api-reference-assert)
@@ -154,6 +155,7 @@ replaces this behavior.
   - [`.notEqual(actual, expected)`](#notequalactual-expected)
   - [`.notReferenceEqual(actual, expected)`](#notreferenceequalactual-expected)
   - [`.containsSubset(actual, subset)`](#containssubsetactual-subset)
+  - [`.oneOf(inList, list)`](#oneofinlist-list)
   - [`.sizeOf(collection, length)`](#sizeofcollection-length)
   - [`.isImmutable(value)`](#isimmutablevalue)
   - [`.isNotImmutable(value)`](#isnotimmutablevalue)
@@ -398,6 +400,22 @@ The alias `.key` can be used interchangeably with `.keys`.
 expect(Map({ foo: 1 })).to.have.key("foo");
 ```
 
+### .oneOf(list)
+
+- **@param** _{ Array | Collection }_ list
+- **@param** _{ String }_ message (optional)
+
+Asserts that the target is a member of `list`, which can be an array or an
+immutable collection. When the target or `list` is immutable, the target is
+compared to each member by value, like with `.equal`, so `.deep` is not needed.
+
+```js
+expect(2).to.be.oneOf(List.of(1, 2, 3));
+expect(Map({ a: 1 })).to.be.oneOf([Map({ a: 1 }), Map({ b: 2 })]);
+expect(Map({ a: 1 })).to.be.oneOf(List.of(Map({ a: 1 })));
+expect(4).to.not.be.oneOf(List.of(1, 2, 3));
+```
+
 ### .property(path[, val])
 
 - **@param** _{ String | Array | Collection }_ path
@@ -630,6 +648,20 @@ as their plain JavaScript versions.
 assert.containsSubset(Map({ a: 1, b: 2 }), { a: 1 });
 assert.containsSubset(Map({ a: 1, b: 2 }), Map({ a: 1 }));
 assert.doesNotContainSubset(Map({ a: 1, b: 2 }), { c: 3 });
+```
+
+### .oneOf(inList, list)
+
+- **@param** _{ Mixed }_ inList
+- **@param** _{ Array | Collection }_ list
+- **@param** _{ String }_ message (optional)
+
+Asserts that `inList` is a member of `list`, which can be an array or an
+immutable collection, like [`.oneOf`](#oneoflist).
+
+```js
+assert.oneOf(2, List.of(1, 2, 3));
+assert.oneOf(Map({ a: 1 }), [Map({ a: 1 }), Map({ b: 2 })]);
 ```
 
 ### .sizeOf(collection, length)
