@@ -837,6 +837,67 @@ describe("chai-immutable", function () {
       });
     });
 
+    describe("oneOf method", function () {
+      it("should pass given a member of an immutable collection", function () {
+        expect(2).to.be.oneOf(List.of(1, 2, 3));
+        expect("a").to.be.oneOf(Set.of("a", "b"));
+        expect(1).to.be.oneOf(Map({ x: 1 }));
+      });
+
+      it("should compare an immutable target by value", function () {
+        expect(Map({ a: 1 })).to.be.oneOf([Map({ a: 1 }), Map({ b: 2 })]);
+        expect(Map({ a: 1 })).to.be.oneOf(List.of(Map({ a: 1 })));
+        expect(list3).to.be.oneOf([List.of(1, 2, 3)]);
+      });
+
+      it("should pass using `not` given a value that is not a member", function () {
+        expect(4).to.not.be.oneOf(List.of(1, 2, 3));
+        expect(Map({ a: 1 })).to.not.be.oneOf([Map({ a: 2 })]);
+      });
+
+      it("should still work with `deep` and `contain`", function () {
+        expect(Map({ a: 1 })).to.be.deep.oneOf([Map({ a: 1 })]);
+        expect({ a: List.of(1) }).to.be.deep.oneOf(List.of({ a: List.of(1) }));
+        expect("Today is sunny").to.contain.oneOf(List.of("sunny", "rainy"));
+        expect(list3).to.contain.oneOf([3, 4]);
+      });
+
+      it("should not affect the original assertions", function () {
+        expect(2).to.be.oneOf([1, 2]);
+        expect({ a: 1 }).to.not.be.oneOf([{ a: 1 }]);
+        expect({ a: 1 }).to.be.deep.oneOf([{ a: 1 }]);
+      });
+
+      it("should fail given a value that is not a member", function () {
+        fail(
+          () => expect(4).to.be.oneOf(List.of(1, 2, 3)),
+          "expected 4 to be one of [ 1, 2, 3 ]",
+        );
+        fail(
+          () => expect(Map({ a: 1 })).to.be.oneOf([Map({ a: 2 })]),
+          'expected Map { "a": 1 } to be one of [ Map { "a": 2 } ]',
+        );
+      });
+
+      it("should fail using `not` given a member", function () {
+        fail(
+          () => expect(Map({ a: 1 })).to.not.be.oneOf(List.of(Map({ a: 1 }))),
+          'expected Map { "a": 1 } to not be one of [ Map { "a": 1 } ]',
+        );
+      });
+
+      it("should fail with a custom message", function () {
+        fail(
+          () => expect(list3).to.be.oneOf([List()], "oops"),
+          "oops: expected List [ 1, 2, 3 ] to be one of [ List [] ]",
+        );
+      });
+
+      it("should fail given a list that is not an array or collection", function () {
+        fail(() => expect(Map()).to.be.oneOf("a"), "to be an array");
+      });
+    });
+
     describe("property property", function () {
       it("should not affect the original assertion", function () {
         expect({ x: 1 }).to.have.property("x", 1);
@@ -1669,6 +1730,20 @@ describe("chai-immutable", function () {
         fail(
           () => assert.notImmutableTypeOf(list3, "List", "oops"),
           "oops: expected List [ 1, 2, 3 ] to not be an Immutable List",
+        );
+      });
+    });
+
+    describe("oneOf assertion", function () {
+      it("should pass given a member of an immutable collection", function () {
+        assert.oneOf(2, List.of(1, 2, 3));
+        assert.oneOf(Map({ a: 1 }), [Map({ a: 1 })]);
+      });
+
+      it("should fail with a custom message", function () {
+        fail(
+          () => assert.oneOf(List.of(1), [List.of(2)], "oops"),
+          "oops: expected List [ 1 ] to be one of [ List [ 2 ] ]",
         );
       });
     });
