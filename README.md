@@ -284,7 +284,7 @@ expect({ list: List.of(1, 2) }).to.containSubset({ list: List.of(1, 2) });
 
 ### .keys(key1[, key2[, ...]])
 
-- **@param** _{ String... | Array | Object | Collection }_ key*N*
+- **@param** _{ Mixed... | Array | Object | Collection }_ key*N*
 
 Asserts that the target collection has the given keys.
 
@@ -307,6 +307,25 @@ expect(List(["x", "y"])).to.have.all.keys([0, 1]);
 expect(Map({ foo: 1, bar: 2 })).to.have.all.keys({ bar: 6, foo: 7 });
 expect(Map({ foo: 1, bar: 2 })).to.have.all.keys(Map({ bar: 6, foo: 7 }));
 expect(List(["x", "y"])).to.have.all.keys({ 0: 4, 1: 5 });
+```
+
+Keys can be of any type, as in Immutable: they are not turned into strings, as
+Chai does for objects, so `1` and `"1"` are different keys. Keys that are
+collections are compared by value, and must be given in an array, since a
+single collection gives the keys to check.
+
+```js
+expect(Map([[1, "a"]])).to.have.key(1);
+expect(Map([[1, "a"]])).to.not.have.key("1");
+expect(Map([[List.of(1, 2), "a"]])).to.have.keys([List.of(1, 2)]);
+```
+
+A Map created from an object has string keys, since an object's keys are
+always strings in JavaScript:
+
+```js
+expect(Map({ 1: "a" })).to.have.key("1");
+expect(Map({ 1: "a" })).to.not.have.key(1);
 ```
 
 Note that `deep.property` behaves exactly like `property` in the context of

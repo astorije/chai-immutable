@@ -659,6 +659,40 @@ describe("chai-immutable", function () {
         );
       });
 
+      it("should work with keys that are not strings", function () {
+        const numberMap = Map([
+          [1, "a"],
+          [2, "b"],
+        ]);
+        expect(numberMap).to.have.all.keys(1, 2);
+        expect(numberMap).to.include.key(1);
+        expect(Map([[true, 1]])).to.have.key(true);
+        expect(Map([[null, 1]])).to.have.key(null);
+        fail(
+          () => expect(numberMap).to.have.all.keys(1, 3),
+          "to have keys 1, and 3",
+        );
+      });
+
+      it("should not confuse a key with its string", function () {
+        expect(Map([[1, "a"]])).to.not.have.key("1");
+        expect(Map({ 1: "a" })).to.not.have.key(1);
+        expect(Map({ 1: "a" })).to.have.key("1");
+      });
+
+      it("should compare collection keys by value", function () {
+        const listKeyMap = Map([[List.of(1, 2), "a"]]);
+
+        expect(listKeyMap).to.have.keys([List.of(1, 2)]);
+        expect(listKeyMap).to.not.have.keys([List.of(2, 1)]);
+        expect(Map([[Map({ a: 1 }), "a"]])).to.have.keys([Map({ a: 1 })]);
+      });
+
+      it("should check the keys of a Set, which are its values", function () {
+        expect(Set.of(1, 2)).to.have.all.keys(1, 2);
+        expect(Set.of(List.of(1))).to.have.keys([List.of(1)]);
+      });
+
       it("should accept an Array of keys to check against", function () {
         expect(map).to.have.keys(["x", "y"]);
         expect(map).to.have.deep.keys(["x", "y"]);
