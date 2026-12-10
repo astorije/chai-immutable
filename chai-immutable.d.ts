@@ -17,6 +17,14 @@ declare global {
       | "Seq"
       | "Record";
 
+    interface OneOf {
+      /**
+       * Asserts that the target is a member of `list`, which can also be an
+       * immutable collection. An immutable target is compared by value.
+       */
+      (list: Iterable<unknown>, message?: string): Assertion;
+    }
+
     interface Assertion {
       /**
        * Asserts that the target is an Immutable collection or `Record`.
@@ -79,6 +87,12 @@ declare global {
 
       /** Asserts that `actual` is not the same reference as `expected`. */
       notReferenceEqual<T>(actual: T, expected: T, message?: string): void;
+
+      /**
+       * Asserts that `inList` is a member of `list`, which can also be an
+       * immutable collection.
+       */
+      oneOf<T>(inList: T, list: Iterable<T>, message?: string): void;
 
       /** Asserts that the Immutable collection has the given size. */
       sizeOf(collection: unknown, size: number, message?: string): void;
