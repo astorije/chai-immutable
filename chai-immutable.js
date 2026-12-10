@@ -347,10 +347,12 @@ module.exports = (chai, utils) => {
 
         const isIncluded =
           obj.includes(val) || (isCollection(val) && obj.isSuperset(val));
+        // Not `#{act}`, which would quote the collection's string
+        const actual = display(obj);
         this.assert(
           isIncluded,
-          "expected #{act} to include #{exp}",
-          "expected #{act} to not include #{exp}",
+          `expected ${actual} to include #{exp}`,
+          `expected ${actual} to not include #{exp}`,
           val,
           obj.toString(),
         );
@@ -637,10 +639,12 @@ module.exports = (chai, utils) => {
           str += `key ${utils.inspect(keys[0])}`;
         }
 
+        // Not `#{act}`, which would quote the collection's string
+        const actual = display(obj);
         this.assert(
           ok,
-          `expected #{act} to ${str}`,
-          `expected #{act} to not ${str}`,
+          `expected ${actual} to ${str}`,
+          `expected ${actual} to not ${str}`,
           keys.slice(0).sort(utils.compareByInspect),
           obj.toString(),
           true,

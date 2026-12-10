@@ -472,6 +472,17 @@ describe("chai-immutable", function () {
         expect({ foo: "bar", hello: "world" }).to.deep.include.keys("foo");
       });
 
+      it("should show the collection in failure messages", function () {
+        fail(
+          () => expect(list3).to.include(4),
+          "expected List [ 1, 2, 3 ] to include 4",
+        );
+        fail(
+          () => expect(list3).to.not.include(2),
+          "expected List [ 1, 2, 3 ] to not include 2",
+        );
+      });
+
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
         const lengthyMap = Map({ foo: "foo foo foo foo foo foo foo foo " });
@@ -479,11 +490,11 @@ describe("chai-immutable", function () {
         // Chai shortens long values, but the collection stays readable
         fail(
           () => expect(lengthyMap).to.include("not-foo"),
-          /expected 'Map \{ "foo": "foo foo/,
+          /expected Map \{ "foo": "foo foo/,
         );
         fail(
           () => expect(lengthyMap).to.deep.include("not-foo"),
-          /expected 'Map \{ "foo": "foo foo/,
+          /expected Map \{ "foo": "foo foo/,
         );
 
         withoutTruncation(() => {
@@ -795,6 +806,17 @@ describe("chai-immutable", function () {
         expect({ x: 1, y: 2, z: 3 }).to.contain.all.deep.keys({ x: 6 });
       });
 
+      it("should show the collection in failure messages", function () {
+        fail(
+          () => expect(Map({ a: 1 })).to.have.key("b"),
+          `expected Map { "a": 1 } to have key 'b'`,
+        );
+        fail(
+          () => expect(Map({ a: 1 })).to.not.have.key("a"),
+          `expected Map { "a": 1 } to not have key 'a'`,
+        );
+      });
+
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
         const lengthyMap = Map({ foo: "foo foo foo foo foo foo foo foo " });
@@ -802,11 +824,11 @@ describe("chai-immutable", function () {
         // Chai shortens long values, but the collection stays readable
         fail(
           () => expect(lengthyMap).to.have.keys("not-foo"),
-          /expected 'Map \{ "foo": "foo foo/,
+          /expected Map \{ "foo": "foo foo/,
         );
         fail(
           () => expect(lengthyMap).to.have.deep.keys("not-foo"),
-          /expected 'Map \{ "foo": "foo foo/,
+          /expected Map \{ "foo": "foo foo/,
         );
 
         withoutTruncation(() => {
