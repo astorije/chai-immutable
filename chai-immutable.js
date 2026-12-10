@@ -100,6 +100,9 @@ module.exports = (chai, utils) => {
             size === 0,
             "expected #{this} to be empty but got size #{act}",
             "expected #{this} to not be empty",
+            0,
+            size,
+            false,
           );
         } else {
           _super.apply(this, arguments);

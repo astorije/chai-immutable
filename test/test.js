@@ -77,11 +77,17 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given a non-empty collection", function () {
-        fail(() => expect(list3).to.be.empty);
+        fail(
+          () => expect(list3).to.be.empty,
+          "expected List [ 1, 2, 3 ] to be empty but got size 3",
+        );
       });
 
       it("should fail using `not` given an empty collection", function () {
-        fail(() => expect(List()).to.not.be.empty);
+        fail(
+          () => expect(List()).to.not.be.empty,
+          "expected List [] to not be empty",
+        );
       });
 
       it("should work if using different copies of Immutable", function () {
