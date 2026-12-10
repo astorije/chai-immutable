@@ -77,15 +77,37 @@ describe("chai-immutable", function () {
       });
 
       it("should fail given a non-empty collection", function () {
-        fail(() => expect(list3).to.be.empty);
+        fail(
+          () => expect(list3).to.be.empty,
+          "expected List [ 1, 2, 3 ] to be empty but got size 3",
+        );
       });
 
       it("should fail using `not` given an empty collection", function () {
-        fail(() => expect(List()).to.not.be.empty);
+        fail(
+          () => expect(List()).to.not.be.empty,
+          "expected List [] to not be empty",
+        );
       });
 
       it("should work if using different copies of Immutable", function () {
         expect(clonedImmutable.List()).to.be.empty;
+      });
+
+      it("should work given a lazy Seq of unknown size", function () {
+        const lazy = Immutable.Seq([1, 2, 3]).filter((x) => x > 2);
+        expect(lazy.size).to.be.undefined;
+
+        expect(lazy).to.not.be.empty;
+        expect(lazy.filter((x) => x > 5)).to.be.empty;
+        fail(() => expect(lazy).to.be.empty, "expected Seq [ 3 ] to be empty");
+      });
+
+      it("should work given an infinite lazy Seq of unknown size", function () {
+        const infinite = Immutable.Range(0, Infinity).filter((x) => x > 5);
+        expect(infinite.size).to.be.undefined;
+
+        expect(infinite).to.not.be.empty;
       });
     });
 
@@ -1154,6 +1176,40 @@ describe("chai-immutable", function () {
 
       it("should work if using different copies of Immutable", function () {
         expect(clonedImmutableList).to.have.size(3);
+      });
+    });
+
+    describe("size of a lazy Seq", function () {
+      // `filter` returns a lazy Seq, which does not know its size until it is
+      // evaluated. Evaluating it stores its size, so each assertion gets a new
+      // one.
+      const lazySeq = () => Immutable.Seq([1, 2, 3, 4]).filter((x) => x > 1);
+
+      it("should work with size", function () {
+        expect(lazySeq().size).to.be.undefined;
+
+        expect(lazySeq()).to.have.size(3);
+        expect(lazySeq()).to.not.have.size(4);
+        expect(lazySeq()).to.have.lengthOf(3);
+        assert.sizeOf(lazySeq(), 3);
+        fail(
+          () => expect(lazySeq()).to.have.size(4),
+          "expected Seq [ 2, 3, 4 ] to have size 4 but got 3",
+        );
+      });
+
+      it("should work with size comparisons", function () {
+        expect(lazySeq().size).to.be.undefined;
+
+        expect(lazySeq()).to.have.size.above(2);
+        expect(lazySeq()).to.have.size.below(4);
+        expect(lazySeq()).to.have.size.least(3);
+        expect(lazySeq()).to.have.size.most(3);
+        expect(lazySeq()).to.have.size.within(2, 4);
+      });
+
+      it("should work given an infinite Seq of known size", function () {
+        expect(Immutable.Range(0, Infinity)).to.have.size(Infinity);
       });
     });
 
