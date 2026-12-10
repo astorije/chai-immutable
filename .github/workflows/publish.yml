@@ -40,6 +40,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Fetches `main` too, for the check below
+          fetch-depth: 0
+      # A release's tag can point to any commit, including one on a branch
+      # that was never merged
+      - name: Check that the tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points to a commit that is not on main"
+            exit 1
+          fi
       # No dependency cache: a cache written by another workflow could change
       # what gets published. Trusted publishing needs npm 11.5.1 or later,
       # which every LTS version of Node.js includes.
