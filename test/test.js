@@ -483,6 +483,17 @@ describe("chai-immutable", function () {
         );
       });
 
+      it("should not show a diff on failure, like Chai", function () {
+        let error;
+        try {
+          expect(list3).to.include(4);
+        } catch (caught) {
+          error = caught;
+        }
+
+        expect(error.showDiff).to.be.false;
+      });
+
       // See https://github.com/astorije/chai-immutable/issues/7
       it("should display a helpful failure output on big objects", function () {
         const lengthyMap = Map({ foo: "foo foo foo foo foo foo foo foo " });
@@ -815,6 +826,19 @@ describe("chai-immutable", function () {
           () => expect(Map({ a: 1 })).to.not.have.key("a"),
           `expected Map { "a": 1 } to not have key 'a'`,
         );
+      });
+
+      it("should show a diff of the keys on failure, like Chai", function () {
+        let error;
+        try {
+          expect(Map({ b: 2, a: 1 })).to.have.all.keys("c", "a");
+        } catch (caught) {
+          error = caught;
+        }
+
+        expect(error.showDiff).to.be.true;
+        expect(error.expected).to.eql(["a", "c"]);
+        expect(error.actual).to.eql(["a", "b"]);
       });
 
       // See https://github.com/astorije/chai-immutable/issues/7
