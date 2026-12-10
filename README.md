@@ -11,6 +11,7 @@ const {
   List,
   Map,
   OrderedMap,
+  Seq,
   Set,
   Stack,
 } = Immutable;
@@ -479,6 +480,13 @@ Asserts that the immutable collection has the expected size.
 
 ```js
 expect(List.of(1, 2, 3)).to.have.size(3);
+```
+
+A lazy `Seq` of unknown size, such as one returned by `filter`, is evaluated
+to get its size. `.empty` only evaluates it up to its first value.
+
+```js
+expect(Seq([1, 2, 3]).filter((x) => x > 1)).to.have.size(2);
 ```
 
 It can also be used as a chain precursor to a value comparison for the

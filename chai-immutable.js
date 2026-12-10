@@ -60,6 +60,13 @@ module.exports = (chai, utils) => {
       });
   }
 
+  // A lazy `Seq`, such as one returned by `filter`, does not know its size
+  // before it is evaluated: its `size` is `undefined`, and `count` evaluates
+  // it to get the size
+  function getSize(collection) {
+    return collection.size === undefined ? collection.count() : collection.size;
+  }
+
   function assertIsCollection(obj, msg) {
     new Assertion(obj, msg).assert(
       isCollection(obj),
@@ -94,16 +101,25 @@ module.exports = (chai, utils) => {
 
         if (isCollection(obj)) {
           const { size } = obj;
-          new Assertion(size).a("number");
 
-          this.assert(
-            size === 0,
-            "expected #{this} to be empty but got size #{act}",
-            "expected #{this} to not be empty",
-            0,
-            size,
-            false,
-          );
+          // Unlike `count`, `isEmpty` only evaluates a lazy `Seq` up to its
+          // first value, so it also works on an infinite one
+          if (size === undefined) {
+            this.assert(
+              obj.isEmpty(),
+              "expected #{this} to be empty",
+              "expected #{this} to not be empty",
+            );
+          } else {
+            this.assert(
+              size === 0,
+              "expected #{this} to be empty but got size #{act}",
+              "expected #{this} to not be empty",
+              0,
+              size,
+              false,
+            );
+          }
         } else {
           _super.apply(this, arguments);
         }
@@ -847,6 +863,13 @@ module.exports = (chai, utils) => {
    * expect(List.of(1, 2, 3)).to.have.size(3);
    * ```
    *
+   * A lazy `Seq` of unknown size, such as one returned by `filter`, is evaluated
+   * to get its size. `.empty` only evaluates it up to its first value.
+   *
+   * ```js
+   * expect(Seq([1, 2, 3]).filter((x) => x > 1)).to.have.size(2);
+   * ```
+   *
    * It can also be used as a chain precursor to a value comparison for the
    * `size` property.
    *
@@ -887,8 +910,7 @@ module.exports = (chai, utils) => {
 
     assertIsCollection(this._obj, utils.flag(this, "message"));
 
-    const { size } = this._obj;
-    new Assertion(size).a("number");
+    const size = getSize(this._obj);
 
     this.assert(
       size === n,
@@ -946,8 +968,7 @@ module.exports = (chai, utils) => {
 
         assertIsCollection(this._obj, utils.flag(this, "message"));
 
-        const { size } = this._obj;
-        new Assertion(size).a("number");
+        const size = getSize(this._obj);
 
         this.assert(
           size >= n,
@@ -972,8 +993,7 @@ module.exports = (chai, utils) => {
 
         assertIsCollection(this._obj, utils.flag(this, "message"));
 
-        const { size } = this._obj;
-        new Assertion(size).a("number");
+        const size = getSize(this._obj);
 
         this.assert(
           size <= n,
@@ -998,8 +1018,7 @@ module.exports = (chai, utils) => {
 
         assertIsCollection(this._obj, utils.flag(this, "message"));
 
-        const { size } = this._obj;
-        new Assertion(size).a("number");
+        const size = getSize(this._obj);
 
         this.assert(
           size > n,
@@ -1023,8 +1042,7 @@ module.exports = (chai, utils) => {
 
         assertIsCollection(this._obj, utils.flag(this, "message"));
 
-        const { size } = this._obj;
-        new Assertion(size).a("number");
+        const size = getSize(this._obj);
 
         this.assert(
           size < n,
@@ -1064,8 +1082,7 @@ module.exports = (chai, utils) => {
 
           assertIsCollection(this._obj, utils.flag(this, "message"));
 
-          const { size } = this._obj;
-          new Assertion(size).a("number");
+          const size = getSize(this._obj);
 
           this.assert(
             min <= size && size <= max,
