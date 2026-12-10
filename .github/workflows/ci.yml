@@ -49,9 +49,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   types:
-    name: Type check
+    name: Type check (@types/chai ${{ matrix.types-chai }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every supported version of Chai's types: 4 for Chai 4, 5 for Chai 5
+        # and 6
+        types-chai: [4, 5]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,6 +67,10 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      # The lockfile pins version 5, so only other versions need installing.
+      # Installing other versions than the lockfile's is the point of this step
+      - if: matrix.types-chai != 5
+        run: npm install --no-save '@types/chai@^${{ matrix.types-chai }}.0.0' # zizmor: ignore[adhoc-packages]
       - run: npm run typecheck
 
   test:
