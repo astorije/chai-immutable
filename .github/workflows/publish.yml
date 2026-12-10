@@ -1,0 +1,71 @@
+# Publishes the package to npm when a GitHub release is published.
+#
+# To release:
+# 1. Bump `version` in package.json and package-lock.json on `main`.
+# 2. Publish a GitHub release whose tag is that version prefixed with `v`,
+#    such as `v3.0.0`, marked as a pre-release for versions like `3.0.0-rc.1`.
+#
+# npm authenticates this workflow with trusted publishing: no token is stored
+# here. GitHub gives the job a short-lived identity token, which npm accepts
+# because the package's settings on npmjs.com trust this repository, this
+# workflow's file name and the `npm` environment. npm also publishes a
+# provenance statement that links the package version to this run.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+# Two releases published close together are published one after the other,
+# never cancelled
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Must match the environment in the package's trusted publisher settings on
+    # npmjs.com. Protection rules, like required reviewers, can be added to it
+    # in the repository's settings.
+    environment: npm
+    permissions:
+      contents: read # To check out the repository
+      id-token: write # To request the identity token that npm checks
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # No dependency cache: a cache written by another workflow could change
+      # what gets published. Trusted publishing needs npm 11.5.1 or later,
+      # which every LTS version of Node.js includes.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # A pre-release version, like 3.0.0-rc.1, goes to the `next` dist-tag so
+      # that installing the package without a version still gets the latest
+      # stable release
+      - name: Publish
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          case "$version" in
+            *-*) npm publish --tag next ;;
+            *) npm publish ;;
+          esac
