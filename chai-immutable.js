@@ -484,6 +484,14 @@ module.exports = (chai, utils) => {
    * expect(Map([[List.of(1, 2), "a"]])).to.have.keys([List.of(1, 2)]);
    * ```
    *
+   * A Map created from an object has string keys, since an object's keys are
+   * always strings in JavaScript:
+   *
+   * ```js
+   * expect(Map({ 1: "a" })).to.have.key("1");
+   * expect(Map({ 1: "a" })).to.not.have.key(1);
+   * ```
+   *
    * Note that `deep.property` behaves exactly like `property` in the context of
    * immutable data structures.
    *
