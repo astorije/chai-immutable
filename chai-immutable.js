@@ -473,6 +473,17 @@ module.exports = (chai, utils) => {
    * expect(List(["x", "y"])).to.have.all.keys({0: 4, 1: 5});
    * ```
    *
+   * Keys can be of any type, as in Immutable: they are not turned into strings,
+   * as Chai does for objects, so `1` and `"1"` are different keys. Keys that
+   * are collections are compared by value, and must be given in an array,
+   * since a single collection gives the keys to check.
+   *
+   * ```js
+   * expect(Map([[1, "a"]])).to.have.key(1);
+   * expect(Map([[1, "a"]])).to.not.have.key("1");
+   * expect(Map([[List.of(1, 2), "a"]])).to.have.keys([List.of(1, 2)]);
+   * ```
+   *
    * Note that `deep.property` behaves exactly like `property` in the context of
    * immutable data structures.
    *
@@ -545,7 +556,7 @@ module.exports = (chai, utils) => {
    * @name keys
    * @alias key
    * @alias deep.key
-   * @param {...String|Array|Object|Collection} keys
+   * @param {...Mixed|Array|Object|Collection} keys
    * @namespace BDD
    * @api public
    */
@@ -559,10 +570,12 @@ module.exports = (chai, utils) => {
 
         switch (utils.type(keys)) {
           case "Object":
+            // `toArray`, not `toJS`, which would turn keys that are
+            // collections into plain arrays and objects
             if (isIndexed(keys)) {
-              keys = keys.toJS();
+              keys = keys.toArray();
             } else if (isCollection(keys)) {
-              keys = keys.keySeq().toJS();
+              keys = keys.keySeq().toArray();
             } else {
               keys = Object.keys(keys);
             }
@@ -583,9 +596,9 @@ module.exports = (chai, utils) => {
             break;
         }
 
-        // Only stringify non-Symbols because Symbols would become "Symbol()"
-        keys = keys.map((val) => (typeof val === "symbol" ? val : String(val)));
-
+        // Keys are not turned into strings, as Chai does for objects: an
+        // Immutable collection's keys can be of any type, and `has` compares
+        // them by value, so `1` and `"1"` are different keys
         if (!keys.length) {
           throw new chai.AssertionError("keys required", null, ssfi);
         }
