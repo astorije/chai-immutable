@@ -1,5 +1,12 @@
 {
   "extends": ["config:recommended"],
   "rebaseWhen": "conflicted",
-  "labels": ["dependencies"]
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Overrides are ranges whose floor is the first patched version: only open PRs when a new version falls outside the range",
+      "matchDepTypes": ["overrides"],
+      "rangeStrategy": "replace"
+    }
+  ]
 }
