@@ -1,4 +1,5 @@
-# Publishes the package to npm when a GitHub release is published.
+# Stages the package on npm when a GitHub release is published. The version only
+# goes live once a maintainer approves it on npmjs.com with 2FA.
 #
 # To release, from an up-to-date `main`:
 # 1. Run `npm version <version>`, such as `npm version 3.0.0-rc.1`. It bumps the
@@ -51,7 +52,7 @@ jobs:
   # compromised dependency could otherwise use the identity token, or change
   # the package before it is published
   publish:
-    name: Publish to npm
+    name: Stage on npm
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -77,8 +78,8 @@ jobs:
             exit 1
           fi
       # No dependency cache: a cache written by another workflow could change
-      # what gets published. Trusted publishing needs npm 11.5.1 or later,
-      # which every LTS version of Node.js includes.
+      # what gets published. Staging needs npm 11.15.0 or later, which
+      # the latest LTS version of Node.js includes.
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
@@ -94,10 +95,10 @@ jobs:
       # A pre-release version, like 3.0.0-rc.1, goes to the `next` dist-tag so
       # that installing the package without a version still gets the latest
       # stable release
-      - name: Publish
+      - name: Stage
         run: |
           version="$(node -p 'require("./package.json").version')"
           case "$version" in
-            *-*) npm publish --tag next ;;
-            *) npm publish ;;
+            *-*) npm stage publish --tag next ;;
+            *) npm stage publish ;;
           esac
