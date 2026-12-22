@@ -1,13 +1,7 @@
 # Stages the package on npm when a GitHub release is published. The version only
 # goes live once a maintainer approves it on npmjs.com with 2FA.
 #
-# To release, from an up-to-date `main`:
-# 1. Run `npm version <version>`, such as `npm version 3.0.0-rc.1`. It bumps the
-#    version in package.json and package-lock.json, commits, and creates a
-#    signed tag like `v3.0.0-rc.1`.
-# 2. Push the commit and the tag with `git push --follow-tags`.
-# 3. Publish a GitHub release for that tag, marked as a pre-release for
-#    versions like `3.0.0-rc.1`.
+# See RELEASING.md for how to release and for the settings this relies on.
 #
 # npm authenticates this workflow with trusted publishing: no token is stored
 # here. GitHub gives the job a short-lived identity token, which npm accepts
