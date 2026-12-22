@@ -28,8 +28,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # To check out the repository
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  # Installs no dependencies, since the package has no build step: code from a
+  # compromised dependency could otherwise use the identity token, or change
+  # the package before it is published
   publish:
     name: Publish to npm
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Must match the environment in the package's trusted publisher settings on
@@ -68,10 +91,6 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
             exit 1
           fi
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
       # A pre-release version, like 3.0.0-rc.1, goes to the `next` dist-tag so
       # that installing the package without a version still gets the latest
       # stable release
