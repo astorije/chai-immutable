@@ -1,13 +1,14 @@
 # Stages the package on npm when a GitHub release is published. The version only
 # goes live once a maintainer approves it on npmjs.com with 2FA.
 #
-# See RELEASING.md for how to release and for the settings this relies on.
+# See RELEASING.md for how to release.
 #
 # npm authenticates this workflow with trusted publishing: no token is stored
 # here. GitHub gives the job a short-lived identity token, which npm accepts
 # because the package's settings on npmjs.com trust this repository, this
-# workflow's file name and the `npm` environment. npm also publishes a
-# provenance statement that links the package version to this run.
+# workflow's file name and the `npm` environment. Those settings must not allow
+# direct `npm publish`, or a modified workflow could skip the approval. npm also
+# publishes a provenance statement that links the package version to this run.
 name: Publish
 
 on:
