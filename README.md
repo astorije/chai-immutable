@@ -2,10 +2,10 @@
 
 This plugin provides a set of [Chai](https://www.chaijs.com/) assertions for [Immutable](https://immutable-js.com/), the library of immutable collections for JavaScript and TypeScript.
 
-> **Maintenance status:** While I still maintain this plugin, I do not currently
-> use it in my own projects. Starting with v3, I work on it with the help of
-> LLMs, and I review every change before merging it. Bug reports and pull
-> requests are welcome, but replies may take a while.
+> **Maintenance status:** While I still maintain this plugin, I no longer use it
+> in my own projects. Starting with v3, I use LLMs to help with development and
+> personally review every change before merging. Bug reports and pull requests
+> are welcome, though responses may be slow.
 
 <!-- fulky:globals
 const chai = require('chai');
